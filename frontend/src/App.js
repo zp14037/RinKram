@@ -1,57 +1,104 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import React, { Suspense, lazy, useEffect, useRef } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import Lenis from "lenis";
+import { Toaster } from "sonner";
+import { Header } from "@/components/layout/Header";
+import { Footer, StickyCta } from "@/components/layout/Footer";
+import { WaitlistProvider } from "@/components/ui/Waitlist";
+import { useOverlayOpen, useReducedMotion, useTheme } from "@/store";
+import Home from "@/pages/Home";
+import Directory from "@/pages/Directory";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const P = (f, n) => lazy(() => f().then((m) => ({ default: m[n] })));
+const Lender = P(() => import("@/pages/Lender"), "LenderProfile");
+const Products = P(() => import("@/pages/Products"), "Products");
+const ProductDetail = P(() => import("@/pages/Products"), "ProductDetail");
+const LoansType = P(() => import("@/pages/Products"), "LoansType");
+const Instruments = P(() => import("@/pages/Instruments"), "Instruments");
+const InstrumentDetail = P(() => import("@/pages/Instruments"), "InstrumentDetail");
+const Pricing = P(() => import("@/pages/Pricing"), "Pricing");
+const Investors = P(() => import("@/pages/Info"), "Investors");
+const PrivateLenders = P(() => import("@/pages/Info"), "PrivateLenders");
+const Brokers = P(() => import("@/pages/Info"), "Brokers");
+const ResdexPage = P(() => import("@/pages/Info"), "ResdexPage");
+const HowItWorks = P(() => import("@/pages/Info"), "HowItWorks");
+const Trust = P(() => import("@/pages/Info"), "Trust");
+const Contact = P(() => import("@/pages/Info"), "Contact");
+const LegalDisclaimer = P(() => import("@/pages/Info"), "LegalDisclaimer");
+const NotFound = P(() => import("@/pages/Info"), "NotFound");
+const DemoHub = P(() => import("@/pages/demo/Hub"), "DemoHub");
+const PersonalisedRank = P(() => import("@/pages/demo/PersonalisedRank"), "PersonalisedRank");
+const Apply = P(() => import("@/pages/demo/Apply"), "Apply");
+const MaskedContact = P(() => import("@/pages/demo/MaskedContact"), "MaskedContact");
+const Copilot = P(() => import("@/pages/demo/Copilot"), "Copilot");
+const DashBorrower = P(() => import("@/pages/demo/Dashboards"), "DashBorrower");
+const DashDsa = P(() => import("@/pages/demo/Dashboards"), "DashDsa");
+const LenderPortal = P(() => import("@/pages/demo/Dashboards"), "LenderPortal");
+const ResdexDemo = P(() => import("@/pages/demo/ResdexDemo"), "ResdexDemo");
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
+let lenisRef = null;
+function Smooth() {
+  const rm = useReducedMotion();
+  const open = useOverlayOpen();
+  const { pathname, hash } = useLocation();
+  const ref = useRef(null);
   useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
-  );
+    if (rm) return;
+    const l = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, autoRaf: true });
+    ref.current = l; lenisRef = l;
+    return () => { l.destroy(); lenisRef = null; };
+  }, [rm]);
+  useEffect(() => { open ? ref.current?.stop() : ref.current?.start(); }, [open]);
+  useEffect(() => {
+    if (hash) { setTimeout(() => { const el = document.getElementById(hash.slice(1)); if (el) lenisRef ? lenisRef.scrollTo(el, { offset: -90 }) : el.scrollIntoView(); }, 350); return; }
+    lenisRef ? lenisRef.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
 }
 
-export default App;
+export default function App() {
+  const [theme, toggle] = useTheme();
+  return (
+    <BrowserRouter>
+      <WaitlistProvider>
+        <Smooth />
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-deep" data-testid="skip-link">Skip to content</a>
+        <Header theme={theme} toggleTheme={toggle} />
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/directory" element={<Directory />} />
+            <Route path="/directory/:slug" element={<Lender />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:slug" element={<ProductDetail />} />
+            <Route path="/loans/:type" element={<LoansType />} />
+            <Route path="/private-investors" element={<Investors />} />
+            <Route path="/private-lenders" element={<PrivateLenders />} />
+            <Route path="/brokers" element={<Brokers />} />
+            <Route path="/resdex" element={<ResdexPage />} />
+            <Route path="/instruments" element={<Instruments />} />
+            <Route path="/instruments/:slug" element={<InstrumentDetail />} />
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/trust" element={<Trust />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/legal/disclaimer" element={<LegalDisclaimer />} />
+            <Route path="/demo" element={<DemoHub />} />
+            <Route path="/demo/personalised-rank" element={<PersonalisedRank />} />
+            <Route path="/demo/apply" element={<Apply />} />
+            <Route path="/demo/masked-contact" element={<MaskedContact />} />
+            <Route path="/demo/copilot" element={<Copilot />} />
+            <Route path="/demo/dashboard/borrower" element={<DashBorrower />} />
+            <Route path="/demo/dashboard/dsa" element={<DashDsa />} />
+            <Route path="/demo/resdex" element={<ResdexDemo />} />
+            <Route path="/demo/lender-portal" element={<LenderPortal />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+        <Footer />
+        <StickyCta />
+        <Toaster position="bottom-center" theme={theme} toastOptions={{ style: { background: "rgb(var(--bg-panel))", color: "rgb(var(--text-primary))", border: "1px solid rgba(201,168,108,0.35)" } }} />
+      </WaitlistProvider>
+    </BrowserRouter>
+  );
+}
