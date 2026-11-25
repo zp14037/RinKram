@@ -121,7 +121,7 @@ export function Header({ theme, toggleTheme }) {
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(k); setTimeout(() => panelRef.current?.querySelector("a")?.focus(), 60); }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const d = e.key === "ArrowRight" ? 1 : -1; document.querySelector(`[data-testid="nav-${NAV[(i + d + NAV.length) % NAV.length].key}"]`)?.focus(); }
   };
-  const lk = ({ isActive }) => cn("hidden min-h-[44px] items-center whitespace-nowrap px-2.5 text-[14px] font-semibold hover:text-gold lg:inline-flex", isActive ? "text-gold" : "text-ink2");
+  const lk = ({ isActive }) => cn("hidden min-h-[44px] items-center whitespace-nowrap px-2.5 text-[14px] font-semibold hover:text-gold xl:inline-flex", isActive ? "text-gold" : "text-ink2");
   return (
     <header ref={hdr} className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", solid || open ? "glass" : "border-b border-transparent")} onMouseLeave={leave} data-testid="site-header">
       <div className="container-x !max-w-[1560px] flex h-[68px] items-center justify-between gap-3">
@@ -130,19 +130,19 @@ export function Header({ theme, toggleTheme }) {
           {NAV.map((n, i) => (
             <button key={n.key} type="button" data-testid={`nav-${n.key}`} aria-expanded={open === n.key} aria-controls={`mega-${n.key}`} aria-haspopup="true"
               onMouseEnter={() => hover(n.key)} onClick={() => setOpen(open === n.key ? null : n.key)} onKeyDown={(e) => trig(e, n.key, i)}
-              className={cn("relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap px-2 text-[13.5px] font-semibold transition-colors xl:px-3 xl:text-[14px]", open === n.key ? "text-ink" : "text-ink2 hover:text-ink")}>
+              className={cn("relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap px-2 text-[13.5px] font-semibold transition-colors min-[1440px]:px-3 min-[1440px]:text-[14px]", open === n.key ? "text-ink" : "text-ink2 hover:text-ink")}>
               {n.label}<ChevronDown size={13} className={cn("transition-transform", open === n.key && "rotate-180")} />
               {open === n.key && <motion.span layoutId="navline" className="absolute inset-x-2.5 bottom-1.5 h-px bg-gold" />}
             </button>
           ))}
           <NavLink to="/pricing" className={lk} data-testid="nav-pricing">Pricing</NavLink>
-          <NavLink to="/how-it-works" className={cn(lk({ isActive: false }), "!hidden xl:!inline-flex")} data-testid="nav-how">How it works</NavLink>
+          <NavLink to="/how-it-works" className={cn(lk({ isActive: false }), "!hidden min-[1440px]:!inline-flex")} data-testid="nav-how">How it works</NavLink>
         </nav>
         <div className="flex items-center gap-2">
           <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} data-testid="theme-toggle" className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink2 hover:border-gold hover:text-gold">{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>
           <Link to="/demo" className="hidden min-h-[44px] items-center whitespace-nowrap px-2 text-[14px] font-semibold text-ink2 hover:text-gold min-[1600px]:inline-flex" data-testid="header-preview">Preview the product</Link>
-          <Btn to="/directory" size="sm" className="hidden lg:inline-flex text-[13.5px]" data-testid="header-explore"><span className="xl:hidden">Directory</span><span className="hidden xl:inline">Explore the directory</span></Btn>
-          <button type="button" className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 lg:hidden" aria-label="Open menu" aria-expanded={drawer} data-testid="hamburger" onClick={() => setDrawer(true)}><Menu size={20} /></button>
+          <Btn to="/directory" size="sm" className="hidden xl:inline-flex text-[13.5px]" data-testid="header-explore"><span className="min-[1440px]:hidden">Directory</span><span className="hidden min-[1440px]:inline">Explore the directory</span></Btn>
+          <button type="button" className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 xl:hidden" aria-label="Open menu" aria-expanded={drawer} data-testid="hamburger" onClick={() => setDrawer(true)}><Menu size={20} /></button>
         </div>
       </div>
       <AnimatePresence>

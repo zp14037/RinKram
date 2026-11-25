@@ -1,0 +1,27 @@
+{
+  "summary": "Frontend-only smoke + interaction testing of RinKram across desktop (1024/1280/1440) and mobile (360/390). All 28 routes render with correct unique titles, no console/pageerrors, and the unknown-URL 404 is branded. Core flows verified: hero variants/reorder/replay/trust-strip, mega menu open/escape/arrow nav, directory filters + URL sync + result count + empty state + 31 lenders, home + pricing waitlist forms persist to localStorage(rinkram_waitlist) with toast, pricing audience tabs + billing toggle switch estimates, 'Subject to legal review' + 'Not required to see ranks' present, no credit-card fields, demo hub + personalised-rank slider re-rank, apply PAN masking (ABXXXXX34F), masked-contact/copilot/resdex testids present, mobile drawer accordion + sticky-cta variants + theme toggle persist, no horizontal body scroll at 360/390 across 8 pages, footer carries disclaimer/not-a-lender/legal-review + RBI link to the correct PRID.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Header (layout/Header.jsx L127-146)", "issue": "Header content overflows viewport at 1024px and 1280px. document.querySelector('header').scrollWidth = 1079 at vw=1024 (overflow 55px) and 1327 at vw=1280 (overflow 47px). The header-explore CTA's bounding box right edge is at 1079.25/1327.25, i.e. outside the visible viewport. Because body has overflow-x:hidden, the primary CTA ('Directory'/'Explore the directory') gets clipped/unreachable at these common laptop widths. Fix: reduce nav padding (px-2 xl:px-3), hide 'Preview the product' earlier, or move 'Pricing/How it works' into the mega-menu overflow for < 1280.", "selector": "[data-testid='site-header'] / [data-testid='header-explore']", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix header horizontal overflow at 1024px and 1280px so the primary CTA (header-explore) is fully visible and clickable. Spec explicitly asks the header not to overflow at 1024/1280/1440."
+  ],
+  "critical_code_review_comments": [
+    "Header.jsx: at lg (1024) and xl (1280) the combined width of 5 nav triggers + Pricing + theme toggle + CTA exceeds the container width; consider xl:gap tightening or deferring 'How it works'/'Preview the product' to >=1440.",
+    "Waitlist clear button (data-testid=waitlist-clear) only renders when saved>0. Spec wording 'Clear on-device data works' is satisfied, but the spec implies button visible on /contact. Consider rendering always and disabling when empty for discoverability.",
+    "revoke-btn on /demo/masked-contact only renders after a release is consented; not a bug but worth exposing as always-mounted disabled state for test visibility."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only)", "frontend": "~97% (1 HIGH responsive bug)"},
+  "seed_data_creation": "Created a single waitlist entry via /contact flow and cleared it; no other data mutated. All test entries stored in localStorage only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Header overflow is the only blocking issue. All routes, data-testids (hero-variant-btn, trust-strip, hero-visual/reorder/replay, placeholder-stats, nav-*, mega-panel, mobile-drawer, drawer-*, sticky-cta, theme-toggle, filter-*, result-count, compare checkboxes (31), tab-*, billing-toggle, cta-borrower-coach, waitlist-modal, pricing-faq, enter-*, amt/ten/emp, rank-list, pan-input/pan-masked, aa-switch, vault-pct, call/release-btn, extra-range/interest-saved/months-cut/rate-watch/rate-alert, rf-city/credits-val/cap-val, waitlist-clear, rbi-link, skip-link) were observed in the DOM. Localstorage keys verified: rinkram_waitlist, rinkram_theme. No Devanagari characters and no occurrences of 'basic site/basic version'. Tagline present verbatim. Footer disclaimer + RBI PRID=60403 link correct.",
+  "rca of the issue": "Header.jsx uses a single flex row with 5 mega-menu buttons, 2 NavLinks (Pricing, How it works), a theme toggle, and a primary Btn CTA. Even with whitespace-nowrap and tight px-2 padding, total intrinsic width at 1024 is ~1079px and at 1280 is ~1327px. Since the enclosing container is width-constrained and body has overflow-x:hidden (via CSS to prevent mobile sideways scroll), the overflowing elements are visually clipped rather than scrollable — so the primary CTA is effectively hidden. Reproduction: open / at viewport 1024x900 or 1280x900; observe the right edge of the pill CTA truncated. Mitigation: either (a) reduce font-size/padding at lg, (b) move 'How it works' into the mega-menu for < xl (already done — but 'Pricing' alone still overflows), or (c) switch the header to use container-x's natural padding without !max-w-[1560px] and let nav items wrap/shrink. Quickest fix: on NAV buttons use `px-1.5 xl:px-3` and hide 'Preview the product' <1600 (already done). Consider also hiding 'Pricing' label text <1180 or using a compact icon."
+}
