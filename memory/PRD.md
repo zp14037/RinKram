@@ -21,3 +21,10 @@ Borrower, DSA/broker, lender ops, curious investor.
 ## Backlog
 - P1: Always-visible (disabled) "Clear on-device data" and Revoke buttons for discoverability
 - P2: TypeScript migration; OG image as PNG; more lender content; Lighthouse pass
+
+## Iteration 2 (2026-07)
+- Single light premium theme; theme toggle removed; Inter UI/headings, Fraunces only for home hero + wordmark.
+- LogoMark (local file -> favicon helper -> monogram); 11 new lenders (42 total); logo strip; trademark line.
+- Resdex renamed RinDex (/rindex, /demo/rindex, redirects); no Naukri/Resdex copy.
+- Home before/after section with paraphrased complaint cards. Tested: iteration_2 clean.
+- Backlog: drop real logo files into public/logos/; always-mounted disabled Revoke / Clear buttons.
