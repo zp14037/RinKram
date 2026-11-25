@@ -18,7 +18,7 @@ export function LenderProfile() {
     <Page title={l.name} desc={`${l.name}: illustrative sample profile, products and verification in the RinKram directory.`}>
       <section className="wash relative pt-32 pb-14 lg:pt-40">
         <div className="container-x">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink3"><Link to="/directory" className="hover:text-gold">Directory</Link> / {l.name}</nav>
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink3"><Link to="/directory" className="hover:text-v600">Directory</Link> / {l.name}</nav>
           <div className="flex flex-wrap items-start gap-6">
             <Tile name={l.name} size={84} />
             <div className="min-w-0 flex-1">
@@ -45,7 +45,7 @@ export function LenderProfile() {
             <div className="mt-4 space-y-2">{l.website ? <ExtLink href={l.website}>Official website</ExtLink> : <p className="text-sm text-ink3">Sample entity — no official site.</p>}<br /><ExtLink href={RBI_URL}>RBI: DLAs deployed by regulated entities</ExtLink></div>
             <p className="mt-4 text-sm text-ink3">Grievance: use the grievance details on the lender's official site (placeholder here).</p></div>
           <div className="card-flat p-6"><p className="eyebrow">For lenders</p><p className="mt-3 font-display text-xl">List your KFS — ranking stays unpaid.</p><p className="mt-2 text-sm text-ink2">Dated policy and consented files. Listing spend never changes rank.</p><Btn to="/private-lenders" variant="ghost" size="sm" className="mt-4">Private lenders</Btn></div>
-          <div className="card-flat p-6"><ShieldCheck className="text-gold" /><p className="mt-3 text-ink2">Personalised rank is free. Preview how {l.short} fits a sample file.</p><Btn to={`/demo/personalised-rank?lender=${l.slug}`} size="sm" className="mt-4">Preview personalised fit</Btn></div>
+          <div className="card-flat p-6"><ShieldCheck className="text-v500" /><p className="mt-3 text-ink2">Personalised rank is free. Preview how {l.short} fits a sample file.</p><Btn to={`/demo/personalised-rank?lender=${l.slug}`} size="sm" className="mt-4">Preview personalised fit</Btn></div>
         </aside>
       </section>
     </Page>

@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, Moon, Sun, ArrowUpRight } from "lucide-react";
+import { ChevronDown, Menu, ArrowUpRight } from "lucide-react";
 import { Btn, EASE, Modal, Wordmark } from "@/components/ui/kit";
 import { NAV } from "@/data/nav";
+import { LogoMark } from "@/components/directory/cards";
 import { useReducedMotion } from "@/store";
 import { cn } from "@/lib/fmt";
 
@@ -39,13 +40,13 @@ function MegaPanel({ tab, onNav, panelRef }) {
         {tab.cols.map((c, i) => (
           <motion.div key={c.title} data-col initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.25 }} className={cn("px-5 first:pl-0", i > 0 && "border-l border-gold/25")}>
             <p className="eyebrow">{c.title}</p>
-            {c.note && <p className="mt-1 text-xs text-warn">{c.note}</p>}
+            {c.note && <p className="mt-1 text-sm text-warn">{c.note}</p>}
             <ul className="mt-3 space-y-0.5">
               {c.links.map((l) => (
                 <li key={l.label}>
                   <Link to={l.to} onClick={onNav} className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-2 -mx-2 text-[15px] text-ink2 hover:bg-ink/5 hover:text-ink">
-                    <span>{l.label}{l.note && <span className="ml-2 text-[11px] text-warn">{l.note}</span>}</span>
-                    <ArrowUpRight size={14} className="opacity-0 transition-opacity group-hover:opacity-100 text-gold" />
+                    <span className="flex items-center gap-2.5">{l.logo && <LogoMark slug={l.logo} size={26} />}<span>{l.label}{l.note && <span className="ml-2 text-[14px] text-warn">{l.note}</span>}</span></span>
+                    <ArrowUpRight size={14} className="opacity-0 transition-opacity group-hover:opacity-100 text-v500" />
                   </Link>
                 </li>
               ))}
@@ -58,7 +59,7 @@ function MegaPanel({ tab, onNav, panelRef }) {
   );
 }
 
-function Drawer({ open, setOpen, theme, toggleTheme }) {
+function Drawer({ open, setOpen }) {
   const [sec, setSec] = useState(null);
   const close = () => setOpen(false);
   return (
@@ -91,13 +92,12 @@ function Drawer({ open, setOpen, theme, toggleTheme }) {
       <div className="mt-6 grid gap-3">
         <Btn to="/directory" onClick={close} data-testid="drawer-explore">Explore the directory</Btn>
         <Btn to="/demo" variant="ghost" onClick={close} data-testid="drawer-preview">Preview the product</Btn>
-        <button type="button" onClick={toggleTheme} className="btn btn-ghost">{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />} {theme === "dark" ? "Light" : "Dark"} theme</button>
       </div>
     </Modal>
   );
 }
 
-export function Header({ theme, toggleTheme }) {
+export function Header() {
   const [open, setOpen] = useState(null);
   const [drawer, setDrawer] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -121,7 +121,7 @@ export function Header({ theme, toggleTheme }) {
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(k); setTimeout(() => panelRef.current?.querySelector("a")?.focus(), 60); }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const d = e.key === "ArrowRight" ? 1 : -1; document.querySelector(`[data-testid="nav-${NAV[(i + d + NAV.length) % NAV.length].key}"]`)?.focus(); }
   };
-  const lk = ({ isActive }) => cn("hidden min-h-[44px] items-center whitespace-nowrap px-2.5 text-[14px] font-semibold hover:text-gold xl:inline-flex", isActive ? "text-gold" : "text-ink2");
+  const lk = ({ isActive }) => cn("hidden min-h-[44px] items-center whitespace-nowrap px-2.5 text-[14px] font-semibold hover:text-v600 xl:inline-flex", isActive ? "text-v500" : "text-ink2");
   return (
     <header ref={hdr} className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", solid || open ? "glass" : "border-b border-transparent")} onMouseLeave={leave} data-testid="site-header">
       <div className="container-x !max-w-[1560px] flex h-[68px] items-center justify-between gap-3">
@@ -130,7 +130,7 @@ export function Header({ theme, toggleTheme }) {
           {NAV.map((n, i) => (
             <button key={n.key} type="button" data-testid={`nav-${n.key}`} aria-expanded={open === n.key} aria-controls={`mega-${n.key}`} aria-haspopup="true"
               onMouseEnter={() => hover(n.key)} onClick={() => setOpen(open === n.key ? null : n.key)} onKeyDown={(e) => trig(e, n.key, i)}
-              className={cn("relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap px-2 text-[13.5px] font-semibold transition-colors min-[1440px]:px-3 min-[1440px]:text-[14px]", open === n.key ? "text-ink" : "text-ink2 hover:text-ink")}>
+              className={cn("relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap px-2 text-[14px] font-semibold transition-colors min-[1440px]:px-3 min-[1440px]:text-[14px]", open === n.key ? "text-ink" : "text-ink2 hover:text-ink")}>
               {n.label}<ChevronDown size={13} className={cn("transition-transform", open === n.key && "rotate-180")} />
               {open === n.key && <motion.span layoutId="navline" className="absolute inset-x-2.5 bottom-1.5 h-px bg-gold" />}
             </button>
@@ -139,9 +139,8 @@ export function Header({ theme, toggleTheme }) {
           <NavLink to="/how-it-works" className={cn(lk({ isActive: false }), "!hidden min-[1440px]:!inline-flex")} data-testid="nav-how">How it works</NavLink>
         </nav>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} data-testid="theme-toggle" className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink2 hover:border-gold hover:text-gold">{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>
-          <Link to="/demo" className="hidden min-h-[44px] items-center whitespace-nowrap px-2 text-[14px] font-semibold text-ink2 hover:text-gold min-[1600px]:inline-flex" data-testid="header-preview">Preview the product</Link>
-          <Btn to="/directory" size="sm" className="hidden xl:inline-flex text-[13.5px]" data-testid="header-explore"><span className="min-[1440px]:hidden">Directory</span><span className="hidden min-[1440px]:inline">Explore the directory</span></Btn>
+          <Link to="/demo" className="hidden min-h-[44px] items-center whitespace-nowrap px-2 text-[14px] font-semibold text-ink2 hover:text-v600 min-[1600px]:inline-flex" data-testid="header-preview">Preview the product</Link>
+          <Btn to="/directory" size="sm" className="hidden xl:inline-flex text-[14px]" data-testid="header-explore"><span className="min-[1440px]:hidden">Directory</span><span className="hidden min-[1440px]:inline">Explore the directory</span></Btn>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 xl:hidden" aria-label="Open menu" aria-expanded={drawer} data-testid="hamburger" onClick={() => setDrawer(true)}><Menu size={20} /></button>
         </div>
       </div>
@@ -152,7 +151,7 @@ export function Header({ theme, toggleTheme }) {
           </motion.div>
         )}
       </AnimatePresence>
-      <Drawer open={drawer} setOpen={setDrawer} theme={theme} toggleTheme={toggleTheme} />
+      <Drawer open={drawer} setOpen={setDrawer} />
     </header>
   );
 }

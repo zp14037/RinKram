@@ -1,11 +1,11 @@
 import React, { Suspense, lazy, useEffect, useRef } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
 import { Header } from "@/components/layout/Header";
 import { Footer, StickyCta } from "@/components/layout/Footer";
 import { WaitlistProvider } from "@/components/ui/Waitlist";
-import { useOverlayOpen, useReducedMotion, useTheme } from "@/store";
+import { useOverlayOpen, useReducedMotion } from "@/store";
 import Home from "@/pages/Home";
 import Directory from "@/pages/Directory";
 
@@ -20,7 +20,7 @@ const Pricing = P(() => import("@/pages/Pricing"), "Pricing");
 const Investors = P(() => import("@/pages/Info"), "Investors");
 const PrivateLenders = P(() => import("@/pages/Info"), "PrivateLenders");
 const Brokers = P(() => import("@/pages/Info"), "Brokers");
-const ResdexPage = P(() => import("@/pages/Info"), "ResdexPage");
+const RinDexPage = P(() => import("@/pages/Info"), "RinDexPage");
 const HowItWorks = P(() => import("@/pages/Info"), "HowItWorks");
 const Trust = P(() => import("@/pages/Info"), "Trust");
 const Contact = P(() => import("@/pages/Info"), "Contact");
@@ -34,7 +34,7 @@ const Copilot = P(() => import("@/pages/demo/Copilot"), "Copilot");
 const DashBorrower = P(() => import("@/pages/demo/Dashboards"), "DashBorrower");
 const DashDsa = P(() => import("@/pages/demo/Dashboards"), "DashDsa");
 const LenderPortal = P(() => import("@/pages/demo/Dashboards"), "LenderPortal");
-const ResdexDemo = P(() => import("@/pages/demo/ResdexDemo"), "ResdexDemo");
+const RinDexDemo = P(() => import("@/pages/demo/RinDexDemo"), "RinDexDemo");
 
 let lenisRef = null;
 function Smooth() {
@@ -57,13 +57,12 @@ function Smooth() {
 }
 
 export default function App() {
-  const [theme, toggle] = useTheme();
   return (
     <BrowserRouter>
       <WaitlistProvider>
         <Smooth />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-deep" data-testid="skip-link">Skip to content</a>
-        <Header theme={theme} toggleTheme={toggle} />
+        <Header />
         <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -75,7 +74,7 @@ export default function App() {
             <Route path="/private-investors" element={<Investors />} />
             <Route path="/private-lenders" element={<PrivateLenders />} />
             <Route path="/brokers" element={<Brokers />} />
-            <Route path="/resdex" element={<ResdexPage />} />
+            <Route path="/rindex" element={<RinDexPage />} />
             <Route path="/instruments" element={<Instruments />} />
             <Route path="/instruments/:slug" element={<InstrumentDetail />} />
             <Route path="/pricing" element={<Pricing />} />
@@ -90,14 +89,16 @@ export default function App() {
             <Route path="/demo/copilot" element={<Copilot />} />
             <Route path="/demo/dashboard/borrower" element={<DashBorrower />} />
             <Route path="/demo/dashboard/dsa" element={<DashDsa />} />
-            <Route path="/demo/resdex" element={<ResdexDemo />} />
+            <Route path="/demo/rindex" element={<RinDexDemo />} />
             <Route path="/demo/lender-portal" element={<LenderPortal />} />
+            <Route path="/resdex" element={<Navigate to="/rindex" replace />} />
+            <Route path="/demo/resdex" element={<Navigate to="/demo/rindex" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
         <Footer />
         <StickyCta />
-        <Toaster position="bottom-center" theme={theme} toastOptions={{ style: { background: "rgb(var(--bg-panel))", color: "rgb(var(--text-primary))", border: "1px solid rgba(201,168,108,0.35)" } }} />
+        <Toaster position="bottom-center" theme="light" toastOptions={{ style: { background: "rgb(var(--bg-panel))", color: "rgb(var(--text-primary))", border: "1px solid rgba(15,23,42,0.12)" } }} />
       </WaitlistProvider>
     </BrowserRouter>
   );

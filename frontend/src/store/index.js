@@ -6,12 +6,6 @@ export function useLocal(key, initial) {
   return [v, set];
 }
 
-export function useTheme() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("rinkram_theme") || "dark");
-  useEffect(() => { document.documentElement.classList.toggle("light", theme === "light"); localStorage.setItem("rinkram_theme", theme); }, [theme]);
-  return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark"))];
-}
-
 export function useDemoRole() {
   return useLocal("rinkram_demoRole", null);
 }

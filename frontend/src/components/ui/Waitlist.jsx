@@ -36,7 +36,7 @@ export function WaitlistForm({ defaultRole = "borrower", topic = "", onDone, com
   );
   return (
     <form onSubmit={submit} noValidate className="space-y-4" data-testid="waitlist-form">
-      {topic && <p className="mono text-xs text-gold">Interest: {topic}</p>}
+      {topic && <p className="mono text-sm text-v500">Interest: {topic}</p>}
       <div className={compact ? "space-y-4" : "grid gap-4 sm:grid-cols-2"}>
         {fld("name", "Full name", "text", { autoComplete: "name" })}
         {fld("email", "Email", "email", { autoComplete: "email" })}
@@ -51,10 +51,10 @@ export function WaitlistForm({ defaultRole = "borrower", topic = "", onDone, com
         <textarea id="wl-message" data-testid="waitlist-message" className="input min-h-[96px]" value={f.message} onChange={set("message")} />
       </div>
       <button type="submit" className="btn btn-primary w-full sm:w-auto" data-testid="waitlist-submit">Join the waitlist</button>
-      <p className="text-xs text-ink3">{WAITLIST_MSG} No network request is made.</p>
+      <p className="text-sm text-ink3">{WAITLIST_MSG} No network request is made.</p>
       {saved > 0 && (
-        <p className="text-xs text-ink3" data-testid="waitlist-local-note">{saved} entr{saved === 1 ? "y" : "ies"} saved on this device.{" "}
-          <button type="button" className="underline hover:text-gold" data-testid="waitlist-clear" onClick={() => { clearWaitlist(); setSaved(0); toast("On-device data cleared"); }}>Clear on-device data</button>
+        <p className="text-sm text-ink3" data-testid="waitlist-local-note">{saved} entr{saved === 1 ? "y" : "ies"} saved on this device.{" "}
+          <button type="button" className="underline hover:text-v600" data-testid="waitlist-clear" onClick={() => { clearWaitlist(); setSaved(0); toast("On-device data cleared"); }}>Clear on-device data</button>
         </p>
       )}
     </form>

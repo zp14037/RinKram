@@ -26,8 +26,8 @@ export function Wordmark({ sub = true }) {
     <span className="inline-flex items-center gap-2.5 text-ink">
       <LogoMark />
       <span className="leading-none">
-        <span className="font-display text-[1.7rem] font-semibold tracking-tight">Rin<em className="font-normal italic text-gold">Kram</em></span>
-        {sub && <span className="mono mt-1 hidden text-[9.5px] uppercase tracking-[0.28em] text-ink3 xl:block">The honest rank</span>}
+        <span className="font-serif text-[1.7rem] font-semibold tracking-tight">Rin<em className="font-normal italic text-v500">Kram</em></span>
+        {sub && <span className="mono mt-1 hidden text-[14px] uppercase tracking-[0.28em] text-ink3 xl:block">The honest rank</span>}
       </span>
     </span>
   );
@@ -99,13 +99,13 @@ export function SectionHead({ eyebrow, title, lead, className = "", center = fal
 }
 
 export function Badge({ children, tone = "gold", icon: Icon }) {
-  const t = { gold: "border-gold/40 text-gold", ok: "border-ok/50 text-ok", warn: "border-warn/50 text-warn", violet: "border-v400/40 text-v400", mute: "border-ink/15 text-ink2" }[tone];
-  return <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-semibold", t)}>{Icon && <Icon size={12} />}{children}</span>;
+  const t = { gold: "border-gold/40 text-v500", ok: "border-ok/50 text-ok", warn: "border-warn/50 text-warn", violet: "border-v400/40 text-v400", mute: "border-ink/15 text-ink2" }[tone];
+  return <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[14px] font-semibold", t)}>{Icon && <Icon size={12} />}{children}</span>;
 }
 
 export function Disclaimer({ className = "", compact = false }) {
   return (
-    <p data-testid="illustrative-disclaimer" className={cn("flex gap-2 text-ink3", compact ? "text-xs" : "rounded-xl border border-warn/30 bg-warn/5 p-3.5 text-[13.5px]", className)}>
+    <p data-testid="illustrative-disclaimer" className={cn("flex gap-2 text-ink3", compact ? "text-sm" : "rounded-xl border border-warn/30 bg-warn/5 p-3.5 text-[14px]", className)}>
       <span className="mono shrink-0 text-warn">{compact ? "" : "NOTE"}</span><span>{DISCLAIMER}</span>
     </p>
   );
@@ -131,12 +131,12 @@ export function Modal({ open, onOpenChange, title, desc, children, side = "cente
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content data-lenis-prevent data-testid={testid} aria-describedby={desc ? undefined : undefined}
           className={cn("fixed z-[70] overflow-y-auto border border-gold/25 bg-panel p-6 shadow-lux data-[state=open]:animate-in data-[state=open]:fade-in-0", pos)}>
           <div className="mb-4 flex items-start justify-between gap-4">
             <Dialog.Title className="font-display text-2xl">{title}</Dialog.Title>
-            <Dialog.Close className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 text-ink2 hover:text-gold" aria-label="Close" data-testid="modal-close"><X size={18} /></Dialog.Close>
+            <Dialog.Close className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 text-ink2 hover:text-v600" aria-label="Close" data-testid="modal-close"><X size={18} /></Dialog.Close>
           </div>
           {desc && <Dialog.Description className="mb-4 text-sm text-ink2">{desc}</Dialog.Description>}
           {!desc && <Dialog.Description className="sr-only">{title}</Dialog.Description>}
@@ -154,7 +154,7 @@ export function Accordion({ items, className = "", testid = "accordion", default
       {items.map(([q, a], i) => (
         <div key={q}>
           <h3 className="font-sans text-base font-semibold">
-            <button type="button" aria-expanded={o === i} aria-controls={`${testid}-${i}`} onClick={() => setO(o === i ? -1 : i)} className="flex min-h-[56px] w-full items-center justify-between gap-4 py-3 text-left hover:text-gold">
+            <button type="button" aria-expanded={o === i} aria-controls={`${testid}-${i}`} onClick={() => setO(o === i ? -1 : i)} className="flex min-h-[56px] w-full items-center justify-between gap-4 py-3 text-left hover:text-v600">
               {q}<ChevronDown size={18} className={cn("shrink-0 transition-transform duration-200", o === i && "rotate-180")} />
             </button>
           </h3>

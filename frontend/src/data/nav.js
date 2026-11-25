@@ -6,7 +6,7 @@ export const NAV = [
     cols: [
       { title: "By type", links: [L("Personal", "/loans/personal"), L("Home", "/loans/home"), L("Loan against property", "/loans/lap"), L("Business / MSME", "/loans/business"), L("Education", "/loans/education"), L("Vehicle", "/loans/vehicle"), L("Gold", "/loans/gold")] },
       { title: "By institution", links: [L("Public sector banks", "/directory?kind=psu_bank"), L("Private banks", "/directory?kind=private_bank"), L("NBFCs & HFCs", "/directory?kind=nbfc&kind=hfc"), L("Digital lenders on the RBI DLA directory", "/directory?kind=fintech")] },
-      { title: "Featured sample products", note: "Illustrative", links: [L("SBI Personal Loan", "/products/state-bank-of-india-personal-loan", "Illustrative"), L("HDFC Bank Home Loan", "/products/hdfc-bank-home-loan", "Illustrative"), L("Bajaj Finance Personal Loan", "/products/bajaj-finance-personal-loan", "Illustrative"), L("All sample products", "/products")] },
+      { title: "Featured sample products", note: "Illustrative", links: [{ ...L("SBI Personal Loan", "/products/state-bank-of-india-personal-loan", "Illustrative"), logo: "state-bank-of-india" }, { ...L("HDFC Bank Home Loan", "/products/hdfc-bank-home-loan", "Illustrative"), logo: "hdfc-bank" }, { ...L("Bajaj Finance Personal Loan", "/products/bajaj-finance-personal-loan", "Illustrative"), logo: "bajaj-finance" }, L("All sample products", "/products")] },
     ],
     featured: { title: "Personalised rank stays free", body: "Preview it with a sample file. No paywall, no hard pull.", ctas: [L("Open directory", "/directory"), L("Preview rank", "/demo/personalised-rank")] },
   },
@@ -24,7 +24,7 @@ export const NAV = [
     cols: [
       { title: "Who lists", links: [L("Banks & NBFCs", "/private-lenders#who"), L("HFCs", "/private-lenders#who")] },
       { title: "Why list", links: [L("Dated policy", "/private-lenders#why"), L("Consented, complete files", "/private-lenders#why"), L("No paid rank", "/trust")] },
-      { title: "Tools", links: [L("Loan Resdex for lender ops", "/resdex"), L("Lender portal preview", "/demo/lender-portal"), L("Listing estimates", "/pricing")] },
+      { title: "Tools", links: [L("RinDex for lender ops", "/rindex"), L("Lender portal preview", "/demo/lender-portal"), L("Listing estimates", "/pricing")] },
     ],
     featured: { title: "Preview the lender portal", body: "Publish a policy locally, receive consented packs, update status.", ctas: [L("Private lenders", "/private-lenders"), L("Open portal demo", "/demo/lender-portal")] },
   },
@@ -33,10 +33,10 @@ export const NAV = [
     cols: [
       { title: "Find a verified DSA", links: [L("Sample DSA directory", "/brokers#directory")] },
       { title: "Become a partner", note: "Demo only", links: [L("Free KYC registration", "/brokers#partner"), L("Code of conduct", "/brokers#conduct")] },
-      { title: "Loan Resdex", links: [L("Anonymised cards", "/resdex"), L("Accept-to-unlock", "/resdex"), L("Masked contact", "/demo/masked-contact")] },
+      { title: "RinDex", links: [L("Anonymised cards", "/rindex"), L("Accept-to-unlock", "/rindex"), L("Masked contact", "/demo/masked-contact")] },
       { title: "Payout ledger", links: [L("Transparency pitch", "/brokers#payouts"), L("DSA dashboard demo", "/demo/dashboard/dsa")] },
     ],
-    featured: { title: "Search opt-in files the Naukri way", body: "Without a raw number dump.", ctas: [L("Brokers & DSAs", "/brokers"), L("Open Resdex demo", "/demo/resdex")] },
+    featured: { title: "Search opted-in files, never a number dump", body: "Without a raw number dump.", ctas: [L("Brokers & DSAs", "/brokers"), L("Open the RinDex demo", "/demo/rindex")] },
   },
   {
     key: "instruments", label: "Financial Instruments",
@@ -51,7 +51,7 @@ export const NAV = [
 
 export const FOOTER = {
   Product: [L("Directory", "/directory"), L("Sample products", "/products"), L("Pricing", "/pricing"), L("Product demos", "/demo")],
-  Partners: [L("Loan Resdex", "/resdex"), L("Brokers & DSAs", "/brokers"), L("Private lenders", "/private-lenders"), L("Private investors", "/private-investors")],
+  Partners: [L("RinDex", "/rindex"), L("Brokers & DSAs", "/brokers"), L("Private lenders", "/private-lenders"), L("Private investors", "/private-investors")],
   Trust: [L("How it works", "/how-it-works"), L("Trust & compliance", "/trust"), L("Not a lender", "/trust#not-a-lender"), L("Disclaimer", "/legal/disclaimer")],
   Contact: [L("Join the waitlist", "/contact"), L("Instruments explainers", "/instruments")],
 };

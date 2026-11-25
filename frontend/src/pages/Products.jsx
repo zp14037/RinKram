@@ -4,12 +4,13 @@ import { Btn, Disclaimer, Eyebrow, Page, Reveal, Badge } from "@/components/ui/k
 import { ExtLink, ProductCard, Tile } from "@/components/directory/cards";
 import { getLender, getProduct, getProducts, TYPE_LABEL, lenders } from "@/services";
 import { cn } from "@/lib/fmt";
+import { TM_LINE } from "@/data/constants";
 import { NotFound } from "@/pages/Info";
 
 const MAJORS = ["state-bank-of-india", "hdfc-bank", "icici-bank", "axis-bank", "kotak-mahindra-bank", "bajaj-finance", "tata-capital"];
 
 function Banner() {
-  return <div className="border-y border-warn/30 bg-warn/5"><p className="container-x py-3 text-[13px] text-warn" data-testid="products-banner">Every rate, fee and tenure on this page is illustrative sample data, not today's official tariff. Verify terms with the lender and its Key Fact Statement.</p></div>;
+  return <div className="border-y border-warn/30 bg-warn/5"><p className="container-x py-3 text-[14px] text-warn" data-testid="products-banner">Every rate, fee and tenure on this page is illustrative sample data, not today's official tariff. Verify terms with the lender and its Key Fact Statement.</p></div>;
 }
 
 export function Products() {
@@ -28,6 +29,7 @@ export function Products() {
         <p className="mb-4 text-ink2" aria-live="polite">{list.length} products</p>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
         <Disclaimer className="mt-10" />
+        <p className="mt-3 text-sm text-ink3" data-testid="tm-line">{TM_LINE}</p>
       </section>
     </Page>
   );
@@ -43,7 +45,7 @@ export function ProductDetail() {
   return (
     <Page title={p.name} desc={`${p.name}: illustrative sample product. Not a live offer.`}>
       <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink3"><Link to="/products" className="hover:text-gold">Products</Link> / {p.name}</nav>
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink3"><Link to="/products" className="hover:text-v600">Products</Link> / {p.name}</nav>
         <div className="flex items-center gap-5"><Tile name={l.name} size={72} /><div><Eyebrow>{TYPE_LABEL[p.type]} · {l.name}</Eyebrow><h1 className="display mt-3 !text-[clamp(2rem,6vw,3.4rem)]" data-testid="product-name">{p.name}</h1></div></div>
         <div className="mt-4"><Badge tone="warn">Illustrative sample data</Badge></div>
       </div></section>
@@ -72,7 +74,7 @@ export function LoansType() {
   return (
     <Page title={`${TYPE_LABEL[type]} loans`} desc={`Illustrative sample ${TYPE_LABEL[type].toLowerCase()} loan products ranked by the sample directory.`}>
       <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x"><Eyebrow>Loans · {TYPE_LABEL[type]}</Eyebrow><h1 className="display mt-4">{TYPE_LABEL[type]} loans.</h1><p className="mt-4 max-w-xl text-lg text-ink2">{DESC[type]}</p>
-        <div className="mt-6 flex flex-wrap gap-2">{Object.entries(TYPE_LABEL).map(([k, l]) => <Link key={k} to={`/loans/${k}`} className={cn("chip chip-btn inline-flex items-center", k === type && "!border-gold !text-gold")}>{l}</Link>)}</div></div></section>
+        <div className="mt-6 flex flex-wrap gap-2">{Object.entries(TYPE_LABEL).map(([k, l]) => <Link key={k} to={`/loans/${k}`} className={cn("chip chip-btn inline-flex items-center", k === type && "!border-gold !text-v600")}>{l}</Link>)}</div></div></section>
       <Banner />
       <section className="container-x py-12"><p className="mb-4 text-ink2">{list.length} sample products, in demo-rank order of their lenders.</p>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>

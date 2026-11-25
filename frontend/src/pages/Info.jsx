@@ -8,7 +8,7 @@ import { getBrokers, TYPE_LABEL } from "@/services";
 import { DISCLAIMER } from "@/data/constants";
 import { cn } from "@/lib/fmt";
 
-const Bullets = ({ items, tone = "text-gold" }) => <ul className="mt-4 space-y-2.5 text-ink2">{items.map((t) => <li key={t} className="flex gap-3"><Check size={16} className={cn("mt-1 shrink-0", tone)} />{t}</li>)}</ul>;
+const Bullets = ({ items, tone = "text-v500" }) => <ul className="mt-4 space-y-2.5 text-ink2">{items.map((t) => <li key={t} className="flex gap-3"><Check size={16} className={cn("mt-1 shrink-0", tone)} />{t}</li>)}</ul>;
 const Block = ({ id, title, children, className = "" }) => <Reveal className={cn("card-flat p-6 lg:p-8", className)}><div id={id}><h2 className="font-display text-2xl">{title}</h2>{children}</div></Reveal>;
 
 export function Investors() {
@@ -33,8 +33,8 @@ export function PrivateLenders() {
       </PageHead>
       <section className="container-x grid gap-5 py-14 md:grid-cols-2">
         <Block id="who" title="Who lists"><Bullets items={["Public and private sector banks", "NBFCs and housing finance companies", "DLA-listed fintech lenders (regulated entities only)"]} /></Block>
-        <Block id="why" title="Why list"><Bullets items={["Dated policy and KFS on a public page", "Consented, complete files, no raw dumps", "Unbiased display: no paid rank", "Resdex access is opt-in and mediated"]} /></Block>
-        <Block title="Listing estimates"><p className="mono mt-3 text-goldsoft">Estimate ₹50,000–₹2,00,000 / year by size band</p><p className="mt-2 text-sm text-ink2">Does not buy rank. Phase-0 design partners are listed free. Resdex for lender ops: estimate ₹25,000–₹1,00,000 / month. Not a live tariff.</p></Block>
+        <Block id="why" title="Why list"><Bullets items={["Dated policy and KFS on a public page", "Consented, complete files, no raw dumps", "Unbiased display: no paid rank", "RinDex access is opt-in and mediated"]} /></Block>
+        <Block title="Listing estimates"><p className="mono mt-3 text-v600">Estimate ₹50,000–₹2,00,000 / year by size band</p><p className="mt-2 text-sm text-ink2">Does not buy rank. Phase-0 design partners are listed free. RinDex for lender ops: estimate ₹25,000–₹1,00,000 / month. Not a live tariff.</p></Block>
         <Block title="Success fee note"><p className="mt-3 text-ink2">When RinKram is a lending service provider, the fee is paid by the regulated entity (estimate 0.15–0.40% of disbursed, or ₹250–₹1,000 per accepted file). Never by the borrower.</p></Block>
       </section>
     </Page>
@@ -44,9 +44,9 @@ export function PrivateLenders() {
 export function Brokers() {
   const bs = getBrokers();
   return (
-    <Page title="Brokers & DSAs" desc="Sample verified DSA profiles, Loan Resdex and payout transparency. No fees collected from borrowers.">
-      <PageHead eyebrow="Brokers & DSAs" lines={["Win files,", "not phone numbers."]} lead="Live policy, checklists, masked contact, a payout ledger and Resdex. No fees are collected from borrowers.">
-        <div className="mt-8 flex flex-wrap gap-3"><Btn to="/demo/resdex">Open the Resdex demo</Btn><Btn to="/demo/dashboard/dsa" variant="ghost">DSA dashboard demo</Btn></div></PageHead>
+    <Page title="Brokers & DSAs" desc="Sample verified DSA profiles, RinDex and payout transparency. No fees collected from borrowers.">
+      <PageHead eyebrow="Brokers & DSAs" lines={["Win files,", "not phone numbers."]} lead="Live policy, checklists, masked contact, a payout ledger and RinDex. No fees are collected from borrowers.">
+        <div className="mt-8 flex flex-wrap gap-3"><Btn to="/demo/rindex">Open the RinDex demo</Btn><Btn to="/demo/dashboard/dsa" variant="ghost">DSA dashboard demo</Btn></div></PageHead>
       <section className="container-x py-14" id="directory">
         <h2 className="h1">Sample DSA directory</h2>
         <p className="mt-2 text-sm text-ink3">Sample profiles. Ratings are placeholders, not reviews.</p>
@@ -54,7 +54,7 @@ export function Brokers() {
           <article key={b.id} className="card-lux p-5" data-testid={`broker-${b.slug}`}><h3 className="font-display text-xl">{b.displayName}</h3><p className="text-sm text-ink3">{b.city}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">{b.products.map((p) => <span key={p} className="chip">{TYPE_LABEL[p]}</span>)}</div>
             <div className="mt-4 flex flex-wrap items-center gap-2">{b.verifiedSample ? <Badge tone="ok">Verified (sample)</Badge> : <Badge tone="warn">Verification pending (sample)</Badge>}<Badge tone="mute">Rating {b.ratingPlaceholder} · placeholder</Badge></div></article>))}</div>
-        <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-gold/30 bg-panel p-5" data-testid="broker-resdex-banner"><p className="flex-1">Loan Resdex Starter: estimate ₹3,499–₹4,999 / 30 days. Not a live tariff.</p><Btn to="/pricing" size="sm">See estimate</Btn></div>
+        <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-gold/30 bg-panel p-5" data-testid="broker-rindex-banner"><p className="flex-1">RinDex Starter: estimate ₹3,499–₹4,999 / 30 days. Not a live tariff.</p><Btn to="/pricing" size="sm">See estimate</Btn></div>
       </section>
       <section className="container-x grid gap-5 pb-20 md:grid-cols-3">
         <Block id="partner" title="Become a partner"><p className="mt-3 text-ink2">Free KYC registration, demo only. Open the workspace preview and see how cases, masked contact and payouts fit together.</p></Block>
@@ -66,24 +66,24 @@ export function Brokers() {
 }
 
 const RSTEPS = [["Opt-in", "Borrower turns discoverability on. Default is off."], ["Anonymised card", "Amount band, city, income band, doc readiness, wide score band."], ["Request", "A partner asks. Caps apply."], ["Borrower accepts", "Nothing unlocks without a yes."], ["Masked unlock", "A file pack without a bureau CIR, and a RinKram line."], ["Credit on accept", "The credit is used only when the borrower accepts."]];
-export function ResdexPage() {
+export function RinDexPage() {
   return (
-    <Page title="Loan Resdex" desc="A Naukri-style search for opt-in borrower files: anonymised cards, accept-to-unlock, masked contact, credits.">
-      <PageHead eyebrow="Loan Resdex" lines={["Search files.", "Never dump numbers."]} lead="Naukri-style credits and controls, built for lending: anonymised cards, borrower-accept unlock and a masked line.">
-        <div className="mt-8 flex flex-wrap gap-3"><Btn to="/demo/resdex">Open the Resdex demo</Btn><Btn to="/pricing" variant="ghost">Credits estimate</Btn></div></PageHead>
-      <section className="container-x py-16"><ol className="grid gap-0 md:grid-cols-3" data-testid="resdex-steps">{RSTEPS.map(([t, d], i) => <Reveal as="li" key={t} delay={i * 0.05} className="border-t border-gold/30 p-6"><p className="mono text-gold">STEP 0{i + 1}</p><h3 className="mt-3 font-display text-xl">{t}</h3><p className="mt-2 text-ink2">{d}</p></Reveal>)}</ol></section>
+    <Page title="RinDex" desc="RinDex by RinKram: the opted-in borrower file index. Anonymised cards, borrower accept, masked line, credits on accept.">
+      <PageHead eyebrow="RinDex" lines={["Search files.", "Never dump numbers."]} lead="The opted-in borrower file index for DSAs, brokers and lenders: anonymised cards, borrower-accept unlock and a masked line.">
+        <div className="mt-8 flex flex-wrap gap-3"><Btn to="/demo/rindex">Open the RinDex demo</Btn><Btn to="/pricing" variant="ghost">Credits estimate</Btn></div></PageHead>
+      <section className="container-x py-16"><ol className="grid gap-0 md:grid-cols-3" data-testid="rindex-steps">{RSTEPS.map(([t, d], i) => <Reveal as="li" key={t} delay={i * 0.05} className="border-t border-gold/30 p-6"><p className="mono text-v500">STEP 0{i + 1}</p><h3 className="mt-3 font-display text-xl">{t}</h3><p className="mt-2 text-ink2">{d}</p></Reveal>)}</ol></section>
       <section className="container-x grid gap-5 pb-16 md:grid-cols-2">
-        <div className="card-flat border-ok/40 p-6"><p className="eyebrow !text-ok">RinKram Resdex</p><ul className="mt-4 space-y-2 text-ink2">{["Anonymised cards", "Borrower accept first", "Masked line after accept", "No bureau CIR in any pack", "Caps and block-this-firm"].map((t) => <li key={t} className="flex gap-2"><Check size={16} className="mt-1 text-ok" />{t}</li>)}</ul></div>
+        <div className="card-flat border-ok/40 p-6"><p className="eyebrow !text-ok">RinKram RinDex</p><ul className="mt-4 space-y-2 text-ink2">{["Anonymised cards", "Borrower accept first", "Masked line after accept", "No bureau CIR in any pack", "Caps and block-this-firm"].map((t) => <li key={t} className="flex gap-2"><Check size={16} className="mt-1 text-ok" />{t}</li>)}</ul></div>
         <div className="card-flat border-bad/40 p-6"><p className="eyebrow !text-bad">A direct file dump — we do not do this</p><ul className="mt-4 space-y-2 text-ink2">{["Raw mobile numbers on a list", "Files forwarded without consent", "Full CIR attached", "Same lead sold to many"].map((t) => <li key={t} className="flex gap-2"><X size={16} className="mt-1 text-bad" />{t}</li>)}</ul></div>
       </section>
-      <section className="container-x pb-20"><div className="card-flat p-6 lg:p-8"><h2 className="h1">Credits and controls, in plain language</h2><p className="mt-3 max-w-3xl text-ink2">Like a job-portal search plan, a partner buys credits. In the recommended billing rule a credit is used only when the borrower accepts. Borrowers can mark themselves not searchable at any time and block a firm entirely. Partners see daily request caps so nobody can spray.</p><Link to="/demo/resdex" className="mt-5 inline-flex items-center gap-2 font-semibold text-gold">Try it <ArrowRight size={16} /></Link></div></section>
+      <section className="container-x pb-20"><div className="card-flat p-6 lg:p-8"><h2 className="h1">Credits and controls, in plain language</h2><p className="mt-3 max-w-3xl text-ink2">A partner buys credits. In the recommended billing rule a credit is used only when the borrower accepts. Borrowers can mark themselves not searchable at any time and block a firm entirely. Partners see daily request caps so nobody can spray.</p><Link to="/demo/rindex" className="mt-5 inline-flex items-center gap-2 font-semibold text-v500">Try it <ArrowRight size={16} /></Link></div></section>
     </Page>
   );
 }
 
 const TRACKS = {
   borrower: ["Borrower", [["Fill one form", "PAN masked, documents as chips, Account Aggregator as a mock toggle."], ["Zero-Hit match", "A soft pull ranks lenders. No hard enquiry."], ["Enquiry-count screen", "One lender is one institutional enquiry; two in parallel can mean two."], ["Masked until KYC", "Talk on the RinKram line; release your number to one firm with consent."]]],
-  dsa: ["DSA / broker", [["Register free", "KYC registration, demo only."], ["Search Resdex", "Anonymised cards, request, wait for accept."], ["Work the file", "Pack without CIR, masked contact, checklist."], ["Track payouts", "Expected, paid, clawback."]]],
+  dsa: ["DSA / broker", [["Register free", "KYC registration, demo only."], ["Search RinDex", "Anonymised cards, request, wait for accept."], ["Work the file", "Pack without CIR, masked contact, checklist."], ["Track payouts", "Expected, paid, clawback."]]],
   lender: ["Lender", [["Publish policy", "Dated policy and KFS."], ["Receive consented packs", "Complete files, not raw dumps."], ["Update status", "Borrower sees where the file stands."], ["Rank stays unpaid", "Listing spend never changes rank."]]],
 };
 export function HowItWorks() {
@@ -93,7 +93,7 @@ export function HowItWorks() {
       <PageHead eyebrow="How it works" lines={["Three journeys.", "One honest rail."]} lead="Zero-Hit, one form, the enquiry-count screen and a mask until KYC." />
       <section className="container-x py-14">
         <Tabs label="Journey" value={t} onChange={setT} tabs={Object.entries(TRACKS).map(([k, v]) => [k, v[0]])} />
-        <ol className="mt-10 grid gap-5 md:grid-cols-4" data-testid="how-steps">{TRACKS[t][1].map(([a, b], i) => <li key={a} className="card-flat relative p-6"><span className="mono text-4xl text-gold/70">0{i + 1}</span><h3 className="mt-4 font-display text-xl">{a}</h3><p className="mt-2 text-ink2">{b}</p></li>)}</ol>
+        <ol className="mt-10 grid gap-5 md:grid-cols-4" data-testid="how-steps">{TRACKS[t][1].map(([a, b], i) => <li key={a} className="card-flat relative p-6"><span className="mono text-4xl text-v500/70">0{i + 1}</span><h3 className="mt-4 font-display text-xl">{a}</h3><p className="mt-2 text-ink2">{b}</p></li>)}</ol>
         <div className="mt-10 flex flex-wrap gap-3"><Btn to="/demo">Click through the demos</Btn><Btn to="/directory" variant="ghost">Explore the directory</Btn></div>
       </section>
     </Page>
@@ -105,9 +105,9 @@ export function Trust() {
     <Page title="Trust & compliance" desc="Neutrality, unpaid rank, data minimisation and plain-English consent. RinKram is not a lender.">
       <PageHead eyebrow="Trust" lines={["Neutral by", "construction."]} lead="Product posture, not legal advice." />
       <section className="container-x grid gap-5 py-14 md:grid-cols-2">
-        <Block title="Neutrality"><p className="mt-3 text-ink2">Rank is a published metric. Listing fees and Resdex spend never change public or personalised rank.</p></Block>
+        <Block title="Neutrality"><p className="mt-3 text-ink2">Rank is a published metric. Listing fees and RinDex spend never change public or personalised rank.</p></Block>
         <Block id="not-a-lender" title="Not a lender"><p className="mt-3 text-ink2">RinKram is not a lender and does not handle loan funds. No login fee, no processing fee payable to RinKram, no pay-to-apply. Fees payable to a lending service provider are paid by the regulated entity (Digital Lending Directions, 2025, para 9(iv)).</p></Block>
-        <Block title="Data minimisation"><p className="mt-3 text-ink2">We ask for what a lender needs, no more. A full bureau CIR is never forwarded or shown in Resdex or apply packs; at most an illustrative wide score band.</p></Block>
+        <Block title="Data minimisation"><p className="mt-3 text-ink2">We ask for what a lender needs, no more. A full bureau CIR is never forwarded or shown in RinDex or apply packs; at most an illustrative wide score band.</p></Block>
         <Block title="Consent in plain English"><p className="mt-3 text-ink2">You say yes to each release, you can see an audit log, and you can revoke. In this build everything stays on your device.</p></Block>
         <Block title="Team"><p className="mt-3 text-ink2">Founding team — placeholder.</p></Block>
         <Block title="Truthfulness"><Disclaimer className="mt-3" /></Block>
@@ -142,7 +142,7 @@ export function LegalDisclaimer() {
 export function NotFound() {
   return (
     <Page title="Page not found" desc="This page does not exist.">
-      <section className="wash grain relative flex min-h-[80vh] items-center pt-28"><div className="container-x"><p className="mono text-gold">404</p><h1 className="display mt-4">This line is not on the rail.</h1><p className="mt-5 text-lg text-ink2">The page you asked for is not here.</p><div className="mt-8 flex gap-3"><Btn to="/">Back home</Btn><Btn to="/directory" variant="ghost">Explore the directory</Btn></div></div></section>
+      <section className="wash grain relative flex min-h-[80vh] items-center pt-28"><div className="container-x"><p className="mono text-v500">404</p><h1 className="display mt-4">This line is not on the rail.</h1><p className="mt-5 text-lg text-ink2">The page you asked for is not here.</p><div className="mt-8 flex gap-3"><Btn to="/">Back home</Btn><Btn to="/directory" variant="ghost">Explore the directory</Btn></div></div></section>
     </Page>
   );
 }

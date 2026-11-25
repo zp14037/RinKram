@@ -26,3 +26,10 @@ Edit `src/data/lenders.js` (the `RAW` array; one string per product: `type|aprMi
 - No login fee, no processing fee payable to RinKram, no pay-to-apply. A full bureau CIR is never shown or forwarded.
 - Pricing figures are PRD v2 planning estimates, not a live tariff.
 - Built in JavaScript (JSX), not TypeScript, to fit the existing CRA scaffold; data shapes follow the brief's schemas.
+
+## Iteration 2 notes
+- Single light premium theme (no dark mode, no toggle). Tokens in `src/index.css` `:root`; Tailwind semantic colours read from them.
+- Type: Inter for UI and headings; Fraunces only for the home hero headline and the wordmark; IBM Plex Mono for ranks and figures.
+- Logos: `LogoMark` (`src/components/directory/cards.jsx`) tries `public/logos/{slug}.png`, then the Google favicon helper, then a monogram. Sample entities always use a monogram. Drop real files into `public/logos/` to override.
+- The partner file-search product is now **RinDex by RinKram** (`/rindex`, `/demo/rindex`; old `/resdex` URLs redirect).
+- Home has a new before/after section (`src/components/home/BeforeAfter.jsx`); complaint cards are paraphrased themes, not quotes.

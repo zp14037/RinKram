@@ -17,13 +17,14 @@ module.exports = {
         ok: c("success"), warn: c("warning"), bad: c("danger"),
       },
       fontFamily: {
-        display: ["Fraunces", "Georgia", "serif"],
-        sans: ["Manrope", "system-ui", "sans-serif"],
+        display: ["Inter", "system-ui", "sans-serif"],
+        serif: ["Fraunces", "Georgia", "serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
         mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(139,92,255,0.35), 0 20px 50px rgba(13,10,40,0.55)",
-        lux: "0 30px 80px -20px rgba(5,4,20,0.7)",
+        glow: "0 16px 40px rgba(60,40,120,0.12)",
+        lux: "0 12px 40px rgba(15,23,42,0.12)",
       },
       keyframes: {
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },

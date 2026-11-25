@@ -14,7 +14,7 @@ export function Instruments() {
       <section className="container-x py-14">
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-testid="instrument-list">
           {getInstruments().map((i, n) => (
-            <Reveal as="li" key={i.slug} delay={(n % 3) * 0.06}><Link to={`/instruments/${i.slug}`} className="card-lux group flex h-full flex-col p-6"><p className="mono text-gold">{String(n + 1).padStart(2, "0")}</p><h2 className="mt-3 font-display text-2xl">{i.title}</h2><p className="mt-2 flex-1 text-ink2">{i.summary}</p><span className="mt-5 flex items-center gap-2 text-sm font-semibold text-gold">Read the explainer <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span></Link></Reveal>
+            <Reveal as="li" key={i.slug} delay={(n % 3) * 0.06}><Link to={`/instruments/${i.slug}`} className="card-lux group flex h-full flex-col p-6"><p className="mono text-v500">{String(n + 1).padStart(2, "0")}</p><h2 className="mt-3 font-display text-2xl">{i.title}</h2><p className="mt-2 flex-1 text-ink2">{i.summary}</p><span className="mt-5 flex items-center gap-2 text-sm font-semibold text-v500">Read the explainer <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span></Link></Reveal>
           ))}
         </ul>
         <p className="mt-10 text-sm text-ink3">{EDU}</p>
@@ -30,7 +30,7 @@ export function InstrumentDetail() {
   const sec = (t, b) => <Reveal className="border-t border-ink/10 py-8"><h2 className="font-display text-2xl">{t}</h2>{b}</Reveal>;
   return (
     <Page title={i.title} desc={`${i.title}: an educational explainer with risks. Not an offer.`}>
-      <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x"><nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink3"><Link to="/instruments" className="hover:text-gold">Instruments</Link> / {i.title}</nav><Eyebrow>Explainer · education only</Eyebrow><h1 className="display mt-4 max-w-4xl" data-testid="instrument-title">{i.title}</h1><p className="mt-5 max-w-2xl text-lg text-ink2">{i.summary}</p></div></section>
+      <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x"><nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink3"><Link to="/instruments" className="hover:text-v600">Instruments</Link> / {i.title}</nav><Eyebrow>Explainer · education only</Eyebrow><h1 className="display mt-4 max-w-4xl" data-testid="instrument-title">{i.title}</h1><p className="mt-5 max-w-2xl text-lg text-ink2">{i.summary}</p></div></section>
       <section className="container-x grid gap-12 py-12 lg:grid-cols-[1.6fr_1fr]">
         <div>
           {sec("What it is", <p className="mt-3 text-ink2 leading-relaxed">{i.what}</p>)}

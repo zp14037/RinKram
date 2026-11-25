@@ -7,6 +7,8 @@ export const WAITLIST_MSG =
 export const RBI_URL = "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60403";
 export const REF_DATE = "2026-07-15";
 
+export const TM_LINE = "Logos are trademarks of their respective owners and are shown only to identify those institutions. No endorsement, sponsorship, or partnership is implied. Illustrative sample data for demonstration only.";
+
 export const IMG = {
   hall: "https://images.unsplash.com/photo-1647960563439-0160d88ca2b7?crop=entropy&cs=srgb&fm=jpg&q=80&w=1400",
   gate: "https://images.unsplash.com/photo-1743947197290-445abda983c9?crop=entropy&cs=srgb&fm=jpg&q=80&w=1400",
@@ -23,14 +25,14 @@ export const HERO_VARIANTS = [
 
 export const FAQ = [
   ["Is the personalised loan list really free?", "Yes. The directory, personalised rank, one-form apply and masked contact are free for borrowers in the recommended design. Nothing here is a paywall in front of your ranked lenders."],
-  ["Can a lender or DSA pay to rank higher?", "No. Rank is computed from a published metric. Listing fees and Resdex spend never change public or personalised rank."],
+  ["Can a lender or DSA pay to rank higher?", "No. Rank is computed from a published metric. Listing fees and RinDex spend never change public or personalised rank."],
   ["Is RinKram a lender?", "No. RinKram does not lend, does not handle loan funds and does not collect any fee from borrowers to apply. Fees payable to a lending service provider are paid by the regulated entity, not the borrower."],
   ["Are the rates on this site real?", "No. Every rate, fee, tenure, approval odds and rank is illustrative sample data. Check the lender's official site and Key Fact Statement."],
   ["What does 'Subject to legal review' mean?", "The optional Credit Readiness Coach is a design under review by counsel. Its packaging may change before launch; the core loan tools are meant to stay free."],
 ];
 
 export const PLACEHOLDER_STATS = [
-  { v: 31, s: "+", l: "Sample lenders in this directory", n: "Placeholder, not a live census" },
+  { v: 42, s: "+", l: "Sample lenders in this directory", n: "Placeholder, not a live census" },
   { v: 14, s: "", l: "Sample DSA and broker profiles", n: "Placeholder" },
   { v: 0, s: "", l: "Waitlist count", n: "Placeholder, not a production metric", plain: "—" },
 ];

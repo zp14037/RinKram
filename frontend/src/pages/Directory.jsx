@@ -7,6 +7,7 @@ import { LenderCard, aprRange } from "@/components/directory/cards";
 import { getLenders, KIND_LABEL, TYPE_LABEL, lenders } from "@/services";
 import { cn } from "@/lib/fmt";
 import { verificationLabel } from "@/data/lenders";
+import { TM_LINE } from "@/data/constants";
 
 const CITIES = [...new Set(lenders.flatMap((l) => l.cityHints || []))].sort();
 const GROUPS = [
@@ -63,6 +64,7 @@ export default function Directory() {
             <Btn to="/demo/personalised-rank" size="sm">Preview personalised rank</Btn>
           </div>
           <Disclaimer className="mt-5" />
+          <p className="mt-3 text-sm text-ink3" data-testid="tm-line">{TM_LINE}</p>
         </div>
       </section>
       <section className="container-x grid gap-10 py-10 lg:grid-cols-[18rem_1fr]">

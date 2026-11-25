@@ -39,7 +39,7 @@ export function DemoShell({ title, eyebrow = "Interactive demo", lead, desc, chi
             <span className="chip border-warn/40 text-warn">Sample data · no network</span>
             <span className="text-sm text-ink3">Preview as</span>
             {ROLES.map(([k, l]) => <button key={k} type="button" className="chip chip-btn" aria-pressed={role === k} data-testid={`role-${k}`} onClick={() => setRole(k)}>{l}</button>)}
-            <Link to="/" className="ml-auto text-sm font-semibold text-gold underline underline-offset-4" data-testid="leave-demo">Leave demo</Link>
+            <Link to="/" className="ml-auto text-sm font-semibold text-v500 underline underline-offset-4" data-testid="leave-demo">Leave demo</Link>
           </div>
         </div>
       </section>
@@ -52,7 +52,7 @@ export function RailGate({ title = "This would require a verified partner seat w
   const wl = useWaitlist();
   return (
     <div className="relative overflow-hidden rounded-2xl border border-gold/35 bg-gradient-to-br from-n700 to-v800 p-6" data-testid="rail-gate">
-      <Lock size={18} className="text-gold" />
+      <Lock size={18} className="text-v500" />
       <p className="mt-3 font-display text-xl">{title}</p>
       {body && <p className="mt-2 text-sm text-ink2">{body}</p>}
       <Btn size="sm" className="mt-4" onClick={() => wl({ topic, role, title: "Start the waitlist", note: "The rail is not live. This is a waitlist, not a checkout." })} data-testid="gate-waitlist">{cta}</Btn>
