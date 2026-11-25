@@ -33,3 +33,5 @@ Edit `src/data/lenders.js` (the `RAW` array; one string per product: `type|aprMi
 - Logos: `LogoMark` (`src/components/directory/cards.jsx`) tries `public/logos/{slug}.png`, then the Google favicon helper, then a monogram. Sample entities always use a monogram. Drop real files into `public/logos/` to override.
 - The partner file-search product is now **RinDex by RinKram** (`/rindex`, `/demo/rindex`; old `/resdex` URLs redirect).
 - Home has a new before/after section (`src/components/home/BeforeAfter.jsx`); complaint cards are paraphrased themes, not quotes.
+- Part B: sample conversational search (mock, client-only). Counters in localStorage: `rinkram_search_count_borrower` (home hero) and `rinkram_search_count_partner` (brokers + product pages, shared). 3 free, then an upgrade modal and redirect to `/pricing#borrowers` or `#partners`. Reset controls sit under each search box. Partner company choice: `rinkram_partner_company`.
+- Logos live in `public/logos/`; `src/data/logoFiles.js` maps slug to filename.

@@ -4,6 +4,7 @@ import { ArrowRight, Ban, Check, Lock, X } from "lucide-react";
 import { Badge, Btn, Disclaimer, Eyebrow, Page, Reveal, SectionHead, Tabs } from "@/components/ui/kit";
 import { PageHead } from "@/components/ui/PageHead";
 import { WaitlistForm } from "@/components/ui/Waitlist";
+import { PartnerSearchPanel } from "@/components/search/PartnerSearchPanel";
 import { getBrokers, TYPE_LABEL } from "@/services";
 import { DISCLAIMER } from "@/data/constants";
 import { cn } from "@/lib/fmt";
@@ -48,13 +49,18 @@ export function Brokers() {
       <PageHead eyebrow="Brokers & DSAs" lines={["Win files,", "not phone numbers."]} lead="Live policy, checklists, masked contact, a payout ledger and RinDex. No fees are collected from borrowers.">
         <div className="mt-8 flex flex-wrap gap-3"><Btn to="/demo/rindex">Open the RinDex demo</Btn><Btn to="/demo/dashboard/dsa" variant="ghost">DSA dashboard demo</Btn></div></PageHead>
       <section className="container-x py-14" id="directory">
-        <h2 className="h1">Sample DSA directory</h2>
-        <p className="mt-2 text-sm text-ink3">Sample profiles. Ratings are placeholders, not reviews.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-testid="broker-grid">{bs.map((b) => (
-          <article key={b.id} className="card-lux p-5" data-testid={`broker-${b.slug}`}><h3 className="font-display text-xl">{b.displayName}</h3><p className="text-sm text-ink3">{b.city}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">{b.products.map((p) => <span key={p} className="chip">{TYPE_LABEL[p]}</span>)}</div>
-            <div className="mt-4 flex flex-wrap items-center gap-2">{b.verifiedSample ? <Badge tone="ok">Verified (sample)</Badge> : <Badge tone="warn">Verification pending (sample)</Badge>}<Badge tone="mute">Rating {b.ratingPlaceholder} · placeholder</Badge></div></article>))}</div>
-        <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-gold/30 bg-panel p-5" data-testid="broker-rindex-banner"><p className="flex-1">RinDex Starter: estimate ₹3,499–₹4,999 / 30 days. Not a live tariff.</p><Btn to="/pricing" size="sm">See estimate</Btn></div>
+        <div className="grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
+          <div>
+            <h2 className="h1">Sample DSA directory</h2>
+            <p className="mt-2 text-sm text-ink3">Sample profiles. Ratings are placeholders, not reviews.</p>
+            <div className="mt-8 grid gap-5 md:grid-cols-2" data-testid="broker-grid">{bs.map((b) => (
+              <article key={b.id} className="card-lux p-5" data-testid={`broker-${b.slug}`}><h3 className="text-xl">{b.displayName}</h3><p className="text-sm text-ink3">{b.city}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">{b.products.map((p) => <span key={p} className="chip">{TYPE_LABEL[p]}</span>)}</div>
+                <div className="mt-4 flex flex-wrap items-center gap-2">{b.verifiedSample ? <Badge tone="ok">Verified (sample)</Badge> : <Badge tone="warn">Verification pending (sample)</Badge>}<Badge tone="mute">Rating {b.ratingPlaceholder} · placeholder</Badge></div></article>))}</div>
+            <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-v500/25 bg-white p-5" data-testid="broker-rindex-banner"><p className="flex-1">RinDex Starter: estimate ₹3,499–₹4,999 / 30 days. Not a live tariff.</p><Btn to="/pricing#partners" size="sm">See estimate</Btn></div>
+          </div>
+          <div className="order-first lg:order-none"><PartnerSearchPanel /></div>
+        </div>
       </section>
       <section className="container-x grid gap-5 pb-20 md:grid-cols-3">
         <Block id="partner" title="Become a partner"><p className="mt-3 text-ink2">Free KYC registration, demo only. Open the workspace preview and see how cases, masked contact and payouts fit together.</p></Block>

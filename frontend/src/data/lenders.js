@@ -1,4 +1,5 @@
 import { REF_DATE } from "./constants";
+import { LOGO_FILES } from "./logoFiles";
 
 // Illustrative only. Edit this list to change the directory. Order does not set rank; rank is computed below.
 // prods: "type|aprMin|aprMax|feePct|tenureMin|tenureMax"
@@ -94,7 +95,7 @@ export const lenders = base.map((b, i) => {
     demoVerified: true, dlaListedSample: b.kind === "fintech" || (b.kind === "nbfc" && h % 4 === 0),
     lastVerified, kfsRecent: days <= 60, publicRank: i + 1, rankReasons: reasonPool(b.slug, i),
     cityHints: b.cityHints, website: b.website, isSampleEntity: !b.website,
-    domain: b.website ? new URL(b.website).hostname.replace(/^www\./, "") : null, logo: b.website ? `/logos/${b.slug}.png` : null,
+    domain: b.website ? new URL(b.website).hostname.replace(/^www\./, "") : null, logo: b.website && LOGO_FILES[b.slug] ? `/logos/${LOGO_FILES[b.slug]}` : null,
     products: products.filter((p) => p.lenderId === b.slug).map((p) => p.id),
   };
 });

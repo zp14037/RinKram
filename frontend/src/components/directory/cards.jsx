@@ -22,7 +22,7 @@ export function LogoMark({ slug, name, size = 52, className = "", decorative = t
   return (
     <span className={cn("logo-tile grid shrink-0 place-items-center overflow-hidden", className)} style={{ width: size, height: size, padding: Math.round(size * 0.14) }}>
       <img src={srcs[i]} alt={decorative ? "" : `${label} logo`} loading="lazy" width={size} height={size} className="h-full w-full object-contain"
-        onError={() => setI(i + 1)} onLoad={(e) => { if (e.currentTarget.naturalWidth < 32) setI(i + 1); }} />
+        onError={() => setI(i + 1)} onLoad={(e) => { if (e.currentTarget.naturalWidth < 48) setI(i + 1); }} />
     </span>
   );
 }

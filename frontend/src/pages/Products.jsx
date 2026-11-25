@@ -4,6 +4,7 @@ import { Btn, Disclaimer, Eyebrow, Page, Reveal, Badge } from "@/components/ui/k
 import { ExtLink, ProductCard, Tile } from "@/components/directory/cards";
 import { getLender, getProduct, getProducts, TYPE_LABEL, lenders } from "@/services";
 import { cn } from "@/lib/fmt";
+import { PartnerSearchPanel } from "@/components/search/PartnerSearchPanel";
 import { TM_LINE } from "@/data/constants";
 import { NotFound } from "@/pages/Info";
 
@@ -21,15 +22,18 @@ export function Products() {
     <Page title="Sample products" desc="Illustrative sample loan products from major Indian banks and NBFCs. Not live offers.">
       <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x"><Eyebrow>Sample products library</Eyebrow><h1 className="display mt-4 max-w-4xl">Products, plainly illustrative.</h1><p className="mt-5 max-w-2xl text-lg text-ink2">{getProducts().length} sample products across {lenders.length} lenders. Compare shapes of cost, not today's price.</p></div></section>
       <Banner />
-      <section className="container-x py-12">
+      <section className="container-x grid gap-8 py-12 lg:grid-cols-[1fr_24rem] lg:items-start">
+        <div className="order-2 lg:order-1">
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by type">
           {[["all", "All"], ...Object.entries(TYPE_LABEL)].map(([k, l]) => <button key={k} type="button" className="chip chip-btn" aria-pressed={type === k} onClick={() => setType(k)} data-testid={`ptype-${k}`}>{l}</button>)}
           <button type="button" className="chip chip-btn" aria-pressed={maj} onClick={() => setMaj(!maj)} data-testid="ptype-majors">Major names only</button>
         </div>
         <p className="mb-4 text-ink2" aria-live="polite">{list.length} products</p>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+        <div className="grid gap-5 md:grid-cols-2">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
         <Disclaimer className="mt-10" />
         <p className="mt-3 text-sm text-ink3" data-testid="tm-line">{TM_LINE}</p>
+        </div>
+        <div className="order-1 lg:order-2"><PartnerSearchPanel /></div>
       </section>
     </Page>
   );
@@ -61,6 +65,7 @@ export function ProductDetail() {
           <Btn to={`/demo/personalised-rank?lender=${l.slug}`} className="w-full">Preview in personalised rank demo</Btn>
           <Btn to={`/directory/${l.slug}`} variant="ghost" className="w-full">View lender profile</Btn>
         </aside>
+        <div className="lg:col-start-2"><PartnerSearchPanel presetType={p.type} presetLender={l.short} /></div>
       </section>
     </Page>
   );
@@ -76,10 +81,11 @@ export function LoansType() {
       <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x"><Eyebrow>Loans · {TYPE_LABEL[type]}</Eyebrow><h1 className="display mt-4">{TYPE_LABEL[type]} loans.</h1><p className="mt-4 max-w-xl text-lg text-ink2">{DESC[type]}</p>
         <div className="mt-6 flex flex-wrap gap-2">{Object.entries(TYPE_LABEL).map(([k, l]) => <Link key={k} to={`/loans/${k}`} className={cn("chip chip-btn inline-flex items-center", k === type && "!border-gold !text-v600")}>{l}</Link>)}</div></div></section>
       <Banner />
-      <section className="container-x py-12"><p className="mb-4 text-ink2">{list.length} sample products, in demo-rank order of their lenders.</p>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+      <section className="container-x grid gap-8 py-12 lg:grid-cols-[1fr_24rem] lg:items-start"><div className="order-2 lg:order-1"><p className="mb-4 text-ink2">{list.length} sample products, in demo-rank order of their lenders.</p>
+        <div className="grid gap-5 md:grid-cols-2">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
         <div className="mt-10 flex flex-wrap gap-3"><Btn to={`/directory?product=${type}`}>See lenders in the directory</Btn><Btn to="/demo/personalised-rank" variant="ghost">Preview personalised rank</Btn></div>
-        <Disclaimer className="mt-8" /></section>
+        <Disclaimer className="mt-8" /></div>
+        <div className="order-1 lg:order-2"><PartnerSearchPanel presetType={type} /></div></section>
     </Page>
   );
 }

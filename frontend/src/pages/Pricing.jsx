@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Check } from "lucide-react";
 import { Accordion, Badge, Btn, Eyebrow, Page, Reveal, Tabs, Tick, Modal } from "@/components/ui/kit";
 import { useWaitlist } from "@/components/ui/Waitlist";
@@ -32,7 +33,13 @@ function PlanCard({ p, annual }) {
 }
 
 export function Pricing() {
-  const [aud, setAud] = useState("borrower");
+  const loc = useLocation();
+  const HASH = { "#borrowers": "borrower", "#partners": "dsa", "#lenders": "lender" };
+  const [aud, setAud] = useState(HASH[loc.hash] || "borrower");
+  useEffect(() => {
+    const a = HASH[loc.hash] || new URLSearchParams(loc.search).get("aud");
+    if (a) { setAud(a); setTimeout(() => document.querySelector('[data-testid="plan-grid"]')?.scrollIntoView({ behavior: "smooth", block: "center" }), 400); }
+  }, [loc.hash, loc.search]); // eslint-disable-line
   const [annual, setAnnual] = useState(false);
   const [open, setOpen] = useState(false);
   const cmp = comparison[aud];

@@ -6,6 +6,7 @@ import { Accordion, Badge, Btn, Counter, EASE, Eyebrow, MaskLines, Marquee, Page
 import { LogoMark, ProductCard, Tile, aprRange } from "@/components/directory/cards";
 import { BeforeAfter } from "@/components/home/BeforeAfter";
 import { LogoStrip } from "@/components/home/LogoStrip";
+import { BorrowerAsk } from "@/components/search/BorrowerAsk";
 import { WaitlistForm } from "@/components/ui/Waitlist";
 import { Disclaimer } from "@/components/ui/kit";
 import { FAQ, HERO_VARIANTS, IMG, PLACEHOLDER_STATS, TAGLINE } from "@/data/constants";
@@ -90,6 +91,7 @@ function Hero() {
               <Btn to="/demo/personalised-rank" variant="ghost" data-testid="hero-cta-preview">Preview personalised rank</Btn>
               <Link to="/how-it-works" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-v500 underline underline-offset-4" data-testid="hero-cta-how">How the rail works</Link>
             </Reveal>
+            <BorrowerAsk />
             <ul className="mt-10 grid gap-3" data-testid="trust-strip">
               {pills.map(([I, t, d], i) => (
                 <motion.li key={t} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2 + i * 0.1, duration: 0.7, ease: EASE }} className="flex items-start gap-3 rounded-2xl border border-gold/20 bg-panel/60 p-4 backdrop-blur">
