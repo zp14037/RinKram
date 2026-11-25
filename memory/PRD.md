@@ -28,3 +28,7 @@ Borrower, DSA/broker, lender ops, curious investor.
 - Resdex renamed RinDex (/rindex, /demo/rindex, redirects); no Naukri/Resdex copy.
 - Home before/after section with paraphrased complaint cards. Tested: iteration_2 clean.
 - Backlog: drop real logo files into public/logos/; always-mounted disabled Revoke / Clear buttons.
+
+## Iteration 3 (2026-07)
+- Real logos installed in public/logos (33 files), mapped in src/data/logoFiles.js.
+- Part B: mock conversational search. Borrower ask bar (home hero only) and sticky PartnerSearchPanel (/brokers, /products, /products/:slug, /loans/:type). 3 free searches per type (localStorage), upgrade modal, redirect to /pricing#borrowers or #partners; pricing reads hash. No LLM, no backend. Tested: iteration_3 clean.
