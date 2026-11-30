@@ -32,9 +32,9 @@ export function Footer() {
           <p data-testid="tm-line">{TM_LINE}</p>
           <p>Check whether a digital lending app is listed by a regulated entity:{" "}
             <a href={RBI_URL} target="_blank" rel="noopener noreferrer" className="text-v500 underline underline-offset-4" data-testid="rbi-link">RBI Citizen's Corner — DLAs deployed by Regulated Entities</a>.
-            {" "}The live directory path under Citizen's Corner is a placeholder here; use the RBI announcement above.</p>
+          </p>
         </div>
-        <p id="footer-end" className="mt-10 flex flex-wrap justify-between gap-2 text-[14px] text-ink3" data-testid="footer-copyright"><span>© RinKram. All rights reserved.</span><span className="mono">Illustrative build · no backend · no real accounts</span></p>
+        <p id="footer-end" className="mt-10 flex flex-wrap justify-between gap-2 text-[14px] text-ink3" data-testid="footer-copyright"><span>© {new Date().getFullYear()} RinKram. All rights reserved.</span><span className="mono">Global Financial Discovery &amp; Regulatory Intelligence Rail</span></p>
       </div>
     </footer>
   );

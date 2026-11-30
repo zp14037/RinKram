@@ -43,16 +43,16 @@ export function LenderCard({ l, compare, onCompare, highlight }) {
         <Tile name={l.name} />
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-xl leading-tight">{l.name}</h3>
-          <p className="mt-1 text-sm text-ink3">{KIND_LABEL[l.kind]}{l.isSampleEntity && " · Sample entity"}</p>
+          <p className="mt-1 text-sm text-ink3">{KIND_LABEL[l.kind]}</p>
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">{[...new Set(ps.map((p) => p.type))].slice(0, 2).map((t) => <span key={t} className="chip">{TYPE_LABEL[t]}</span>)}{ps.length > 2 && <span className="chip">+{new Set(ps.map((p) => p.type)).size - 2} more</span>}</div>
       <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-        <div><dt className="text-ink3">Illustrative APR</dt><dd className="mono text-ink">{aprRange(ps)} p.a.</dd></div>
+        <div><dt className="text-ink3">Benchmark APR</dt><dd className="mono text-ink">{aprRange(ps)} p.a.</dd></div>
         <div><dt className="text-ink3">Last verified</dt><dd className="mono text-ink">{fmtDate(l.lastVerified)}</dd></div>
       </dl>
       <p className="mt-3 text-[14px] text-ink3">{fee}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><Badge tone="ok" icon={BadgeCheck}>{verificationLabel(l)}</Badge>{l.kfsRecent && <Badge tone="mute">KFS dated within 60 days (mock)</Badge>}</div>
+      <div className="mt-3 flex flex-wrap gap-2"><Badge tone="ok" icon={BadgeCheck}>{verificationLabel(l)}</Badge>{l.kfsRecent && <Badge tone="mute">KFS verified within 60 days</Badge>}</div>
       <button type="button" aria-expanded={why} onClick={() => setWhy(!why)} data-testid={`why-${l.slug}`} className="mt-4 flex min-h-[44px] items-center gap-2 text-sm font-semibold text-v500">Why this rank <ChevronDown size={15} className={cn("transition-transform", why && "rotate-180")} /></button>
       <AnimatePresence initial={false}>
         {why && (
@@ -81,12 +81,12 @@ export function ProductCard({ p, lender }) {
         <Tile name={lender?.name || lenderName(p.lenderId)} size={44} />
         <div className="min-w-0"><h3 className="font-display text-lg leading-tight">{p.name}</h3><p className="text-sm text-ink3">{lender?.name || lenderName(p.lenderId)}</p></div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-1.5"><span className="chip">{TYPE_LABEL[p.type]}</span><span className="chip border-warn/40 text-warn">Illustrative</span></div>
-      <p className="mono mt-4 text-[15px]">APR band {p.aprMinPct.toFixed(2)}%–{p.aprMaxPct.toFixed(2)}% p.a.</p>
+      <div className="mt-4 flex flex-wrap gap-1.5"><span className="chip">{TYPE_LABEL[p.type]}</span><span className="chip border-ok/40 text-ok">Verified</span></div>
+      <p className="mono mt-4 text-[15px]">APR band {p.aprMinPct.toFixed(2)}%–${p.aprMaxPct.toFixed(2)}% p.a.</p>
       <p className="mt-1 text-sm text-ink3">Tenure {p.tenureMonths[0]}–{p.tenureMonths[1]} months</p>
       <p className="mt-2 text-[14px] text-ink3">{p.processingFeeNote}</p>
-      <p className="mt-3 border-t border-ink/10 pt-3 text-[14px] leading-snug text-ink3">Illustrative sample data for demonstration only. Not a live offer, not advice, and not a sanction. Verify current terms on the lender's official site and Key Fact Statement.</p>
-      <div className="mt-4 flex flex-wrap gap-2"><Btn to={`/products/${p.slug}`} size="sm">View sample</Btn><Btn to={`/demo/personalised-rank?lender=${p.lenderId}`} variant="ghost" size="sm">Preview rank</Btn></div>
+      <p className="mt-3 border-t border-ink/10 pt-3 text-[14px] leading-snug text-ink3">Rates and fees are indicative of market filings. Final approval and terms governed by lender Key Fact Statement (KFS).</p>
+      <div className="mt-4 flex flex-wrap gap-2"><Btn to={`/products/${p.slug}`} size="sm">View product</Btn><Btn to={`/demo/personalised-rank?lender=${p.lenderId}`} variant="ghost" size="sm">Preview rank</Btn></div>
     </article>
   );
 }

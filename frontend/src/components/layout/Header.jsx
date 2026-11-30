@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, ArrowUpRight } from "lucide-react";
+import { ChevronDown, MapPin, Menu, ArrowUpRight, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 import { Btn, EASE, Modal, Wordmark } from "@/components/ui/kit";
 import { NAV } from "@/data/nav";
+import { COUNTRIES, detectCountryCode } from "@/data/countries";
 import { LogoMark } from "@/components/directory/cards";
-import { useReducedMotion } from "@/store";
+import { useCountry, useReducedMotion, useScope } from "@/store";
 import { cn } from "@/lib/fmt";
 
 function Featured({ f, onNav }) {
@@ -101,6 +103,14 @@ export function Header() {
   const [open, setOpen] = useState(null);
   const [drawer, setDrawer] = useState(false);
   const [solid, setSolid] = useState(false);
+  const [scope, updateScope] = useScope();
+  const [country, setCountry] = useCountry();
+  const detectLocation = () => {
+    const detected = detectCountryCode();
+    setCountry(detected);
+    const label = COUNTRIES.find((c) => c.code === detected)?.name || detected;
+    toast.success(`Location set to ${label}`);
+  };
   const t = useRef({});
   const loc = useLocation();
   const panelRef = useRef(null);
@@ -123,8 +133,74 @@ export function Header() {
   };
   const lk = ({ isActive }) => cn("hidden min-h-[44px] items-center whitespace-nowrap px-2.5 text-[14px] font-semibold hover:text-v600 xl:inline-flex", isActive ? "text-v500" : "text-ink2");
   return (
-    <header ref={hdr} className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", solid || open ? "glass" : "border-b border-transparent")} onMouseLeave={leave} data-testid="site-header">
-      <div className="container-x !max-w-[1560px] flex h-[68px] items-center justify-between gap-3">
+    <header ref={hdr} className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", solid || open ? "glass" : "bg-white/85 backdrop-blur border-b border-ink/5")} onMouseLeave={leave} data-testid="site-header">
+      <div className="border-b border-ink/5 bg-[#F2F7FF]/90">
+        <div className="container-x !max-w-[1560px] flex h-10 items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1" role="group" aria-label="Platform scope" data-testid="scope-switcher">
+              {[
+                ["All", "All"],
+                ["National (India)", `National (${country.flag} ${country.name})`],
+                ["International (Global)", "International (Foreign)"],
+              ].map(([val, lbl]) => (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => updateScope(val)}
+                  aria-pressed={scope === val}
+                  className={cn(
+                    "rounded-full px-2.5 py-0.5 font-semibold transition-colors whitespace-nowrap",
+                    scope === val ? "bg-[#0066FF] text-white" : "text-ink2 hover:text-[#0066FF]"
+                  )}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+            <div className="hidden items-center gap-1.5 border-l border-ink/15 pl-2 md:flex">
+              <MapPin size={13} className="text-[#0066FF]" />
+              <label htmlFor="country-select" className="sr-only">Your country</label>
+              <select
+                id="country-select"
+                data-testid="country-selector"
+                value={country.code}
+                onChange={(e) => setCountry(e.target.value)}
+                className="rounded-full border border-[#BFD9FF] bg-white px-2.5 py-0.5 text-xs font-semibold text-ink focus:outline-none"
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.flag} {c.name} ({c.currency})
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={detectLocation}
+                className="rounded-full px-2 py-0.5 text-[11px] font-semibold text-[#0066FF] hover:bg-white"
+                title="Auto-detect country from device timezone"
+              >
+                Detect
+              </button>
+            </div>
+          </div>
+          <div className="hidden items-center gap-3 font-semibold text-[#0066FF] lg:flex">
+            <Link to="/pricing#borrowers" className="flex items-center gap-1 rounded-full bg-[#0066FF]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0066FF] hover:bg-[#0066FF] hover:text-white transition-colors">
+              <Sparkles size={11} /> FastTrack Concierge (₹1,499)
+            </Link>
+            <span className="text-ink3">|</span>
+            <Link to="/ecb" className="hover:underline">ECB Loans</Link>
+            <span className="text-ink3">|</span>
+            <Link to="/fdi" className="hover:underline">FDI Equity</Link>
+            <span className="text-ink3">|</span>
+            <Link to="/company-formation" className="hover:underline">Formation</Link>
+            <span className="text-ink3">|</span>
+            <Link to="/calculators" className="hover:underline">Calculators</Link>
+            <span className="text-ink3">|</span>
+            <Link to="/blog" className="hover:underline">50 Briefings</Link>
+          </div>
+        </div>
+      </div>
+      <div className="container-x !max-w-[1560px] flex h-[64px] items-center justify-between gap-3">
         <Link to="/" aria-label="RinKram home" data-testid="logo-link" className="shrink-0"><Wordmark sub={false} /></Link>
         <nav aria-label="Primary" className="hidden items-center lg:flex">
           {NAV.map((n, i) => (
@@ -135,11 +211,14 @@ export function Header() {
               {open === n.key && <motion.span layoutId="navline" className="absolute inset-x-2.5 bottom-1.5 h-px bg-gold" />}
             </button>
           ))}
-          <NavLink to="/pricing" className={lk} data-testid="nav-pricing">Pricing</NavLink>
+          <NavLink to="/pricing" className={lk} data-testid="nav-pricing">Pricing &amp; Concierge</NavLink>
           <NavLink to="/how-it-works" className={cn(lk({ isActive: false }), "!hidden min-[1440px]:!inline-flex")} data-testid="nav-how">How it works</NavLink>
         </nav>
         <div className="flex items-center gap-2">
           <Link to="/demo" className="hidden min-h-[44px] items-center whitespace-nowrap px-2 text-[14px] font-semibold text-ink2 hover:text-v600 min-[1600px]:inline-flex" data-testid="header-preview">Preview the product</Link>
+          <Btn to="/pricing#borrowers" variant="ghost" size="sm" className="hidden md:inline-flex border-[#0066FF]/30 text-[#0066FF] hover:bg-[#F2F7FF] text-[13px]">
+            <Sparkles size={13} className="mr-1" /> FastTrack
+          </Btn>
           <Btn to="/directory" size="sm" className="hidden xl:inline-flex text-[14px]" data-testid="header-explore"><span className="min-[1440px]:hidden">Directory</span><span className="hidden min-[1440px]:inline">Explore the directory</span></Btn>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 xl:hidden" aria-label="Open menu" aria-expanded={drawer} data-testid="hamburger" onClick={() => setDrawer(true)}><Menu size={20} /></button>
         </div>

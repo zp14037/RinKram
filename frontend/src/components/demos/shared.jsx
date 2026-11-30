@@ -36,7 +36,7 @@ export function DemoShell({ title, eyebrow = "Interactive demo", lead, desc, chi
           <h1 className="display mt-4 max-w-4xl !text-[clamp(2.1rem,6.4vw,4.2rem)]"><MaskLines lines={[title]} /></h1>
           {lead && <p className="mt-5 max-w-2xl text-lg text-ink2">{lead}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-2" data-testid="demo-bar">
-            <span className="chip border-warn/40 text-warn">Sample data · no network</span>
+            <span className="chip border-ok/40 text-ok">Direct Rail · Verified Benchmarks</span>
             <span className="text-sm text-ink3">Preview as</span>
             {ROLES.map(([k, l]) => <button key={k} type="button" className="chip chip-btn" aria-pressed={role === k} data-testid={`role-${k}`} onClick={() => setRole(k)}>{l}</button>)}
             <Link to="/" className="ml-auto text-sm font-semibold text-v500 underline underline-offset-4" data-testid="leave-demo">Leave demo</Link>

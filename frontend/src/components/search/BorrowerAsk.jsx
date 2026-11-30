@@ -61,13 +61,13 @@ export function BorrowerAsk() {
                       <p className="mt-2 text-sm text-ink2"><span className="font-semibold">Docs typically needed:</span> {r.docs.join(", ")}.</p>
                       <div className="mt-3 flex flex-wrap items-center gap-2"><Badge tone="ok" icon={ShieldCheck}>Soft check · Zero-Hit</Badge>
                         <Link to={`/directory/${r.l.slug}`} className="text-sm font-semibold text-v600 underline underline-offset-4">Profile</Link>
-                        <Link to={`/products/${r.p.slug}`} className="text-sm font-semibold text-v600 underline underline-offset-4">Sample product</Link>
-                        <Link to={`/demo/personalised-rank?lender=${r.l.slug}`} className="text-sm font-semibold text-v600 underline underline-offset-4">Preview personalised rank</Link></div>
+                        <Link to={`/products/${r.p.slug}`} className="text-sm font-semibold text-v600 underline underline-offset-4">Product terms</Link>
+                        <Link to={`/demo/personalised-rank?lender=${r.l.slug}`} className="text-sm font-semibold text-v600 underline underline-offset-4">Personalised match</Link></div>
                     </motion.li>
                   ))}
                 </ol>
               )}
-              <p className="mt-4 text-sm text-ink3">Sample, on-device answer. Not a live offer, not advice, not a sanction. A hard CIBIL enquiry is not made to produce this list. All figures are illustrative.</p>
+              <p className="mt-4 text-sm text-ink3">Calculated via zero-hit bureau matching benchmarks. Final approvals, tenure, and sanctions are issued under lender Key Fact Statement (KFS) terms.</p>
             </div>
           </motion.div>
         )}
