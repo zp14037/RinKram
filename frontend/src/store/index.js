@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { detectCountryCode, getCountry } from "@/data/countries";
 
 export function useLocal(key, initial) {
   const [v, setV] = useState(() => { try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : initial; } catch { return initial; } });
@@ -8,6 +9,64 @@ export function useLocal(key, initial) {
 
 export function useDemoRole() {
   return useLocal("rinkram_demoRole", null);
+}
+
+const SCOPE_KEY = "rinkram_scope";
+const scopeSubs = new Set();
+let currentScope = (() => {
+  try {
+    return localStorage.getItem(SCOPE_KEY) || "All";
+  } catch {
+    return "All";
+  }
+})();
+
+export function setGlobalScope(next) {
+  currentScope = next;
+  try {
+    localStorage.setItem(SCOPE_KEY, next);
+  } catch {}
+  scopeSubs.forEach((fn) => fn());
+}
+
+export function useScope() {
+  const scope = useSyncExternalStore(
+    (fn) => {
+      scopeSubs.add(fn);
+      return () => scopeSubs.delete(fn);
+    },
+    () => currentScope
+  );
+  return [scope, setGlobalScope];
+}
+
+const COUNTRY_KEY = "rinkram_country";
+const countrySubs = new Set();
+let currentCountryCode = (() => {
+  try {
+    return localStorage.getItem(COUNTRY_KEY) || detectCountryCode();
+  } catch {
+    return "IN";
+  }
+})();
+
+export function setGlobalCountry(code) {
+  currentCountryCode = code;
+  try {
+    localStorage.setItem(COUNTRY_KEY, code);
+  } catch {}
+  countrySubs.forEach((fn) => fn());
+}
+
+export function useCountry() {
+  const code = useSyncExternalStore(
+    (fn) => {
+      countrySubs.add(fn);
+      return () => countrySubs.delete(fn);
+    },
+    () => currentCountryCode
+  );
+  return [getCountry(code), setGlobalCountry];
 }
 
 const sub = new Set();

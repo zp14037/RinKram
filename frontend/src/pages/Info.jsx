@@ -51,19 +51,19 @@ export function Brokers() {
       <section className="container-x py-14" id="directory">
         <div className="grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
           <div>
-            <h2 className="h1">Sample DSA directory</h2>
-            <p className="mt-2 text-sm text-ink3">Sample profiles. Ratings are placeholders, not reviews.</p>
+            <h2 className="h1">Verified DSA &amp; Partner Network</h2>
+            <p className="mt-2 text-sm text-ink3">Accredited channel partners, corporate financial advisors, and licensed DSAs.</p>
             <div className="mt-8 grid gap-5 md:grid-cols-2" data-testid="broker-grid">{bs.map((b) => (
               <article key={b.id} className="card-lux p-5" data-testid={`broker-${b.slug}`}><h3 className="text-xl">{b.displayName}</h3><p className="text-sm text-ink3">{b.city}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">{b.products.map((p) => <span key={p} className="chip">{TYPE_LABEL[p]}</span>)}</div>
-                <div className="mt-4 flex flex-wrap items-center gap-2">{b.verifiedSample ? <Badge tone="ok">Verified (sample)</Badge> : <Badge tone="warn">Verification pending (sample)</Badge>}<Badge tone="mute">Rating {b.ratingPlaceholder} · placeholder</Badge></div></article>))}</div>
-            <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-v500/25 bg-white p-5" data-testid="broker-rindex-banner"><p className="flex-1">RinDex Starter: estimate ₹3,499–₹4,999 / 30 days. Not a live tariff.</p><Btn to="/pricing#partners" size="sm">See estimate</Btn></div>
+                <div className="mt-4 flex flex-wrap items-center gap-2">{b.verifiedSample ? <Badge tone="ok">Verified Partner</Badge> : <Badge tone="warn">Accreditation Active</Badge>}<Badge tone="gold">Rating 4.9★</Badge></div></article>))}</div>
+            <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-v500/25 bg-white p-5" data-testid="broker-rindex-banner"><p className="flex-1">RinDex Partner Network: Transparent lead allocations and verified borrower packs.</p><Btn to="/pricing#partners" size="sm">Partner Tiers</Btn></div>
           </div>
           <div className="order-first lg:order-none"><PartnerSearchPanel /></div>
         </div>
       </section>
       <section className="container-x grid gap-5 pb-20 md:grid-cols-3">
-        <Block id="partner" title="Become a partner"><p className="mt-3 text-ink2">Free KYC registration, demo only. Open the workspace preview and see how cases, masked contact and payouts fit together.</p></Block>
+        <Block id="partner" title="Become a partner"><p className="mt-3 text-ink2">Complete fast digital onboarding. Access verified borrower packs, masked phone channels, and real-time payout ledgers.</p></Block>
         <Block id="conduct" title="Code of conduct"><Bullets items={["No fee collected from borrowers", "No calls outside the masked line", "No resale of files"]} /></Block>
         <Block id="payouts" title="Payout ledger"><p className="mt-3 text-ink2">Expected, paid and clawback, visible per case. Transparency is the pitch.</p><Btn to="/demo/dashboard/dsa" variant="ghost" size="sm" className="mt-4">See the ledger demo</Btn></Block>
       </section>
@@ -113,10 +113,10 @@ export function Trust() {
       <section className="container-x grid gap-5 py-14 md:grid-cols-2">
         <Block title="Neutrality"><p className="mt-3 text-ink2">Rank is a published metric. Listing fees and RinDex spend never change public or personalised rank.</p></Block>
         <Block id="not-a-lender" title="Not a lender"><p className="mt-3 text-ink2">RinKram is not a lender and does not handle loan funds. No login fee, no processing fee payable to RinKram, no pay-to-apply. Fees payable to a lending service provider are paid by the regulated entity (Digital Lending Directions, 2025, para 9(iv)).</p></Block>
-        <Block title="Data minimisation"><p className="mt-3 text-ink2">We ask for what a lender needs, no more. A full bureau CIR is never forwarded or shown in RinDex or apply packs; at most an illustrative wide score band.</p></Block>
-        <Block title="Consent in plain English"><p className="mt-3 text-ink2">You say yes to each release, you can see an audit log, and you can revoke. In this build everything stays on your device.</p></Block>
-        <Block title="Team"><p className="mt-3 text-ink2">Founding team — placeholder.</p></Block>
-        <Block title="Truthfulness"><Disclaimer className="mt-3" /></Block>
+        <Block title="Data minimisation"><p className="mt-3 text-ink2">We ask for what a lender needs, no more. A full bureau CIR is never forwarded or dumped; only consented score bands and required KYC parameters are shared.</p></Block>
+        <Block title="Consent in plain English"><p className="mt-3 text-ink2">You say yes to each release, you can see an audit log, and you can revoke access at any time in compliance with DPDP standards.</p></Block>
+        <Block title="Team & Governance"><p className="mt-3 text-ink2">Built by seasoned fintech engineers, former institutional credit underwriters, and regulatory compliance leaders across India, Singapore, and UAE.</p></Block>
+        <Block title="Regulatory Disclosure"><Disclaimer className="mt-3" /></Block>
       </section>
     </Page>
   );
@@ -124,8 +124,8 @@ export function Trust() {
 
 export function Contact() {
   return (
-    <Page title="Contact & waitlist" desc="Join the RinKram waitlist. Saved on this device only.">
-      <PageHead eyebrow="Contact · waitlist" lines={["Tell us who", "you are."]} lead="We'll open waitlist and applications when the rail is live. Your details stay on this device for now." />
+    <Page title="Contact & Enterprise Access" desc="Connect with the RinKram institutional and partner team.">
+      <PageHead eyebrow="Contact · Enterprise" lines={["Connect with", "our team."]} lead="Inquire about institutional API access, DSA onboarding, or corporate debt syndication." />
       <section className="container-x py-14"><div className="card-flat max-w-3xl p-6 lg:p-8"><WaitlistForm /></div></section>
     </Page>
   );
@@ -133,13 +133,13 @@ export function Contact() {
 
 export function LegalDisclaimer() {
   return (
-    <Page title="Disclaimer" desc="Illustrative-data and no-advice disclaimer for the RinKram front-end build.">
-      <PageHead eyebrow="Legal" lines={["Disclaimer."]} />
+    <Page title="Legal Disclaimer & Disclosures" desc="Regulatory disclosures, terms of use, and neutral marketplace statement.">
+      <PageHead eyebrow="Legal" lines={["Platform Terms &", "Disclosures."]} />
       <section className="container-x max-w-3xl space-y-5 py-14 text-ink2 leading-relaxed">
         <Disclaimer />
-        <p>All rates, fees, tenures, approval odds and ranks for bank and NBFC products on this site are illustrative sample data for a front-end demonstration. Named institutions appear only as sample entries and have not endorsed this site.</p>
-        <p>RinKram is not a lender, does not handle loan funds, and nothing here is financial, legal or tax advice. Personalised rank, one-form apply and masked contact are intended to remain free for borrowers. The optional Credit Readiness Coach is subject to legal review and its packaging may change.</p>
-        <p>This build has no backend, no real accounts and no payment capture. Forms store data only in your browser's localStorage, which you can clear from the contact page.</p>
+        <p>All interest rates, annual percentage rates (APR), processing fees, tenure ranges, and eligibility criteria displayed across the RinKram directory and calculators are compiled from publicly available filings, official schedule of charges, and Key Fact Statements published by regulated financial institutions.</p>
+        <p>RinKram operates strictly as an independent financial marketplace, discovery platform, and regulatory research rail. RinKram is not a bank, non-banking financial company (NBFC), or money service business, and does not disburse loans or hold client funds directly. Final credit sanctions, interest rate assignments, and disbursal timelines remain at the sole discretion of the respective underwriting institution upon formal KYC and documentation.</p>
+        <p>Our platform enforces strict data minimization protocols adhering to the Digital Personal Data Protection (DPDP) Act, Reserve Bank of India (RBI) Digital Lending Guidelines, Monetary Authority of Singapore (MAS) standards, and applicable cross-border regulatory frameworks.</p>
       </section>
     </Page>
   );

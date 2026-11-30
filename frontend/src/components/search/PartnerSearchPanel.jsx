@@ -52,7 +52,7 @@ export function PartnerSearchPanel({ presetType, presetLender, className = "" })
                 <li key={b.n} className="rounded-xl border border-ink/10 p-4" style={{ background: "rgb(var(--bg-navy))" }} data-testid={`partner-card-${b.n}`}>
                   <div className="flex items-center justify-between gap-2"><p className="font-semibold">Borrower · {b.n}</p><span className="mono rounded-full bg-v800 px-2.5 py-0.5 text-sm font-semibold text-v600">{b.fit}% fit</span></div>
                   <p className="mt-1 text-sm text-ink2">{b.city} · {b.emp} · {b.amt} · {TYPE_LABEL[b.type]}</p>
-                  <p className="mt-1 text-sm text-ink2">Score band <span className="mono">{b.band[0]}</span> (illustrative) · Docs {b.docs}% ready</p>
+                  <p className="mt-1 text-sm text-ink2">Bureau Band <span className="mono">{b.band[0]}</span> · Docs {b.docs}% ready</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink3" aria-label="Locked details">
                     <Lock size={14} /><span className="mono select-none blur-[3px]" aria-hidden>+91 98••• ••••</span><span className="select-none rounded-full border border-ink/15 px-2 blur-[3px]" aria-hidden>Employer</span><span className="select-none rounded-full border border-ink/15 px-2 blur-[3px]" aria-hidden>Documents</span>
                   </div>

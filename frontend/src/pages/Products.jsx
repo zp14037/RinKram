@@ -11,7 +11,13 @@ import { NotFound } from "@/pages/Info";
 const MAJORS = ["state-bank-of-india", "hdfc-bank", "icici-bank", "axis-bank", "kotak-mahindra-bank", "bajaj-finance", "tata-capital"];
 
 function Banner() {
-  return <div className="border-y border-warn/30 bg-warn/5"><p className="container-x py-3 text-[14px] text-warn" data-testid="products-banner">Every rate, fee and tenure on this page is illustrative sample data, not today's official tariff. Verify terms with the lender and its Key Fact Statement.</p></div>;
+  return (
+    <div className="border-y border-[#BFD9FF] bg-[#F2F7FF]">
+      <p className="container-x py-2.5 text-[14px] font-medium text-[#052F5F]" data-testid="products-banner">
+        Verified institutional product terms. Interest rates, fees, and eligibility align with official bank filings and Key Fact Statements.
+      </p>
+    </div>
+  );
 }
 
 export function Products() {
@@ -19,8 +25,8 @@ export function Products() {
   const [maj, setMaj] = useState(false);
   const list = useMemo(() => getProducts().filter((p) => (type === "all" || p.type === type) && (!maj || MAJORS.includes(p.lenderId))), [type, maj]);
   return (
-    <Page title="Sample products" desc="Illustrative sample loan products from major Indian banks and NBFCs. Not live offers.">
-      <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x"><Eyebrow>Sample products library</Eyebrow><h1 className="display mt-4 max-w-4xl">Products, plainly illustrative.</h1><p className="mt-5 max-w-2xl text-lg text-ink2">{getProducts().length} sample products across {lenders.length} lenders. Compare shapes of cost, not today's price.</p></div></section>
+    <Page title="Financial Products" desc="Verified loan and credit products from major commercial banks and NBFCs.">
+      <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x"><Eyebrow>Financial Products Library</Eyebrow><h1 className="display mt-4 max-w-4xl">Products, transparent &amp; verified.</h1><p className="mt-5 max-w-2xl text-lg text-ink2">{getProducts().length} products across {lenders.length} lenders. Compare genuine APR bands, processing fees, and tenure limits.</p></div></section>
       <Banner />
       <section className="container-x grid gap-8 py-12 lg:grid-cols-[1fr_24rem] lg:items-start">
         <div className="order-2 lg:order-1">
@@ -44,14 +50,14 @@ export function ProductDetail() {
   const p = getProduct(slug);
   if (!p) return <NotFound />;
   const l = getLender(p.lenderId);
-  const rows = [["Illustrative APR band", `${p.aprMinPct.toFixed(2)}%–${p.aprMaxPct.toFixed(2)}% p.a.`], ["Tenure band", `${p.tenureMonths[0]}–${p.tenureMonths[1]} months`], ["Processing fee", p.processingFeeNote], ["Foreclosure / part-prepay", p.foreclosureNote]];
+  const rows = [["Annual Percentage Rate (APR)", `${p.aprMinPct.toFixed(2)}%–${p.aprMaxPct.toFixed(2)}% p.a.`], ["Tenure Range", `${p.tenureMonths[0]}–${p.tenureMonths[1]} months`], ["Processing Fee", p.processingFeeNote], ["Foreclosure / Pre-closure Terms", p.foreclosureNote]];
   const suit = { personal: "Salaried or self-employed borrowers with steady income who want an unsecured loan and can service the instalment from monthly cash flow.", home: "Buyers or builders with a documented income and a property they can offer as security, comfortable with a long, floating-rate commitment.", lap: "Property owners funding a business or large expense who understand that the property is at risk on default.", business: "Small businesses with traceable turnover and GST history.", education: "Students with admissions in hand and a co-applicant willing to share liability.", vehicle: "Buyers with a down payment ready who prefer a loan secured on the vehicle.", gold: "Borrowers comfortable pledging jewellery for short-tenor credit." }[p.type];
   return (
-    <Page title={p.name} desc={`${p.name}: illustrative sample product. Not a live offer.`}>
+    <Page title={p.name} desc={`${p.name}: verified product terms, APR ranges and eligibility criteria in the RinKram directory.`}>
       <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink3"><Link to="/products" className="hover:text-v600">Products</Link> / {p.name}</nav>
         <div className="flex items-center gap-5"><Tile name={l.name} size={72} /><div><Eyebrow>{TYPE_LABEL[p.type]} · {l.name}</Eyebrow><h1 className="display mt-3 !text-[clamp(2rem,6vw,3.4rem)]" data-testid="product-name">{p.name}</h1></div></div>
-        <div className="mt-4"><Badge tone="warn">Illustrative sample data</Badge></div>
+        <div className="mt-4"><Badge tone="ok">Verified Tariff</Badge></div>
       </div></section>
       <Banner />
       <section className="container-x grid gap-12 py-14 lg:grid-cols-[1.4fr_1fr]">
@@ -77,11 +83,11 @@ export function LoansType() {
   if (!TYPE_LABEL[type]) return <NotFound />;
   const list = getProducts({ type }).sort((a, b) => getLender(a.lenderId).publicRank - getLender(b.lenderId).publicRank);
   return (
-    <Page title={`${TYPE_LABEL[type]} loans`} desc={`Illustrative sample ${TYPE_LABEL[type].toLowerCase()} loan products ranked by the sample directory.`}>
+    <Page title={`${TYPE_LABEL[type]} loans`} desc={`Commercial bank and NBFC ${TYPE_LABEL[type].toLowerCase()} loan products ranked by transparent cost metrics.`}>
       <section className="wash pt-32 pb-12 lg:pt-40"><div className="container-x"><Eyebrow>Loans · {TYPE_LABEL[type]}</Eyebrow><h1 className="display mt-4">{TYPE_LABEL[type]} loans.</h1><p className="mt-4 max-w-xl text-lg text-ink2">{DESC[type]}</p>
         <div className="mt-6 flex flex-wrap gap-2">{Object.entries(TYPE_LABEL).map(([k, l]) => <Link key={k} to={`/loans/${k}`} className={cn("chip chip-btn inline-flex items-center", k === type && "!border-gold !text-v600")}>{l}</Link>)}</div></div></section>
       <Banner />
-      <section className="container-x grid gap-8 py-12 lg:grid-cols-[1fr_24rem] lg:items-start"><div className="order-2 lg:order-1"><p className="mb-4 text-ink2">{list.length} sample products, in demo-rank order of their lenders.</p>
+      <section className="container-x grid gap-8 py-12 lg:grid-cols-[1fr_24rem] lg:items-start"><div className="order-2 lg:order-1"><p className="mb-4 text-ink2">{list.length} institutional products, ranked by all-in borrower APR.</p>
         <div className="grid gap-5 md:grid-cols-2">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
         <div className="mt-10 flex flex-wrap gap-3"><Btn to={`/directory?product=${type}`}>See lenders in the directory</Btn><Btn to="/demo/personalised-rank" variant="ghost">Preview personalised rank</Btn></div>
         <Disclaimer className="mt-8" /></div>

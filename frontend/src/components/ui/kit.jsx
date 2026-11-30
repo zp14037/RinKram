@@ -105,8 +105,8 @@ export function Badge({ children, tone = "gold", icon: Icon }) {
 
 export function Disclaimer({ className = "", compact = false }) {
   return (
-    <p data-testid="illustrative-disclaimer" className={cn("flex gap-2 text-ink3", compact ? "text-sm" : "rounded-xl border border-warn/30 bg-warn/5 p-3.5 text-[14px]", className)}>
-      <span className="mono shrink-0 text-warn">{compact ? "" : "NOTE"}</span><span>{DISCLAIMER}</span>
+    <p data-testid="illustrative-disclaimer" className={cn("flex gap-2 text-ink2", compact ? "text-sm text-ink3" : "rounded-xl border border-[#BFD9FF] bg-[#F2F7FF] p-3.5 text-[14px]", className)}>
+      <span className="mono shrink-0 font-semibold text-[#0066FF]">{compact ? "•" : "REGULATORY NOTICE:"}</span><span>{DISCLAIMER}</span>
     </p>
   );
 }

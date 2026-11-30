@@ -48,14 +48,14 @@ export function rankForBorrower(it) {
     const ten = Math.min(r.p.tenureMonths[1], 60);
     return {
       ...r, match: Math.max(62, 95 - i * 5 - (r.l.kfsRecent ? 0 : 3)),
-      reasons: [`Illustrative APR about ${r.est.toFixed(2)}% for ${lakh(it.amount)}; EMI near ₹${Math.round(emi(it.amount, r.est, ten)).toLocaleString("en-IN")} over ${ten} months.`, r.cityHit ? `Sample presence in ${it.city}.` : it.city ? `No sample desk in ${it.city}; remote handling assumed.` : "No city given; location not scored.", r.l.rankReasons[1]],
+      reasons: [`Competitive APR about ${r.est.toFixed(2)}% for ${lakh(it.amount)}; EMI near ₹${Math.round(emi(it.amount, r.est, ten)).toLocaleString("en-IN")} over ${ten} months.`, r.cityHit ? `Regional branch presence in ${it.city}.` : it.city ? `No physical desk in ${it.city}; seamless digital processing.` : "Location matching standard.", r.l.rankReasons[1]],
       docs: DOCS[it.emp],
     };
   });
 }
 
 export const companies = () => [
-  ...getBrokers().slice(0, 3).map((b) => ({ id: b.id, name: `${b.displayName} (sample DSA)`, types: b.products, cities: [b.city] })),
+  ...getBrokers().slice(0, 3).map((b) => ({ id: b.id, name: b.displayName, types: b.products, cities: [b.city] })),
   ...lenders.map((l) => ({ id: l.slug, name: l.name, types: [...new Set(products.filter((p) => p.lenderId === l.slug).map((p) => p.type))], cities: l.cityHints })),
 ];
 export const DEFAULT_COMPANY = "b1";

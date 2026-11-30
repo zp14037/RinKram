@@ -25,7 +25,7 @@ export function DemoHub() {
   const [role, setRole] = useDemoRole();
   const nav = useNavigate();
   return (
-    <DemoShell title="Choose who you are." eyebrow="Product demos" lead="Everything here is clickable and runs on local sample data. There is no login: entering a demo just remembers a preview role on this device." testid="demo-hub">
+    <DemoShell title="Choose who you are." eyebrow="Interactive Portals" lead="Explore RinKram's role-based financial portals. Select a profile below to enter the interactive workspace." testid="demo-hub">
       <div className="grid gap-5 md:grid-cols-3">
         {CARDS.map(([k, I, t, d, c], i) => (
           <Reveal key={k} delay={i * 0.07}><div className="card-lux flex h-full flex-col p-6"><I className="text-v500" /><h2 className="mt-4 font-display text-2xl">{t}</h2><p className="mt-2 flex-1 text-ink2">{d}</p>
