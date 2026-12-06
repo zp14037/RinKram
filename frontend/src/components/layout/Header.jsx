@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, MapPin, Menu, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Menu, Search, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { Btn, EASE, Modal, Wordmark } from "@/components/ui/kit";
+import { CountryCodeBadge, toIso3 } from "@/components/ui/CountryCode";
 import { NAV } from "@/data/nav";
 import { COUNTRIES, detectCountryCode } from "@/data/countries";
 import { LogoMark } from "@/components/directory/cards";
@@ -12,51 +13,111 @@ import { cn } from "@/lib/fmt";
 
 function Featured({ f, onNav }) {
   return (
-    <div className="rounded-2xl border border-gold/25 bg-gradient-to-br from-n700 to-v800 p-5">
+    <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-5">
       <p className="eyebrow">Featured</p>
-      <h3 className="mt-3 font-display text-xl">{f.title}</h3>
-      <p className="mt-2 text-sm text-ink2">{f.body}</p>
+      <h3 className="mt-2 font-display text-lg font-bold text-[#0F172A]">{f.title}</h3>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-[#475569]">{f.body}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        {f.ctas.map((c, i) => <Btn key={c.to} to={c.to} variant={i ? "ghost" : "primary"} size="sm" onClick={onNav}>{c.label}</Btn>)}
+        {f.ctas.map((c, i) => (
+          <Btn key={c.to} to={c.to} variant={i ? "ghost" : "primary"} size="sm" onClick={onNav}>
+            {c.label}
+          </Btn>
+        ))}
       </div>
     </div>
   );
 }
 
-function MegaPanel({ tab, onNav, panelRef }) {
-  const onKey = (e) => {
-    const root = panelRef.current; if (!root) return;
-    const cols = [...root.querySelectorAll("[data-col]")];
-    const links = [...root.querySelectorAll("a")];
-    const i = links.indexOf(document.activeElement); if (i < 0) return;
-    const ci = cols.findIndex((c) => c.contains(document.activeElement));
-    const go = (el) => { e.preventDefault(); el?.focus(); };
-    if (e.key === "ArrowDown") go(links[(i + 1) % links.length]);
-    if (e.key === "ArrowUp") go(links[(i - 1 + links.length) % links.length]);
-    if (e.key === "ArrowRight") go(cols[Math.min(ci + 1, cols.length - 1)]?.querySelector("a"));
-    if (e.key === "ArrowLeft") go(cols[Math.max(ci - 1, 0)]?.querySelector("a"));
-  };
+function MegaPanel({ tab, onNav, onClose, panelRef }) {
+  const [activeCol, setActiveCol] = useState(0);
+
+  useEffect(() => {
+    setActiveCol(0);
+  }, [tab?.key]);
+
+  const currentCol = tab.cols[activeCol] || tab.cols[0];
+
   return (
-    <div ref={panelRef} onKeyDown={onKey} id={`mega-${tab.key}`} role="region" aria-label={`${tab.label} menu`} className="container-x grid gap-8 py-8 lg:grid-cols-[1fr_20rem]">
-      <div className={cn("grid gap-0", tab.cols.length > 3 ? "grid-cols-4" : tab.cols.length === 3 ? "grid-cols-3" : "grid-cols-2")}>
-        {tab.cols.map((c, i) => (
-          <motion.div key={c.title} data-col initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.25 }} className={cn("px-5 first:pl-0", i > 0 && "border-l border-gold/25")}>
-            <p className="eyebrow">{c.title}</p>
-            {c.note && <p className="mt-1 text-sm text-warn">{c.note}</p>}
-            <ul className="mt-3 space-y-0.5">
-              {c.links.map((l) => (
-                <li key={l.label}>
-                  <Link to={l.to} onClick={onNav} className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-2 -mx-2 text-[15px] text-ink2 hover:bg-ink/5 hover:text-ink">
-                    <span className="flex items-center gap-2.5">{l.logo && <LogoMark slug={l.logo} size={26} />}<span>{l.label}{l.note && <span className="ml-2 text-[14px] text-warn">{l.note}</span>}</span></span>
-                    <ArrowUpRight size={14} className="opacity-0 transition-opacity group-hover:opacity-100 text-v500" />
-                  </Link>
+    <div
+      ref={panelRef}
+      id={`mega-${tab.key}`}
+      role="region"
+      aria-label={`${tab.label} menu`}
+      className="relative bg-white shadow-xl"
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close menu"
+        className="absolute right-6 top-4 grid h-8 w-8 place-items-center rounded text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+      >
+        <X size={16} />
+      </button>
+
+      <div className="container-x grid gap-8 py-7 lg:grid-cols-[240px_1fr_280px]">
+        {/* Column 1: L2 Categories */}
+        <div className="border-r border-[#E2E8F0] pr-4">
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+            {tab.label} Categories
+          </p>
+          <ul className="space-y-1">
+            {tab.cols.map((c, idx) => {
+              const active = idx === activeCol;
+              return (
+                <li key={c.title}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActiveCol(idx)}
+                    onFocus={() => setActiveCol(idx)}
+                    onClick={() => setActiveCol(idx)}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded px-3 py-2.5 text-left text-[13px] font-semibold transition-colors",
+                      active
+                        ? "bg-[#EFF6FF] text-[#2563EB]"
+                        : "text-[#0F172A] hover:bg-[#F8FAFC]"
+                    )}
+                  >
+                    <span>{c.title}</span>
+                    <ChevronRight size={14} className={active ? "text-[#2563EB]" : "text-[#94A3B8]"} />
+                  </button>
                 </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
+              );
+            })}
+          </ul>
+        </div>
+
+        {/* Column 2: L3 Links */}
+        <div>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+            {currentCol.title} {currentCol.note ? `· ${currentCol.note}` : ""}
+          </p>
+          <ul className="grid gap-1 sm:grid-cols-2">
+            {currentCol.links.map((l) => (
+              <li key={l.label}>
+                <Link
+                  to={l.to}
+                  onClick={onNav}
+                  className="group flex min-h-[38px] items-center justify-between gap-2 rounded px-2.5 text-[13px] font-medium text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+                >
+                  <span className="flex items-center gap-2">
+                    {l.logo && <LogoMark slug={l.logo} size={22} />}
+                    <span>{l.label}</span>
+                    {l.note && (
+                      <span className="rounded bg-[#2563EB]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#2563EB]">
+                        {l.note}
+                      </span>
+                    )}
+                  </span>
+                  <ArrowUpRight size={13} className="opacity-0 transition-opacity group-hover:opacity-100 text-[#2563EB]" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Column 3: Featured */}
+        <Featured f={tab.featured} onNav={onNav} />
       </div>
-      <Featured f={tab.featured} onNav={onNav} />
     </div>
   );
 }
@@ -69,31 +130,62 @@ function Drawer({ open, setOpen }) {
       <div className="space-y-1">
         {NAV.map((t) => (
           <div key={t.key} className="border-b border-ink/10">
-            <button type="button" aria-expanded={sec === t.key} aria-controls={`m-${t.key}`} data-testid={`drawer-${t.key}`} onClick={() => setSec(sec === t.key ? null : t.key)} className="flex min-h-[52px] w-full items-center justify-between text-left font-display text-xl">
-              {t.label}<ChevronDown size={18} className={cn("transition-transform", sec === t.key && "rotate-180")} />
+            <button
+              type="button"
+              aria-expanded={sec === t.key}
+              aria-controls={`m-${t.key}`}
+              data-testid={`drawer-${t.key}`}
+              onClick={() => setSec(sec === t.key ? null : t.key)}
+              className="flex min-h-[48px] w-full items-center justify-between text-left font-display text-lg font-semibold"
+            >
+              {t.label}
+              <ChevronDown size={18} className={cn("transition-transform", sec === t.key && "rotate-180")} />
             </button>
             <AnimatePresence initial={false}>
               {sec === t.key && (
-                <motion.div id={`m-${t.key}`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                <motion.div
+                  id={`m-${t.key}`}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="overflow-hidden"
+                >
                   {t.cols.map((c) => (
                     <div key={c.title} className="pb-3">
-                      <p className="eyebrow mb-1">{c.title}{c.note ? ` · ${c.note}` : ""}</p>
-                      {c.links.map((l) => <Link key={l.label} to={l.to} onClick={close} className="flex min-h-[44px] items-center text-[15px] text-ink2 hover:text-ink">{l.label}</Link>)}
+                      <p className="eyebrow mb-1">{c.title}</p>
+                      {c.links.map((l) => (
+                        <Link
+                          key={l.label}
+                          to={l.to}
+                          onClick={close}
+                          className="flex min-h-[40px] items-center text-[14px] text-ink2 hover:text-[#2563EB]"
+                        >
+                          {l.label}
+                        </Link>
+                      ))}
                     </div>
                   ))}
-                  <div className="pb-4"><Featured f={t.featured} onNav={close} /></div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         ))}
-        {[["Pricing", "/pricing"], ["How it works", "/how-it-works"]].map(([l, to]) => (
-          <Link key={to} to={to} onClick={close} className="flex min-h-[52px] items-center border-b border-ink/10 font-display text-xl">{l}</Link>
+        {[
+          ["Pricing & Concierge", "/pricing"],
+          ["How it works", "/how-it-works"],
+        ].map(([l, to]) => (
+          <Link key={to} to={to} onClick={close} className="flex min-h-[48px] items-center border-b border-ink/10 font-display text-lg font-semibold">
+            {l}
+          </Link>
         ))}
       </div>
       <div className="mt-6 grid gap-3">
-        <Btn to="/directory" onClick={close} data-testid="drawer-explore">Explore the directory</Btn>
-        <Btn to="/demo" variant="ghost" onClick={close} data-testid="drawer-preview">Preview the product</Btn>
+        <Btn to="/directory" onClick={close} data-testid="drawer-explore">
+          Explore Directory
+        </Btn>
+        <Btn to="/pricing" variant="ghost" onClick={close}>
+          FastTrack Concierge
+        </Btn>
       </div>
     </Modal>
   );
@@ -102,131 +194,198 @@ function Drawer({ open, setOpen }) {
 export function Header() {
   const [open, setOpen] = useState(null);
   const [drawer, setDrawer] = useState(false);
-  const [solid, setSolid] = useState(false);
-  const [scope, updateScope] = useScope();
   const [country, setCountry] = useCountry();
   const detectLocation = () => {
     const detected = detectCountryCode();
     setCountry(detected);
-    const label = COUNTRIES.find((c) => c.code === detected)?.name || detected;
-    toast.success(`Location set to ${label}`);
+    toast.success(`Location set to ${toIso3(detected)}`);
   };
+
   const t = useRef({});
   const loc = useLocation();
   const panelRef = useRef(null);
   const rm = useReducedMotion();
   const hdr = useRef(null);
-  useEffect(() => { setOpen(null); setDrawer(false); }, [loc.pathname, loc.search]);
-  useEffect(() => { const f = () => setSolid(window.scrollY > 16); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
+
   useEffect(() => {
-    const k = (e) => { if (e.key === "Escape" && open) { const b = document.querySelector(`[data-testid="nav-${open}"]`); setOpen(null); b?.focus(); } };
-    const c = (e) => { if (open && hdr.current && !hdr.current.contains(e.target)) setOpen(null); };
-    document.addEventListener("keydown", k); document.addEventListener("mousedown", c);
-    return () => { document.removeEventListener("keydown", k); document.removeEventListener("mousedown", c); };
+    setOpen(null);
+    setDrawer(false);
+  }, [loc.pathname, loc.search]);
+
+  useEffect(() => {
+    const k = (e) => {
+      if (e.key === "Escape" && open) setOpen(null);
+    };
+    const c = (e) => {
+      if (open && hdr.current && !hdr.current.contains(e.target)) setOpen(null);
+    };
+    document.addEventListener("keydown", k);
+    document.addEventListener("mousedown", c);
+    return () => {
+      document.removeEventListener("keydown", k);
+      document.removeEventListener("mousedown", c);
+    };
   }, [open]);
-  const hover = (k) => { clearTimeout(t.current.c); t.current.o = setTimeout(() => setOpen(k), 80); };
-  const leave = () => { clearTimeout(t.current.o); t.current.c = setTimeout(() => setOpen(null), 150); };
-  const tab = NAV.find((n) => n.key === open);
-  const trig = (e, k, i) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setOpen(k); setTimeout(() => panelRef.current?.querySelector("a")?.focus(), 60); }
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const d = e.key === "ArrowRight" ? 1 : -1; document.querySelector(`[data-testid="nav-${NAV[(i + d + NAV.length) % NAV.length].key}"]`)?.focus(); }
+
+  const hover = (k) => {
+    clearTimeout(t.current.c);
+    t.current.o = setTimeout(() => setOpen(k), 70);
   };
-  const lk = ({ isActive }) => cn("hidden min-h-[44px] items-center whitespace-nowrap px-2.5 text-[14px] font-semibold hover:text-v600 xl:inline-flex", isActive ? "text-v500" : "text-ink2");
+  const leave = () => {
+    clearTimeout(t.current.o);
+    t.current.c = setTimeout(() => setOpen(null), 150);
+  };
+  const tab = NAV.find((n) => n.key === open);
+
   return (
-    <header ref={hdr} className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", solid || open ? "glass" : "bg-white/85 backdrop-blur border-b border-ink/5")} onMouseLeave={leave} data-testid="site-header">
-      <div className="border-b border-ink/5 bg-[#F2F7FF]/90">
-        <div className="container-x !max-w-[1560px] flex h-10 items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1" role="group" aria-label="Platform scope" data-testid="scope-switcher">
-              {[
-                ["All", "All"],
-                ["National (India)", `National (${country.flag} ${country.name})`],
-                ["International (Global)", "International (Foreign)"],
-              ].map(([val, lbl]) => (
-                <button
-                  key={val}
-                  type="button"
-                  onClick={() => updateScope(val)}
-                  aria-pressed={scope === val}
-                  className={cn(
-                    "rounded-full px-2.5 py-0.5 font-semibold transition-colors whitespace-nowrap",
-                    scope === val ? "bg-[#0066FF] text-white" : "text-ink2 hover:text-[#0066FF]"
-                  )}
-                >
-                  {lbl}
-                </button>
-              ))}
-            </div>
-            <div className="hidden items-center gap-1.5 border-l border-ink/15 pl-2 md:flex">
-              <MapPin size={13} className="text-[#0066FF]" />
-              <label htmlFor="country-select" className="sr-only">Your country</label>
-              <select
-                id="country-select"
-                data-testid="country-selector"
-                value={country.code}
-                onChange={(e) => setCountry(e.target.value)}
-                className="rounded-full border border-[#BFD9FF] bg-white px-2.5 py-0.5 text-xs font-semibold text-ink focus:outline-none"
-              >
-                {COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    {c.flag} {c.name} ({c.currency})
-                  </option>
-                ))}
-              </select>
+    <header
+      ref={hdr}
+      className="fixed inset-x-0 top-0 z-50 border-b border-[#E2E8F0] bg-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.06)]"
+      onMouseLeave={leave}
+      data-testid="site-header"
+    >
+      {/* Clean Single-Bar NerdWallet-Style Header (80px) */}
+      <div className="container-x flex h-[80px] items-center justify-between gap-4">
+        <div className="flex items-center gap-6">
+          <Link to="/" aria-label="RinKram home" data-testid="logo-link" className="shrink-0">
+            <Wordmark sub={false} />
+          </Link>
+
+          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+            {NAV.map((n) => (
               <button
+                key={n.key}
                 type="button"
-                onClick={detectLocation}
-                className="rounded-full px-2 py-0.5 text-[11px] font-semibold text-[#0066FF] hover:bg-white"
-                title="Auto-detect country from device timezone"
+                data-testid={`nav-${n.key}`}
+                aria-expanded={open === n.key}
+                aria-controls={`mega-${n.key}`}
+                aria-haspopup="true"
+                onMouseEnter={() => hover(n.key)}
+                onClick={() => setOpen(open === n.key ? null : n.key)}
+                className={cn(
+                  "relative inline-flex h-[80px] items-center gap-1 whitespace-nowrap px-2.5 text-[15px] font-medium transition-colors",
+                  open === n.key ? "text-[#2563EB]" : "text-[#0F172A] hover:text-[#2563EB]"
+                )}
               >
-                Detect
+                {n.label}
+                {open === n.key && (
+                  <span className="absolute inset-x-2 bottom-0 h-[2px] bg-[#2563EB]" />
+                )}
               </button>
-            </div>
-          </div>
-          <div className="hidden items-center gap-3 font-semibold text-[#0066FF] lg:flex">
-            <Link to="/pricing#borrowers" className="flex items-center gap-1 rounded-full bg-[#0066FF]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0066FF] hover:bg-[#0066FF] hover:text-white transition-colors">
-              <Sparkles size={11} /> FastTrack Concierge (₹1,499)
-            </Link>
-            <span className="text-ink3">|</span>
-            <Link to="/ecb" className="hover:underline">ECB Loans</Link>
-            <span className="text-ink3">|</span>
-            <Link to="/fdi" className="hover:underline">FDI Equity</Link>
-            <span className="text-ink3">|</span>
-            <Link to="/company-formation" className="hover:underline">Formation</Link>
-            <span className="text-ink3">|</span>
-            <Link to="/calculators" className="hover:underline">Calculators</Link>
-            <span className="text-ink3">|</span>
-            <Link to="/blog" className="hover:underline">50 Briefings</Link>
-          </div>
+            ))}
+            <NavLink
+              to="/experts"
+              data-testid="nav-experts"
+              className={({ isActive }) =>
+                cn(
+                  "inline-flex h-[80px] items-center whitespace-nowrap px-2.5 text-[15px] font-medium transition-colors",
+                  isActive ? "text-[#2563EB]" : "text-[#0F172A] hover:text-[#2563EB]"
+                )
+              }
+            >
+              CA / CPA
+            </NavLink>
+            <NavLink
+              to="/pricing"
+              data-testid="nav-pricing"
+              className={({ isActive }) =>
+                cn(
+                  "inline-flex h-[80px] items-center whitespace-nowrap px-2.5 text-[15px] font-medium transition-colors",
+                  isActive ? "text-[#2563EB]" : "text-[#0F172A] hover:text-[#2563EB]"
+                )
+              }
+            >
+              Pricing
+            </NavLink>
+          </nav>
         </div>
-      </div>
-      <div className="container-x !max-w-[1560px] flex h-[64px] items-center justify-between gap-3">
-        <Link to="/" aria-label="RinKram home" data-testid="logo-link" className="shrink-0"><Wordmark sub={false} /></Link>
-        <nav aria-label="Primary" className="hidden items-center lg:flex">
-          {NAV.map((n, i) => (
-            <button key={n.key} type="button" data-testid={`nav-${n.key}`} aria-expanded={open === n.key} aria-controls={`mega-${n.key}`} aria-haspopup="true"
-              onMouseEnter={() => hover(n.key)} onClick={() => setOpen(open === n.key ? null : n.key)} onKeyDown={(e) => trig(e, n.key, i)}
-              className={cn("relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap px-2 text-[14px] font-semibold transition-colors min-[1440px]:px-3 min-[1440px]:text-[14px]", open === n.key ? "text-ink" : "text-ink2 hover:text-ink")}>
-              {n.label}<ChevronDown size={13} className={cn("transition-transform", open === n.key && "rotate-180")} />
-              {open === n.key && <motion.span layoutId="navline" className="absolute inset-x-2.5 bottom-1.5 h-px bg-gold" />}
+
+        {/* Right Utility: Search, Country Selector, NerdWallet-Style Sharp CTAs */}
+        <div className="flex items-center gap-2.5">
+          <Link
+            to="/messages"
+            aria-label="Deal Room Messages"
+            className="hidden h-10 items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-bold text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB] md:inline-flex"
+            data-testid="header-messages"
+          >
+            Chat
+          </Link>
+
+          <div className="hidden items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-1.5 xl:flex">
+            <CountryCodeBadge code={country.code} />
+            <label htmlFor="country-select" className="sr-only">
+              Select Country
+            </label>
+            <select
+              id="country-select"
+              data-testid="country-selector"
+              value={country.code}
+              onChange={(e) => setCountry(e.target.value)}
+              className="bg-transparent text-xs font-bold text-[#0F172A] focus:outline-none"
+            >
+              {COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {toIso3(c.code)} · {c.currency}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={detectLocation}
+              className="text-[11px] font-bold text-[#2563EB] hover:underline"
+              title="Auto-detect country"
+            >
+              Detect
             </button>
-          ))}
-          <NavLink to="/pricing" className={lk} data-testid="nav-pricing">Pricing &amp; Concierge</NavLink>
-          <NavLink to="/how-it-works" className={cn(lk({ isActive: false }), "!hidden min-[1440px]:!inline-flex")} data-testid="nav-how">How it works</NavLink>
-        </nav>
-        <div className="flex items-center gap-2">
-          <Link to="/demo" className="hidden min-h-[44px] items-center whitespace-nowrap px-2 text-[14px] font-semibold text-ink2 hover:text-v600 min-[1600px]:inline-flex" data-testid="header-preview">Preview the product</Link>
-          <Btn to="/pricing#borrowers" variant="ghost" size="sm" className="hidden md:inline-flex border-[#0066FF]/30 text-[#0066FF] hover:bg-[#F2F7FF] text-[13px]">
-            <Sparkles size={13} className="mr-1" /> FastTrack
-          </Btn>
-          <Btn to="/directory" size="sm" className="hidden xl:inline-flex text-[14px]" data-testid="header-explore"><span className="min-[1440px]:hidden">Directory</span><span className="hidden min-[1440px]:inline">Explore the directory</span></Btn>
-          <button type="button" className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 xl:hidden" aria-label="Open menu" aria-expanded={drawer} data-testid="hamburger" onClick={() => setDrawer(true)}><Menu size={20} /></button>
+          </div>
+
+          <Link
+            to="/pricing"
+            className="hidden h-[42px] items-center gap-1.5 rounded-[4px] bg-[#F1F5F9] px-4 text-[13px] font-bold uppercase tracking-wide text-[#2563EB] hover:bg-[#E2E8F0] sm:inline-flex"
+          >
+            <Sparkles size={13} /> CONCIERGE
+          </Link>
+
+          <Link
+            to="/directory"
+            data-testid="header-explore"
+            className="hidden h-[42px] items-center rounded-[4px] bg-[#2563EB] px-4 text-[13px] font-bold uppercase tracking-wide text-white hover:bg-[#1D4ED8] sm:inline-flex"
+          >
+            EXPLORE
+          </Link>
+
+          <button
+            type="button"
+            className="grid h-10 w-10 place-items-center rounded border border-[#E2E8F0] lg:hidden"
+            aria-label="Open menu"
+            aria-expanded={drawer}
+            data-testid="hamburger"
+            onClick={() => setDrawer(true)}
+          >
+            <Menu size={20} />
+          </button>
         </div>
       </div>
+
+      {/* 2-Column Cascading Mega-Menu */}
       <AnimatePresence>
         {tab && (
-          <motion.div key="panel" initial={rm ? { opacity: 0 } : { height: 0, opacity: 0 }} animate={rm ? { opacity: 1 } : { height: "auto", opacity: 1 }} exit={rm ? { opacity: 0 } : { height: 0, opacity: 0 }} transition={{ duration: 0.22, ease: EASE }} onMouseEnter={() => clearTimeout(t.current.c)} className="hidden overflow-hidden border-t border-gold/25 lg:block" data-testid="mega-panel">
-            <MegaPanel tab={tab} panelRef={panelRef} onNav={() => setOpen(null)} />
+          <motion.div
+            key="panel"
+            initial={rm ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            animate={rm ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+            exit={rm ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={{ duration: 0.18, ease: EASE }}
+            onMouseEnter={() => clearTimeout(t.current.c)}
+            className="hidden overflow-hidden border-t border-[#E2E8F0] lg:block"
+            data-testid="mega-panel"
+          >
+            <MegaPanel
+              tab={tab}
+              panelRef={panelRef}
+              onNav={() => setOpen(null)}
+              onClose={() => setOpen(null)}
+            />
           </motion.div>
         )}
       </AnimatePresence>

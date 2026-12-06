@@ -194,46 +194,72 @@ export function BlogDetail() {
   return (
     <Page title={post.title} desc={post.summary}>
       <article className="pb-16">
-        <section className="wash pt-36 pb-12 lg:pt-44">
+        <section className="bg-gradient-to-r from-[#0F172A] to-[#1D4ED8] pt-36 pb-12 text-white lg:pt-40">
           <div className="container-x max-w-4xl">
             <BackBar
               fallback="/blog"
               label="Back to Insights"
               meta={`${post.category} · ${post.date} · ${post.readTime}`}
             />
-            <div className="mt-2 flex items-center gap-2">
-              <Badge tone="ok">{post.category}</Badge>
-              <span className="mono text-xs text-ink3">{post.readTime}</span>
+            <div className="mt-3 flex items-center gap-2.5">
+              <span className="rounded bg-[#2563EB] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
+                {post.category}
+              </span>
+              <span className="mono text-xs text-white/80">{post.readTime}</span>
+              <span className="rounded bg-white/15 px-2 py-0.5 text-[11px] font-bold text-white">
+                ✓ Fact Checked
+              </span>
             </div>
-            <h1 className="display mt-4 font-serif font-medium text-ink" data-testid="blog-article-title">
+            <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-white sm:text-[44px]" data-testid="blog-article-title">
               {post.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink2">{post.summary}</p>
+            <p className="mt-4 text-lg leading-relaxed text-white/85">{post.summary}</p>
           </div>
         </section>
 
         <section className="container-x max-w-4xl py-12">
           {/* Key Takeaways */}
-          <div className="rounded-2xl border border-[#BFD9FF] bg-[#F2F7FF] p-6 shadow-sm">
-            <p className="eyebrow flex items-center gap-2 text-[#0066FF]">
+          <div className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 shadow-sm">
+            <p className="eyebrow flex items-center gap-2 text-[#2563EB]">
               <BookOpen size={16} /> Key Regulatory &amp; Financial Takeaways
             </p>
             <ul className="mt-4 space-y-2.5">
               {post.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-2.5 text-sm font-medium text-ink">
-                  <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#0E471E]" />
+                <li key={h} className="flex items-start gap-2.5 text-sm font-medium text-[#0F172A]">
+                  <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#2563EB]" />
                   <span>{h}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Body Sections */}
+          {/* NerdWallet-Style Table of Contents */}
+          <div className="mt-8 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+              In This Briefing
+            </p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {post.sections.map((sec, i) => (
+                <li key={sec.heading}>
+                  <a
+                    href={`#sec-${i}`}
+                    className="text-sm font-semibold text-[#2563EB] hover:underline"
+                  >
+                    {i + 1}. {sec.heading}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Body Sections with NerdWallet Left Accent Bar on H2 */}
           <div className="mt-10 space-y-8">
-            {post.sections.map((sec) => (
-              <div key={sec.heading} className="border-t border-ink/10 pt-6">
-                <h2 className="font-display text-2xl font-semibold text-ink">{sec.heading}</h2>
-                <p className="mt-3 text-[16px] leading-relaxed text-ink2">{sec.body}</p>
+            {post.sections.map((sec, i) => (
+              <div id={`sec-${i}`} key={sec.heading} className="border-t border-[#E2E8F0] pt-6">
+                <h2 className="border-l-4 border-[#2563EB] pl-3 font-display text-2xl font-bold text-[#0F172A]">
+                  {sec.heading}
+                </h2>
+                <p className="mt-3 text-[16px] leading-relaxed text-[#334155]">{sec.body}</p>
               </div>
             ))}
           </div>

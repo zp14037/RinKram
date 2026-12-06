@@ -25,6 +25,9 @@ const BlogList = P(() => import("@/pages/Blog"), "BlogList");
 const BlogDetail = P(() => import("@/pages/Blog"), "BlogDetail");
 const Calculators = P(() => import("@/pages/Calculators"), "Calculators");
 const Pricing = P(() => import("@/pages/Pricing"), "Pricing");
+const ExpertsMarketplace = P(() => import("@/pages/ExpertsMarketplace"), "ExpertsMarketplace");
+const MessagesWorkspace = P(() => import("@/pages/MessagesWorkspace"), "MessagesWorkspace");
+const VehicleLeasing = P(() => import("@/pages/VehicleLeasing"), "VehicleLeasing");
 const Investors = P(() => import("@/pages/Info"), "Investors");
 const PrivateLenders = P(() => import("@/pages/Info"), "PrivateLenders");
 const Brokers = P(() => import("@/pages/Info"), "Brokers");
@@ -93,6 +96,9 @@ export default function App() {
               <Route path="/instruments" element={<Instruments />} />
               <Route path="/instruments/:slug" element={<InstrumentDetail />} />
               <Route path="/pricing" element={<Pricing />} />
+              <Route path="/experts" element={<ExpertsMarketplace />} />
+              <Route path="/messages" element={<MessagesWorkspace />} />
+              <Route path="/vehicle-leasing" element={<VehicleLeasing />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
               <Route path="/trust" element={<Trust />} />
               <Route path="/contact" element={<Contact />} />

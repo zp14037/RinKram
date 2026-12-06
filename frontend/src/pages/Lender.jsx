@@ -16,15 +16,15 @@ export function LenderProfile() {
   const ps = getProducts({ lenderId: l.id });
   return (
     <Page title={l.name} desc={`${l.name}: comprehensive profile, credit products, and interest rate benchmarks in the RinKram directory.`}>
-      <section className="wash relative pt-32 pb-14 lg:pt-40">
+      <section className="relative bg-gradient-to-r from-[#0F172A] to-[#0066FF] pt-36 pb-14 text-white lg:pt-40">
         <div className="container-x">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink3"><Link to="/directory" className="hover:text-v600">Directory</Link> / {l.name}</nav>
+          <nav aria-label="Breadcrumb" className="mb-5 text-xs font-bold uppercase tracking-wider text-white/75"><Link to="/directory" className="hover:text-white">Directory</Link> / {l.name}</nav>
           <div className="flex flex-wrap items-start gap-6">
             <Tile name={l.name} size={84} />
             <div className="min-w-0 flex-1">
-              <Eyebrow>{KIND_LABEL[l.kind]} · Directory rank <span className="mono">{String(l.publicRank).padStart(2, "0")}</span></Eyebrow>
-              <h1 className="display mt-3 !text-[clamp(2rem,6vw,3.6rem)]" data-testid="lender-name">{l.name}</h1>
-              <div className="mt-4 flex flex-wrap gap-2"><Badge tone="ok" icon={BadgeCheck}>{verificationLabel(l)}</Badge><Badge tone="mute">Last verified {fmtDate(l.lastVerified)}</Badge></div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">{KIND_LABEL[l.kind]} · Directory rank <span className="mono">{String(l.publicRank).padStart(2, "0")}</span></p>
+              <h1 className="display mt-2 !text-[clamp(2rem,5vw,3.2rem)] text-white" data-testid="lender-name">{l.name}</h1>
+              <div className="mt-4 flex flex-wrap gap-2"><span className="inline-flex items-center gap-1.5 rounded bg-white/15 px-3 py-1 text-xs font-bold text-white"><BadgeCheck size={14} />{verificationLabel(l)}</span><span className="inline-flex items-center rounded bg-white/10 px-3 py-1 text-xs font-medium text-white/85">Last verified {fmtDate(l.lastVerified)}</span></div>
             </div>
           </div>
           <Disclaimer className="mt-8" />

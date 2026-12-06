@@ -302,7 +302,7 @@ export function Pricing() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-ink/15 bg-[#052F5F] p-7 text-white shadow-sm">
+          <div className="rounded-3xl border border-ink/15 bg-[#0F172A] p-7 text-white shadow-sm">
             <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#9EFFDC]">
               Institutional Independence
             </span>
