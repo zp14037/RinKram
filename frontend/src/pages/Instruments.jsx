@@ -55,12 +55,18 @@ export function Instruments() {
   const [basis, setBasis] = useState("All");
   return (
     <Page title="Financial instruments" desc="13 global financial instrument categories, financing availability matrix, and explainers.">
-      <section className="wash pt-36 pb-12 lg:pt-44">
+      <section className="bg-gradient-to-r from-[#0F172A] to-[#1D4ED8] pt-36 pb-14 text-white lg:pt-40">
         <div className="container-x">
           <BackBar fallback="/" label="Back to Home" />
-          <Eyebrow>Financial instruments · 13 Global Categories</Eyebrow>
-          <h1 className="display mt-4 max-w-4xl font-serif font-medium">Understand the instrument first.</h1>
-          <p className="mt-5 max-w-2xl text-lg text-ink2">Plain-language explainers, global categories, and bank financing eligibility. {EDU}</p>
+          <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+            Financial Instruments · 13 Global Categories
+          </p>
+          <h1 className="mt-3 max-w-4xl font-serif text-4xl font-medium leading-[1.12] text-white sm:text-[54px]">
+            Understand the instrument first.
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85">
+            Plain-language explainers, global categories, and bank financing eligibility. {EDU}
+          </p>
         </div>
       </section>
 

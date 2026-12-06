@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { LayoutGroup } from "framer-motion";
 import { SlidersHorizontal, X } from "lucide-react";
-import { Btn, Disclaimer, Eyebrow, Modal, Page, Reveal } from "@/components/ui/kit";
+import { Btn, Disclaimer, Eyebrow, Modal, Page } from "@/components/ui/kit";
+import { CurrencyLoader } from "@/components/ui/CurrencyLoader";
+import { CountryCodeBadge, toIso3 } from "@/components/ui/CountryCode";
 import { LenderCard, aprRange } from "@/components/directory/cards";
 import { getLenders, KIND_LABEL, TYPE_LABEL, lenders } from "@/services";
 import { cn } from "@/lib/fmt";
@@ -83,7 +85,7 @@ function BankGridSection({ regions, showIndia, bankQ, onSelectBank }) {
       {showIndia && (
         <div className="space-y-5 pt-2">
           <div className="flex items-center gap-3 border-b border-ink/10 pb-3">
-            <span className="text-3xl" aria-hidden>🇮🇳</span>
+            <CountryCodeBadge code="IND" />
             <div>
               <h2 className="font-display text-2xl font-semibold text-ink">India — RBI Categorized Banks</h2>
               <p className="text-xs text-ink3">PSU, Private, Small Finance, Payments, RRB &amp; Co-operative Banks · Click any bank for products</p>
@@ -101,8 +103,8 @@ function BankGridSection({ regions, showIndia, bankQ, onSelectBank }) {
                       <button
                         key={b}
                         type="button"
-                        onClick={() => onSelectBank({ ...getBankProfile(b, "India", cat.title), flag: "🇮🇳", currency: "INR (₹)" })}
-                        className="rounded-full border border-transparent bg-[#F7F8FA] px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-[#0066FF] hover:text-[#0066FF]"
+                        onClick={() => onSelectBank({ ...getBankProfile(b, "India", cat.title), flag: "IND", currency: "INR" })}
+                        className="rounded-full border border-transparent bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
                       >
                         {b}
                       </button>
@@ -130,10 +132,12 @@ export default function Directory() {
   const [country] = useCountry();
   const scope = sp.get("scope") === "international" ? "international" : "national";
   const setScope = (s) => {
+    setLoading(true);
     const n = new URLSearchParams(sp);
     if (s === "international") n.set("scope", "international");
     else n.delete("scope");
     setSp(n, { replace: true });
+    setTimeout(() => setLoading(false), 450);
   };
   useEffect(() => { const t = setTimeout(() => setLoading(false), 450); return () => clearTimeout(t); }, []);
   const f = { kind: sp.getAll("kind"), product: sp.getAll("product"), apr: sp.getAll("apr"), fee: sp.getAll("fee"), city: sp.getAll("city"), verified: sp.get("verified"), kfs60: sp.get("kfs60"), q: sp.get("q"), sort: sp.get("sort") || "rank" };
@@ -144,30 +148,70 @@ export default function Directory() {
   const homeRegions = INTERNATIONAL_BANKS.filter((r) => r.region === country.bankRegionKey);
 
   return (
-    <Page title="Lender directory" desc={`Directory for ${country.name} (National) and foreign banking hubs (International).`}>
-      <section className="wash animate-wash relative pt-36 pb-12 lg:pt-44">
+    <Page title="Lender directory" desc={`Directory for ${toIso3(country.code)} (National) and global Central Banks & foreign institutions (International).`}>
+      <CurrencyLoader active={loading} />
+      <section className="relative bg-gradient-to-r from-[#0F172A] to-[#0066FF] pt-36 pb-16 text-white lg:pt-40">
         <div className="container-x">
-          <Eyebrow>Free directory · {country.flag} {country.name} ({country.currency})</Eyebrow>
-          <h1 className="display mt-4 max-w-4xl font-serif font-medium">The dated directory.</h1>
-          <p className="mt-5 max-w-2xl text-lg text-ink2">
-            Showing <strong>National</strong> institutions for <strong>{country.flag} {country.name}</strong> ({country.regulator}), and <strong>International</strong> foreign banks across all other hubs.
+          <div className="inline-flex items-center gap-2 rounded bg-white/10 px-3 py-1 text-xs font-bold text-white">
+            <CountryCodeBadge code={country.code} dark />
+            <span>{country.currency}</span>
+            <span className="text-white/40">·</span>
+            <span>Verified Directory</span>
+          </div>
+          <h1 className="display mt-4 max-w-4xl font-display text-white">
+            National &amp; Global Institutions Directory
+          </h1>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/85">
+            Showing national &amp; international institutions — in India (RBI, SEBI, IFSCA) and international foreign banks &amp; <strong>Central Banks</strong> across the world.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Directory scope">
-            <button type="button" role="tab" aria-selected={scope === "national"} onClick={() => setScope("national")} className={cn("chip chip-btn", scope === "national" && "!border-[#0066FF] !bg-[#0066FF] !text-white")} data-testid="tab-national">
-              National ({country.flag} {country.name})
+          <div className="mt-6 flex flex-wrap gap-2.5" role="tablist" aria-label="Directory scope">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === "national"}
+              onClick={() => setScope("national")}
+              className={cn(
+                "rounded-[4px] px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors",
+                scope === "national" ? "bg-white text-[#0F172A] shadow" : "bg-[#0F172A]/60 text-white hover:bg-white/20"
+              )}
+              data-testid="tab-national"
+            >
+              National ({toIso3(country.code)})
             </button>
-            <button type="button" role="tab" aria-selected={scope === "international"} onClick={() => setScope("international")} className={cn("chip chip-btn", scope === "international" && "!border-[#0066FF] !bg-[#0066FF] !text-white")} data-testid="tab-international">
-              International (Foreign Hubs)
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === "international"}
+              onClick={() => setScope("international")}
+              className={cn(
+                "rounded-[4px] px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors",
+                scope === "international" ? "bg-white text-[#0F172A] shadow" : "bg-[#0F172A]/60 text-white hover:bg-white/20"
+              )}
+              data-testid="tab-international"
+            >
+              International (Central &amp; Foreign Banks)
             </button>
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/30 bg-panel/70 p-4 backdrop-blur" data-testid="directory-crosssell">
-            <p className="flex-1 text-[15px]">Personalised rank is free — preview it with a sample file.</p>
-            <Btn to="/demo/personalised-rank" size="sm">Preview personalised rank</Btn>
-          </div>
-          <Disclaimer className="mt-5" />
-          <p className="mt-3 text-sm text-ink3" data-testid="tm-line">{TM_LINE}</p>
         </div>
       </section>
+
+      {/* Floating Personalize Your Search Bar */}
+      <div className="container-x relative z-10 -mt-7">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-lux" data-testid="directory-crosssell">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">Personalize Your Search</p>
+            <p className="text-sm font-medium text-[#0F172A]">
+              Zero-Hit Soft-Pull Matching · One centralized vault, zero repeat CIBIL checks.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Btn to="/demo/personalised-rank" size="sm">GET MY RATE</Btn>
+            <Btn to="/pricing" variant="ghost" size="sm">FastTrack Concierge</Btn>
+          </div>
+        </div>
+        <Disclaimer className="mt-4" />
+        <p className="mt-2 text-xs text-[#6B7280]" data-testid="tm-line">{TM_LINE}</p>
+      </div>
       {scope === "international" || country.code !== "IN" ? (
         <section className="container-x py-12 space-y-10" data-testid="international-banks-directory">
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-4">
