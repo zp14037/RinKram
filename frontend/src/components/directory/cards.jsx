@@ -70,7 +70,7 @@ export function LenderCard({ l, compare, onCompare, highlight }) {
       transition={{ duration: 0.3, ease: EASE }}
       data-testid={`lender-card-${l.slug}`}
       className={cn(
-        "overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-lux transition-all hover:border-[#0066FF]/45",
+        "overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-lux transition-[border-color,box-shadow] hover:border-[#2563EB]/45",
         highlight && "ring-2 ring-[#0066FF]"
       )}
     >
@@ -192,7 +192,7 @@ export function LenderCard({ l, compare, onCompare, highlight }) {
 export function ProductCard({ p, lender }) {
   return (
     <article
-      className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-lux transition-all hover:border-[#0066FF]/45"
+      className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-lux transition-[border-color,box-shadow] hover:border-[#2563EB]/45"
       data-testid={`product-card-${p.slug}`}
     >
       <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F2F7FF] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">
@@ -265,15 +265,15 @@ export function RoundupCard({ p, lender, pickLabel, rankIdx = 0, compare, onComp
 
   return (
     <article
-      className="overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-lux transition-all hover:border-[#2563EB]/45"
+      className="overflow-hidden rounded-lg border border-[#D8D9DA] bg-white transition-[border-color] hover:border-[#2563EB]/60"
       data-testid={`roundup-card-${p.slug}`}
     >
-      {/* Top Pick Ribbon */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#BFDBFE] bg-[#EFF6FF] px-6 py-2.5 text-xs font-bold text-[#0F172A]">
+      {/* Top Pick Ribbon (NerdWallet Soft Tint Header) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#BFDBFE] bg-[#EFF6FF] px-6 py-2.5 text-xs font-semibold text-[#0F172A]">
         <span>
-          Our pick for: <span className="text-[#2563EB]">{pickLabel || `Top ${TYPE_LABEL[p.type]} Option`}</span>
+          Our pick for: <span className="text-[#1D4ED8]">{pickLabel || `Top ${TYPE_LABEL[p.type]} option`}</span>
         </span>
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[#2563EB]">
+        <span className="mono text-xs font-semibold text-[#1D4ED8]">
           Verified KFS · Rank #{String(lender?.publicRank || rankIdx + 1).padStart(2, "0")}
         </span>
       </div>
@@ -282,25 +282,30 @@ export function RoundupCard({ p, lender, pickLabel, rankIdx = 0, compare, onComp
       <div className="p-6">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
-            <Tile name={name} size={56} />
+            <Tile name={name} size={60} />
             <div>
               <Link
                 to={`/products/${p.slug}`}
-                className="font-display text-xl font-bold text-[#0F172A] hover:text-[#2563EB]"
+                className="font-display text-[22px] font-bold leading-snug text-[#0F172A] hover:text-[#2563EB]"
               >
                 {p.name}
               </Link>
-              <div className="mt-1 flex flex-wrap items-center gap-3 text-xs">
+              <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs">
                 <span className="font-semibold text-[#475569]">{name}</span>
                 <span className="inline-flex items-center gap-1 font-bold text-[#0F172A]">
-                  <Star size={13} className="fill-[#2563EB] text-[#2563EB]" />
-                  {rating} / 5.0
+                  <span className="inline-flex items-center gap-0.5" aria-hidden>
+                    {Array.from({ length: 5 }).map((_, idx) => (
+                      <Star key={idx} size={12} className="fill-[#2563EB] text-[#2563EB]" />
+                    ))}
+                  </span>
+                  <span className="tabular ml-0.5">{rating}</span>
+                  <span className="font-normal text-[#64748B]">RinKram rating</span>
                 </span>
                 {onCompare && (
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#475569]">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#D8D9DA] px-2.5 py-1 font-semibold text-[#334155] hover:border-[#2563EB]">
                     <input
                       type="checkbox"
-                      className="h-4 w-4 accent-[#2563EB]"
+                      className="h-3.5 w-3.5 accent-[#2563EB]"
                       checked={!!compare}
                       onChange={() => onCompare(p.slug)}
                     />
@@ -313,79 +318,235 @@ export function RoundupCard({ p, lender, pickLabel, rankIdx = 0, compare, onComp
 
           {/* Right CTA Block */}
           <div className="flex shrink-0 flex-col items-stretch sm:items-end">
-            <Btn to={`/products/${p.slug}`} size="sm" className="min-w-[180px]">
-              LEARN MORE <ArrowUpRight size={14} />
-            </Btn>
-            <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[#64748B]">
+            <Link
+              to={`/products/${p.slug}`}
+              className="inline-flex min-h-[42px] min-w-[180px] items-center justify-center gap-1.5 rounded-[4px] bg-[#2563EB] px-6 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+            >
+              Learn more <ArrowUpRight size={15} />
+            </Link>
+            <div className="mt-1.5 flex items-center gap-3 text-xs text-[#64748B]">
               <span>on {lender?.short || name}&apos;s rail</span>
               <Link to={`/demo/personalised-rank?lender=${p.lenderId}`} className="font-semibold text-[#2563EB] hover:underline">
-                Get My Rate
+                Get my rate
               </Link>
             </div>
           </div>
         </div>
 
-        {/* 5-Column Scannable Metrics Strip */}
-        <dl className="mt-6 grid grid-cols-2 gap-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs sm:grid-cols-5">
-          <div>
-            <dt className="font-semibold text-[#64748B]">Est. APR</dt>
-            <dd className="mono mt-1 text-sm font-bold text-[#0F172A]">
+        {/* Hairline-Divided 4-Column Specs Grid (No card-inside-card box) */}
+        <dl className="mt-6 grid grid-cols-2 divide-y divide-[#E5E7EB] border-t border-[#E5E7EB] pt-4 text-xs sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="py-2 sm:py-0 sm:pr-4">
+            <dt className="font-medium text-[#64748B]">Est. APR</dt>
+            <dd className="mono mt-1 text-base font-bold text-[#0F172A]">
               {p.aprMinPct.toFixed(2)}%–{p.aprMaxPct.toFixed(2)}%
             </dd>
           </div>
-          <div>
-            <dt className="font-semibold text-[#64748B]">Tenure</dt>
-            <dd className="mono mt-1 text-sm font-bold text-[#0F172A]">
+          <div className="py-2 sm:px-4 sm:py-0">
+            <dt className="font-medium text-[#64748B]">Loan term</dt>
+            <dd className="mono mt-1 text-base font-bold text-[#0F172A]">
               {p.tenureMonths[0]}–{p.tenureMonths[1]} mos
             </dd>
           </div>
-          <div>
-            <dt className="font-semibold text-[#64748B]">Processing Fee</dt>
-            <dd className="mt-1 font-medium text-[#334155] line-clamp-2">{p.processingFeeNote}</dd>
+          <div className="py-2 sm:px-4 sm:py-0">
+            <dt className="font-medium text-[#64748B]">Processing fee</dt>
+            <dd className="mt-1 font-semibold text-[#0F172A] line-clamp-2">{p.processingFeeNote}</dd>
           </div>
-          <div>
-            <dt className="font-semibold text-[#64748B]">Credit Score</dt>
+          <div className="py-2 sm:pl-4 sm:py-0">
+            <dt className="font-medium text-[#64748B]">Recommended credit score</dt>
             <dd className="mt-1 font-semibold text-[#0F172A]">680–850 (Good+)</dd>
           </div>
-          <div>
-            <dt className="font-semibold text-[#64748B]">Foreclosure</dt>
-            <dd className="mt-1 font-medium text-[#334155] line-clamp-2">{p.foreclosureNote}</dd>
-          </div>
         </dl>
+      </div>
 
-        {/* Bottom 3-Tab Expandable Drawer (NerdWallet Pattern) */}
-        <div className="mt-4 flex flex-wrap gap-4 border-t border-[#E2E8F0] pt-3">
-          {Object.entries(tabs).map(([k, v]) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setTab(tab === k ? null : k)}
-              aria-expanded={tab === k}
-              className={cn(
-                "inline-flex items-center gap-1 text-xs font-bold transition-colors",
-                tab === k ? "text-[#2563EB]" : "text-[#475569] hover:text-[#2563EB]"
-              )}
+      {/* Stacked Full-Width Accordion Footer (NerdWallet Pattern) */}
+      <div className="divide-y divide-[#D8D9DA] border-t border-[#D8D9DA]">
+        {Object.entries(tabs).map(([k, v]) => {
+          const open = tab === k;
+          return (
+            <div key={k}>
+              <button
+                type="button"
+                onClick={() => setTab(open ? null : k)}
+                aria-expanded={open}
+                className="flex w-full items-center justify-between px-6 py-3.5 text-left text-xs font-bold text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
+              >
+                <span>{v.label}</span>
+                <ChevronDown size={15} className={cn("text-[#64748B] transition-transform", open && "rotate-180 text-[#2563EB]")} />
+              </button>
+              <AnimatePresence initial={false}>
+                {open && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    className="overflow-hidden"
+                  >
+                    <p className="border-t border-[#E5E7EB] bg-[#F8FAFC] px-6 py-3.5 text-xs leading-relaxed text-[#334155]">
+                      {v.content}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
+    </article>
+  );
+}
+
+const LENDER_PICK_BADGES = [
+  "Best for lowest all-in APR & transparent KFS",
+  "Best for fast digital approval & soft pull",
+  "Best for flexible tenure & low prepayment fees",
+  "Best for broad branch network & prime borrowers",
+  "Best for MSME & self-employed cashflow fit",
+  "Best for digital-first instant underwriting",
+];
+
+export function NerdLenderRow({ l, rankIdx = 0, activeProduct, compare, onCompare }) {
+  const [open, setOpen] = useState(false);
+  const rating = (5.0 - Math.min(rankIdx * 0.1, 0.5)).toFixed(1);
+  const targetProd =
+    (activeProduct && l.productObjs?.find((p) => p.type === activeProduct)) ||
+    l.productObjs?.[0];
+  const aprText = targetProd
+    ? `${targetProd.aprMinPct.toFixed(2)}%–${targetProd.aprMaxPct.toFixed(2)}%`
+    : aprRange(l.productObjs || []);
+  const tenureText = targetProd
+    ? `${targetProd.tenureMonths[0]}–${targetProd.tenureMonths[1]} mos`
+    : "12–84 mos";
+  const pickTag = LENDER_PICK_BADGES[rankIdx % LENDER_PICK_BADGES.length];
+  const prodLabel = activeProduct ? `${TYPE_LABEL[activeProduct]} loans` : "Multi-product";
+
+  return (
+    <article
+      className="overflow-hidden rounded-lg border border-[#D8D9DA] bg-white transition-[border-color] hover:border-[#2563EB]/60"
+      data-testid={`lender-card-${l.slug}`}
+    >
+      {/* Top Tinted Header Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#BFDBFE] bg-[#EFF6FF] px-5 py-2 text-xs font-semibold text-[#0F172A]">
+        <span className="text-[#1D4ED8]">{pickTag}</span>
+        {onCompare && (
+          <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#334155]">
+            <input
+              type="checkbox"
+              className="h-3.5 w-3.5 accent-[#2563EB]"
+              checked={!!compare}
+              onChange={() => onCompare(l.slug)}
+              data-testid={`compare-${l.slug}`}
+            />
+            Add to compare
+          </label>
+        )}
+      </div>
+
+      {/* Main Horizontal 4-Zone Row */}
+      <div className="px-5 py-4">
+        <div className="grid items-center gap-4 md:grid-cols-[1.35fr_1fr_0.9fr_0.9fr_auto]">
+          {/* Zone 1: Brand + Regulator */}
+          <div className="flex items-center gap-3.5">
+            <Tile name={l.name} size={48} />
+            <div className="min-w-0">
+              <Link
+                to={`/directory/${l.slug}`}
+                className="font-display text-lg font-bold text-[#0F172A] hover:text-[#2563EB]"
+              >
+                {l.name}
+              </Link>
+              <p className="text-xs text-[#64748B]">
+                RBI Regulated · {KIND_LABEL[l.kind]}
+              </p>
+            </div>
+          </div>
+
+          {/* Zone 2: Rating + Product Type */}
+          <div>
+            <p className="text-xs font-medium text-[#2563EB]">RinKram rating</p>
+            <div className="mt-0.5 flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-0.5" aria-hidden>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={13} className="fill-[#2563EB] text-[#2563EB]" />
+                ))}
+              </span>
+              <span className="mono text-sm font-bold text-[#0F172A]">{rating}</span>
+            </div>
+            <p className="mt-0.5 text-xs text-[#64748B]">{prodLabel}</p>
+          </div>
+
+          {/* Zone 3: Est. APR */}
+          <div>
+            <p className="text-xs font-medium text-[#64748B]">Est. APR</p>
+            <p className="mono mt-0.5 text-lg font-bold text-[#0F172A]">{aprText}</p>
+          </div>
+
+          {/* Zone 4: Loan Term */}
+          <div>
+            <p className="text-xs font-medium text-[#64748B]">Loan term</p>
+            <p className="mono mt-0.5 text-lg font-bold text-[#0F172A]">{tenureText}</p>
+          </div>
+
+          {/* Zone 5: Primary CTA */}
+          <div className="flex flex-col items-stretch md:items-end">
+            <Link
+              to={`/demo/personalised-rank?lender=${l.slug}`}
+              className="inline-flex h-10 min-w-[156px] items-center justify-center gap-1.5 rounded-[4px] bg-[#2563EB] px-5 text-xs font-bold text-white transition-colors hover:bg-[#1D4ED8]"
             >
-              {v.label}
-              <ChevronDown size={13} className={cn("transition-transform", tab === k && "rotate-180")} />
-            </button>
-          ))}
+              Get my rate <ArrowUpRight size={14} />
+            </Link>
+          </div>
         </div>
 
-        <AnimatePresence initial={false}>
-          {tab && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden"
-            >
-              <p className="mt-3 rounded-lg bg-[#F8FAFC] p-3.5 text-xs leading-relaxed text-[#334155]">
-                {tabs[tab].content}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Expandable "Our take on [Lender]" */}
+        <div className="mt-3 pt-2.5 border-t border-[#F1F5F9]">
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:underline"
+          >
+            Our take on {l.short}
+            <ChevronDown size={14} className={cn("transition-transform", open && "rotate-180")} />
+          </button>
+
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="mt-3 rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-4 text-xs text-[#334155]">
+                  <p className="font-semibold text-[#0F172A]">
+                    Why {l.name} earned Rank #{String(l.publicRank).padStart(2, "0")}:
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4">
+                    {(l.rankReasons || []).map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                  <div className="mt-3 flex flex-wrap items-center gap-4">
+                    <Link
+                      to={`/directory/${l.slug}`}
+                      className="font-bold text-[#2563EB] hover:underline"
+                    >
+                      Read full {l.short} review &amp; KFS terms
+                    </Link>
+                    {targetProd && (
+                      <Link
+                        to={`/products/${targetProd.slug}`}
+                        className="font-semibold text-[#475569] hover:text-[#2563EB]"
+                      >
+                        View {targetProd.name} details
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </article>
   );

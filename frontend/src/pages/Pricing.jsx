@@ -32,7 +32,7 @@ function PlanCard({ p, annual }) {
   return (
     <article
       className={cn(
-        "relative flex flex-col justify-between rounded-3xl border bg-white p-7 transition-all duration-200 shadow-sm hover:shadow-md",
+        "relative flex flex-col justify-between rounded-3xl border bg-white p-7 transition-[transform,border-color,box-shadow] duration-200 shadow-sm hover:shadow-md",
         p.mostPopular
           ? "border-[#0066FF] ring-2 ring-[#0066FF]/20"
           : "border-ink/10 hover:border-ink/20"
@@ -249,7 +249,7 @@ export function Pricing() {
               >
                 <span
                   className={cn(
-                    "block h-6 w-6 rounded-full bg-[#0066FF] transition-all",
+                    "block h-6 w-6 rounded-full bg-[#0066FF] transition-[transform,border-color,box-shadow]",
                     annual ? "translate-x-6" : "translate-x-0"
                   )}
                 />

@@ -65,6 +65,14 @@ const RATE_TABS = {
       { title: "Trade LC / SBLC", best: "1.10% p.a.", avg: "2.40% p.a.", note: "Import-export discounting", to: "/instruments" },
     ],
   },
+  leasing: {
+    label: "Vehicle & Bike Leasing",
+    cards: [
+      { title: "2–5 Year Car Lease", best: "8.80% eq.", avg: "11.20% eq.", note: "ORIX, Quiklyz & Ayvens fleets", to: "/vehicle-leasing" },
+      { title: "OEM Subscriptions", best: "0% down", avg: "All-inclusive", note: "Maruti, Kia, Toyota KINTO & MG", to: "/vehicle-leasing" },
+      { title: "Local Bank & Bike Finance", best: "9.00% APR", avg: "13.50% APR", note: "SBI, HDFC, ICICI, Kotak & Bajaj", to: "/vehicle-leasing" },
+    ],
+  },
 };
 
 function Hero({ onQuickSearch }) {
@@ -83,47 +91,46 @@ function Hero({ onQuickSearch }) {
     >
       <div className="container-x grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <div className="mb-4 inline-flex items-center gap-2 rounded bg-white/10 px-3 py-1 text-xs font-bold tracking-wider text-white">
+          <div className="mb-4 inline-flex items-center gap-2.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white">
             <CountryCodeBadge code={country.code} dark />
-            <span>{country.currency}</span>
-            <span className="text-white/40">·</span>
-            <span className="text-[#93C5FD]">National &amp; Global Capital</span>
+            <span className="tabular">{country.currency}</span>
+            <span className="text-[#93C5FD]">National and global capital</span>
           </div>
 
           <h1
-            className="font-display text-[clamp(2.25rem,4.6vw,3.25rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white"
+            className="font-display text-[clamp(2.25rem,4.5vw,3.125rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-white"
             data-testid="hero-headline"
           >
             Your capital. <span className="text-[#93C5FD]">Any border.</span>
           </h1>
 
-          {/* NerdAI-style Search Your Product / Requirement Box (566x110px) */}
+          {/* Contra/Mobbin-inspired Clean Marketplace Search */}
           <form
             onSubmit={submit}
-            className="mt-7 max-w-[566px] overflow-hidden rounded-[8px] bg-white text-[#0F172A] shadow-xl"
+            className="mt-7 max-w-[566px] overflow-hidden rounded-xl bg-white text-[#0F172A] shadow-lg"
             data-testid="hero-search-box"
           >
-            <div className="flex items-center gap-2 px-4 py-3.5">
-              <Search size={18} className="shrink-0 text-[#0066FF]" />
+            <div className="flex items-center gap-2.5 px-4 py-3">
+              <Search size={18} strokeWidth={1.5} className="shrink-0 text-[#2563EB]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search your product or requirement (e.g. Personal Loan, ECB, FDI)..."
-                className="w-full bg-transparent text-[15px] font-medium text-[#0F172A] placeholder:text-[#6B7280] focus:outline-none"
+                placeholder="Search loans, vehicle leasing, ECB, or advisors"
+                className="w-full bg-transparent text-[15px] font-normal text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
                 aria-label="Search your product or requirement"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-[4px] bg-[#0066FF] px-4 py-2 text-[12px] font-bold uppercase tracking-wider text-white hover:bg-[#0052CC]"
+                className="shrink-0 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
               >
                 Search
               </button>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0066FF] px-4 py-2 text-[11px] font-bold text-white">
-              <span className="tracking-wider uppercase">RINKRAM SMART SEARCH</span>
-              <div className="flex flex-wrap items-center gap-2">
-                {["Personal Loan", "ECB Debt", "FDI Equity", "Trade Finance"].map((chip) => (
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white">
+              <span>Quick filters</span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {["Personal Loan", "Vehicle Leasing", "ECB Debt", "FDI Equity", "Trade Finance"].map((chip) => (
                   <button
                     key={chip}
                     type="button"
@@ -131,7 +138,7 @@ function Hero({ onQuickSearch }) {
                       setQuery(chip);
                       onQuickSearch(chip);
                     }}
-                    className="rounded bg-white/15 px-2 py-0.5 text-[11px] font-semibold hover:bg-white/25"
+                    className="rounded-md bg-white/15 px-2.5 py-0.5 text-[11px] font-medium transition-colors hover:bg-white/25"
                   >
                     {chip}
                   </button>
@@ -142,13 +149,13 @@ function Hero({ onQuickSearch }) {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Btn to="/directory" data-testid="hero-cta-explore">
-              EXPLORE DIRECTORY <ArrowRight size={15} />
+              Explore directory <ArrowRight size={15} strokeWidth={1.5} />
             </Btn>
             <Btn
               to="/pricing"
-              className="border border-white/30 bg-white/10 text-white hover:bg-white/20"
+              className="border border-white/25 bg-white/10 text-white hover:bg-white/20"
             >
-              <Sparkles size={14} /> FastTrack Concierge
+              FastTrack Concierge
             </Btn>
           </div>
         </div>
@@ -164,7 +171,7 @@ function OverlappingProductShelf() {
   return (
     <section className="relative z-10 -mt-16 pb-10" data-testid="product-shelf">
       <div className="container-x">
-        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-lux sm:p-6">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:p-6">
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
             {SHELF_CARDS.map((item) => {
               const Icon = item.heart
@@ -174,27 +181,28 @@ function OverlappingProductShelf() {
                 <Link
                   key={item.label}
                   to={item.to}
-                  className="group relative flex flex-col justify-between rounded-[12px] bg-[#0F172A] p-4 text-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:bg-[#0066FF] hover:shadow-lg"
+                  className="group relative flex flex-col justify-between rounded-xl bg-[#0F172A] p-4 text-white transition-[background-color,box-shadow] duration-150 hover:bg-[#2563EB] hover:shadow-md"
                 >
                   <div className="flex items-start justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0F172A] shadow transition-transform group-hover:scale-105">
-                      <Icon size={22} />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0F172A]">
+                      <Icon size={20} strokeWidth={1.5} />
                     </div>
                     <ArrowUpRight
                       size={16}
-                      className="text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                      strokeWidth={1.5}
+                      className="text-white/60 transition-colors group-hover:text-white"
                     />
                   </div>
                   <div className="mt-4">
                     <h2
                       className={cn(
-                        "text-[15px] font-bold leading-snug text-white",
+                        "text-[15px] font-semibold leading-snug text-white",
                         item.serif && "font-serif font-semibold tracking-normal"
                       )}
                     >
                       {item.label}
                     </h2>
-                    <p className="mt-1 text-[12px] leading-snug text-white/80">
+                    <p className="mt-1 text-xs leading-snug text-white/80">
                       {item.desc}
                     </p>
                   </div>
@@ -353,7 +361,7 @@ function SearchAndPersonalizeSection({ externalQuery, setExternalQuery }) {
           {results.map((l) => (
             <div
               key={l.slug}
-              className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm transition-all hover:border-[#0066FF]/40"
+              className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm transition-[border-color,box-shadow] hover:border-[#0066FF]/40"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -427,13 +435,13 @@ function SmarterRatesSection() {
                   <p className="mt-1 text-xs text-[#6B7280]">{c.note}</p>
                   <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#E5E7EB] pt-4">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                      <p className="text-xs font-medium text-[#6B7280]">
                         Best on RinKram
                       </p>
                       <p className="mt-1 font-mono text-2xl font-bold text-[#0066FF]">{c.best}</p>
                     </div>
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                      <p className="text-xs font-medium text-[#6B7280]">
                         Market Avg
                       </p>
                       <p className="mt-1 font-mono text-xl font-semibold text-[#6B7280]">{c.avg}</p>
@@ -480,7 +488,7 @@ function NewsAndBriefingsSection() {
             className="group flex flex-col justify-between rounded-[12px] bg-[#0F172A] p-7 text-white shadow-lux transition-transform hover:-translate-y-1"
           >
             <div>
-              <span className="inline-block rounded bg-[#0066FF] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+              <span className="inline-block rounded bg-[#0066FF] px-2.5 py-1 text-[11px] font-semibold text-white">
                 {leadPost.category}
               </span>
               <h3 className="mt-4 font-serif text-2xl font-semibold leading-snug text-white group-hover:text-[#93C5FD] sm:text-3xl">
@@ -504,10 +512,10 @@ function NewsAndBriefingsSection() {
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="group flex flex-col justify-between rounded-[12px] border border-[#E5E7EB] bg-white p-5 shadow-sm transition-all hover:border-[#0066FF]"
+                className="group flex flex-col justify-between rounded-[12px] border border-[#E5E7EB] bg-white p-5 shadow-sm transition-[border-color,box-shadow] hover:border-[#0066FF]"
               >
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                  <span className="text-[11px] font-semibold text-[#0066FF]">
                     {post.category}
                   </span>
                   <h3 className="mt-1.5 font-display text-base font-bold text-[#0F172A] group-hover:text-[#0066FF]">
@@ -604,7 +612,7 @@ function TurnkeyConciergeShelf() {
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={cn(
-                      "rounded px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider",
+                      "rounded px-2.5 py-0.5 text-[11px] font-semibold",
                       s.type === "retail" ? "bg-[#0066FF] text-white" : "bg-[#F2F7FF] text-[#0066FF]"
                     )}
                   >
@@ -665,7 +673,7 @@ function TrustAndVaultSection() {
     <section className="section bg-[#0F172A] text-white" data-testid="trust-pillars">
       <div className="container-x">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+          <p className="text-xs font-semibold text-[#93C5FD]">
             Centralized Infrastructure
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">

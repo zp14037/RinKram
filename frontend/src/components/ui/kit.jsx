@@ -12,22 +12,23 @@ export const EASE = [0.22, 1, 0.36, 1];
 export function LogoMark({ size = 34, className = "" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" className={className} role="img" aria-label="RinKram mark">
-      <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stopColor="#C9A86C" /><stop offset="1" stopColor="#E8D5A3" /></linearGradient></defs>
-      <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lg)" strokeWidth="1.6" />
-      <rect x="17" y="20" width="30" height="5.5" rx="2.75" fill="url(#lg)" />
-      <rect x="17" y="29.2" width="21" height="5.5" rx="2.75" fill="currentColor" opacity=".85" />
-      <rect x="17" y="38.4" width="12" height="5.5" rx="2.75" fill="#8B5CFF" />
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#2563EB" strokeWidth="2" />
+      <rect x="17" y="20" width="30" height="5.5" rx="2.75" fill="#0F172A" />
+      <rect x="17" y="29.2" width="21" height="5.5" rx="2.75" fill="#475569" />
+      <rect x="17" y="38.4" width="12" height="5.5" rx="2.75" fill="#2563EB" />
     </svg>
   );
 }
 
 export function Wordmark({ sub = true }) {
   return (
-    <span className="inline-flex items-center gap-2.5 text-ink">
+    <span className="inline-flex items-center gap-2.5 text-[#0F172A]">
       <LogoMark />
       <span className="leading-none">
-        <span className="font-serif text-[1.7rem] font-semibold tracking-tight">Rin<em className="font-normal italic text-v500">Kram</em></span>
-        {sub && <span className="mono mt-1 hidden text-[14px] uppercase tracking-[0.28em] text-ink3 xl:block">The honest rank</span>}
+        <span className="font-serif text-[1.6rem] font-semibold tracking-tight text-[#0F172A]">
+          Rin<span className="text-[#2563EB]">Kram</span>
+        </span>
+        {sub && <span className="mt-1 hidden text-xs font-medium text-[#64748B] xl:block">The honest rank</span>}
       </span>
     </span>
   );

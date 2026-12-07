@@ -106,7 +106,7 @@ export function HeroInfographic() {
       data-testid="hero-infographic"
     >
       {/* Large Architectural Orbital Ring-Ball Halo Wrapping AROUND the Value Engine */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center lg:scale-[0.84] xl:scale-[0.9] 2xl:scale-100">
         {/* Ambient Radial Glow */}
         <div className="h-[460px] w-[460px] rounded-full bg-[#2563EB]/20 blur-3xl sm:h-[580px] sm:w-[580px]" />
 
@@ -154,11 +154,7 @@ export function HeroInfographic() {
         {/* Top Bar + Interactive Scenario Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3.5">
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2563EB] opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
-            </span>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">
+            <span className="text-xs font-semibold text-[#0F172A]">
               RinKram Value Engine
             </span>
           </div>
@@ -170,7 +166,7 @@ export function HeroInfographic() {
                 type="button"
                 onClick={() => setIdx(i)}
                 className={cn(
-                  "rounded-md px-2 py-1 text-[10px] font-bold transition-all",
+                  "rounded-md px-2.5 py-1 text-[11px] font-semibold transition-[background-color,color,box-shadow]",
                   i === idx
                     ? "bg-[#2563EB] text-white shadow-sm"
                     : "text-[#475569] hover:text-[#0F172A]"
@@ -188,13 +184,13 @@ export function HeroInfographic() {
             {/* Left Character: Applicant / Founder / Investor */}
             <div className="flex flex-col items-center text-center">
               <CharacterAvatar type="left" gradient={sc.leftColor} />
-              <p className="mt-2 text-xs font-bold text-[#0F172A]">{sc.leftRole}</p>
-              <p className="text-[10px] font-medium text-[#64748B]">{sc.leftSub}</p>
+              <p className="mt-2 text-xs font-semibold text-[#0F172A]">{sc.leftRole}</p>
+              <p className="text-[11px] font-medium text-[#64748B]">{sc.leftSub}</p>
             </div>
 
             {/* Center Animated Beam + RinKram Router */}
             <div className="flex flex-col items-center px-1">
-              <span className="mb-1.5 rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#2563EB] border border-[#BFDBFE]">
+              <span className="mb-1.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D4ED8]">
                 {sc.packet}
               </span>
 
@@ -206,10 +202,10 @@ export function HeroInfographic() {
                     initial={{ x: -46, opacity: 0 }}
                     animate={{ x: 46, opacity: [0, 1, 1, 0] }}
                     transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute h-2 w-5 rounded-full bg-[#2563EB] shadow-[0_0_10px_#2563EB]"
+                    className="absolute h-2 w-5 rounded-full bg-[#2563EB]"
                   />
                 )}
-                <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#2563EB] bg-white text-[#2563EB] shadow">
+                <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#2563EB] bg-white text-[#2563EB] shadow-sm">
                   <Lock size={14} />
                 </div>
               </div>

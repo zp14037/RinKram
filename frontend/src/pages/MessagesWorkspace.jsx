@@ -415,7 +415,7 @@ export function MessagesWorkspace() {
             {/* Column 3: People & File Lock Panel */}
             {showRight && (
               <aside className="border-t border-[#E2E8F0] bg-[#F8FAFC] p-4 lg:border-l lg:border-t-0">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">People</p>
+                <p className="text-xs font-semibold text-[#64748B]">People</p>
                 <div className="mt-3 space-y-2.5">
                   <div className="flex items-center gap-2.5 rounded-lg bg-white p-2.5 border border-[#E2E8F0]">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2563EB] text-xs font-bold text-white">

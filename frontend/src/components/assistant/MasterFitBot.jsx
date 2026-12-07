@@ -247,7 +247,7 @@ export default function MasterFitBot() {
                   </div>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-navy">
                     <div
-                      className="h-full bg-[#0066FF] transition-all duration-300"
+                      className="h-full bg-[#0066FF] transition-[transform,opacity] duration-300"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

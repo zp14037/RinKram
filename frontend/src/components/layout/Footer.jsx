@@ -49,7 +49,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {Object.entries(FOOTER).map(([h, ls]) => (
               <nav key={h} aria-label={h}>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">{h}</p>
+                <p className="text-xs font-semibold text-[#0F172A]">{h}</p>
                 <ul className="mt-3 space-y-1.5">
                   {ls.map((l) => (
                     <li key={l.label}>
@@ -118,7 +118,7 @@ export function StickyCta() {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-all duration-300 lg:hidden",
+        "fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,opacity] duration-300 lg:hidden",
         hide ? "pointer-events-none translate-y-6 opacity-0" : "opacity-100"
       )}
       aria-hidden={hide}

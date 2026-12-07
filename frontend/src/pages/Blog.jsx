@@ -140,7 +140,7 @@ export function BlogList() {
               <Reveal key={post.slug} delay={(i % 3) * 0.04}>
                 <Link
                   to={`/blog/${post.slug}`}
-                  className="card-lux group flex h-full flex-col justify-between p-6 transition-all hover:border-[#0066FF]/40 hover:shadow-lg"
+                  className="card-lux group flex h-full flex-col justify-between p-6 transition-[border-color,box-shadow] hover:border-[#0066FF]/40 hover:shadow-lg"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -311,7 +311,7 @@ export function BlogDetail() {
                 <Link
                   key={rel.slug}
                   to={`/blog/${rel.slug}`}
-                  className="card-flat group flex flex-col justify-between p-5 transition-all hover:border-[#0066FF]/40"
+                  className="card-flat group flex flex-col justify-between p-5 transition-[border-color,box-shadow] hover:border-[#0066FF]/40"
                 >
                   <div>
                     <Badge tone="ok">{rel.category}</Badge>

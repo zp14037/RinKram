@@ -44,7 +44,7 @@ export function RinDexDemo() {
           <div className="mb-6 grid gap-4 sm:grid-cols-3" data-testid="rindex-filters">
             <div><label className="label" htmlFor="f-city">City</label><select id="f-city" className="input" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} data-testid="rf-city"><option value="">Any</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</select></div>
             <div><label className="label" htmlFor="f-score">Bureau Score Band</label><select id="f-score" className="input" value={f.score} onChange={(e) => setF({ ...f, score: e.target.value })}><option value="">Any</option>{["650–699", "700–749", "750–799", "800–849"].map((c) => <option key={c}>{c}</option>)}</select></div>
-            <div><label className="label" htmlFor="f-docs">Doc readiness at least {f.docs}%</label><input id="f-docs" type="range" min={0} max={90} step={10} value={f.docs} onChange={(e) => setF({ ...f, docs: +e.target.value })} className="h-11 w-full accent-[#6D3CCF]" /></div>
+            <div><label className="label" htmlFor="f-docs">Doc readiness at least {f.docs}%</label><input id="f-docs" type="range" min={0} max={90} step={10} value={f.docs} onChange={(e) => setF({ ...f, docs: +e.target.value })} className="h-11 w-full accent-[#2563EB]" /></div>
           </div>
           <p className="mb-3 text-ink2" aria-live="polite">{list.length} anonymised cards</p>
           <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="rindex-cards">{list.map((c) => { const s = st.req[c.id]; return (
