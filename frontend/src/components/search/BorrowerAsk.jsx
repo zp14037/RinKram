@@ -47,7 +47,7 @@ export function BorrowerAsk() {
                 </div>
                 <button type="button" onClick={clear} className="grid h-11 shrink-0 place-items-center px-2 text-sm font-semibold text-v600" data-testid="ask-clear"><X size={15} className="mr-1" />Clear</button>
               </div>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink" data-testid="ask-answer" aria-live="polite">{text}{!done && <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-v500 align-middle" />}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink" data-testid="ask-answer" aria-live="polite">{text}{!done && <span className="ml-0.5 inline-block h-4 w-0.5 bg-v500 align-middle" />}</p>
               {done && (
                 <ol className="mt-4 space-y-3" data-testid="ask-results">
                   {run.rows.map((r, i) => (

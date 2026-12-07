@@ -143,7 +143,7 @@ export function ConciergeModal({ open, onOpenChange, initialDesk = "retail", ini
                     type="button"
                     onClick={() => handleSelectDesk(d.id)}
                     className={cn(
-                      "flex flex-col rounded-xl border p-3 text-left transition-all",
+                      "flex flex-col rounded-xl border p-3 text-left transition-[border-color,background-color]",
                       active
                         ? "border-[#0066FF] bg-white shadow-sm ring-2 ring-[#0066FF]/20"
                         : "border-ink/10 bg-panel hover:border-ink/25"

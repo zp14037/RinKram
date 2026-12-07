@@ -27,7 +27,7 @@ export function PersonalisedRank() {
       return { l, p, est, e, total: e * ten - amt, reasons, score: est - (cityHit ? 0.15 : 0) - (l.kfsRecent ? 0.1 : 0) };
     }).sort((x, y) => x.score - y.score).slice(0, 8);
   }, [amt, ten, emp, city]);
-  const sl = "w-full accent-[#6D3CCF] h-11";
+  const sl = "w-full accent-[#2563EB] h-11";
   return (
     <DemoShell title="Personalised rank" lead="A guided profile file. Change the inputs and the list re-ranks dynamically with transparent mathematical explanations." desc="Preview personalized loan ranking algorithm with real-time interest rate benchmarking." testid="demo-rank">
       <div className="mb-8 rounded-xl border border-ok/40 bg-ok/5 p-4 text-sm" data-testid="free-banner"><strong className="text-ok">Free by design.</strong> Personalised rank is intended to stay free for borrowers. Nothing here is behind a paywall, and nothing can be paid to rank higher.</div>

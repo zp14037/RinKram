@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, ChevronRight, Menu, Search, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Menu, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import { Btn, EASE, Modal, Wordmark } from "@/components/ui/kit";
 import { CountryCodeBadge, toIso3 } from "@/components/ui/CountryCode";
@@ -15,7 +15,7 @@ function Featured({ f, onNav }) {
   return (
     <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-5">
       <p className="eyebrow">Featured</p>
-      <h3 className="mt-2 font-display text-lg font-bold text-[#0F172A]">{f.title}</h3>
+      <h3 className="mt-2 font-display text-lg font-semibold text-[#0F172A]">{f.title}</h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-[#475569]">{f.body}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {f.ctas.map((c, i) => (
@@ -57,8 +57,8 @@ function MegaPanel({ tab, onNav, onClose, panelRef }) {
       <div className="container-x grid gap-8 py-7 lg:grid-cols-[240px_1fr_280px]">
         {/* Column 1: L2 Categories */}
         <div className="border-r border-[#E2E8F0] pr-4">
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-            {tab.label} Categories
+          <p className="mb-2 text-xs font-semibold text-[#64748B]">
+            {tab.label} categories
           </p>
           <ul className="space-y-1">
             {tab.cols.map((c, idx) => {
@@ -88,8 +88,8 @@ function MegaPanel({ tab, onNav, onClose, panelRef }) {
 
         {/* Column 2: L3 Links */}
         <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-            {currentCol.title} {currentCol.note ? `· ${currentCol.note}` : ""}
+          <p className="mb-2 text-xs font-semibold text-[#2563EB]">
+            {currentCol.title} {currentCol.note ? `(${currentCol.note})` : ""}
           </p>
           <ul className="grid gap-1 sm:grid-cols-2">
             {currentCol.links.map((l) => (
@@ -244,14 +244,14 @@ export function Header() {
       onMouseLeave={leave}
       data-testid="site-header"
     >
-      {/* Clean Single-Bar NerdWallet-Style Header (80px) */}
-      <div className="container-x flex h-[80px] items-center justify-between gap-4">
-        <div className="flex items-center gap-6">
+      {/* Clean Single-Bar Header (80px) */}
+      <div className="container-x flex h-[80px] items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <Link to="/" aria-label="RinKram home" data-testid="logo-link" className="shrink-0">
             <Wordmark sub={false} />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
             {NAV.map((n) => (
               <button
                 key={n.key}
@@ -263,7 +263,7 @@ export function Header() {
                 onMouseEnter={() => hover(n.key)}
                 onClick={() => setOpen(open === n.key ? null : n.key)}
                 className={cn(
-                  "relative inline-flex h-[80px] items-center gap-1 whitespace-nowrap px-2.5 text-[15px] font-medium transition-colors",
+                  "relative inline-flex h-[80px] items-center whitespace-nowrap px-2 text-[14px] font-medium transition-colors",
                   open === n.key ? "text-[#2563EB]" : "text-[#0F172A] hover:text-[#2563EB]"
                 )}
               >
@@ -278,7 +278,7 @@ export function Header() {
               data-testid="nav-experts"
               className={({ isActive }) =>
                 cn(
-                  "inline-flex h-[80px] items-center whitespace-nowrap px-2.5 text-[15px] font-medium transition-colors",
+                  "inline-flex h-[80px] items-center whitespace-nowrap px-2 text-[14px] font-medium transition-colors",
                   isActive ? "text-[#2563EB]" : "text-[#0F172A] hover:text-[#2563EB]"
                 )
               }
@@ -290,7 +290,7 @@ export function Header() {
               data-testid="nav-pricing"
               className={({ isActive }) =>
                 cn(
-                  "inline-flex h-[80px] items-center whitespace-nowrap px-2.5 text-[15px] font-medium transition-colors",
+                  "inline-flex h-[80px] items-center whitespace-nowrap px-2 text-[14px] font-medium transition-colors",
                   isActive ? "text-[#2563EB]" : "text-[#0F172A] hover:text-[#2563EB]"
                 )
               }
@@ -300,18 +300,18 @@ export function Header() {
           </nav>
         </div>
 
-        {/* Right Utility: Search, Country Selector, NerdWallet-Style Sharp CTAs */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Utility: Chat, Country Selector, Quiet Primary CTA */}
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             to="/messages"
             aria-label="Deal Room Messages"
-            className="hidden h-10 items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-bold text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB] md:inline-flex"
+            className="hidden h-9 items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] md:inline-flex"
             data-testid="header-messages"
           >
             Chat
           </Link>
 
-          <div className="hidden items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-1.5 xl:flex">
+          <div className="hidden items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-1 xl:flex">
             <CountryCodeBadge code={country.code} />
             <label htmlFor="country-select" className="sr-only">
               Select Country
@@ -321,18 +321,18 @@ export function Header() {
               data-testid="country-selector"
               value={country.code}
               onChange={(e) => setCountry(e.target.value)}
-              className="bg-transparent text-xs font-bold text-[#0F172A] focus:outline-none"
+              className="bg-transparent text-xs font-semibold text-[#0F172A] focus:outline-none"
             >
               {COUNTRIES.map((c) => (
                 <option key={c.code} value={c.code}>
-                  {toIso3(c.code)} · {c.currency}
+                  {toIso3(c.code)} {c.currency}
                 </option>
               ))}
             </select>
             <button
               type="button"
               onClick={detectLocation}
-              className="text-[11px] font-bold text-[#2563EB] hover:underline"
+              className="text-[11px] font-semibold text-[#2563EB] hover:underline"
               title="Auto-detect country"
             >
               Detect
@@ -340,18 +340,11 @@ export function Header() {
           </div>
 
           <Link
-            to="/pricing"
-            className="hidden h-[42px] items-center gap-1.5 rounded-[4px] bg-[#F1F5F9] px-4 text-[13px] font-bold uppercase tracking-wide text-[#2563EB] hover:bg-[#E2E8F0] sm:inline-flex"
-          >
-            <Sparkles size={13} /> CONCIERGE
-          </Link>
-
-          <Link
             to="/directory"
             data-testid="header-explore"
-            className="hidden h-[42px] items-center rounded-[4px] bg-[#2563EB] px-4 text-[13px] font-bold uppercase tracking-wide text-white hover:bg-[#1D4ED8] sm:inline-flex"
+            className="hidden h-9 items-center rounded-lg bg-[#2563EB] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8] sm:inline-flex"
           >
-            EXPLORE
+            Explore
           </Link>
 
           <button

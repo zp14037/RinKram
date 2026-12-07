@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer, StickyCta } from "@/components/layout/Footer";
 import { WaitlistProvider } from "@/components/ui/Waitlist";
 import { ConciergeProvider } from "@/components/ui/ConciergeModal";
+import { CurrencyLoader } from "@/components/ui/CurrencyLoader";
 import MasterFitBot from "@/components/assistant/MasterFitBot";
 import { useOverlayOpen, useReducedMotion } from "@/store";
 import Home from "@/pages/Home";
@@ -67,15 +68,27 @@ function Smooth() {
   return null;
 }
 
+function RoutePreloader() {
+  const { pathname } = useLocation();
+  const [active, setActive] = useState(true);
+  useEffect(() => {
+    setActive(true);
+    const t = setTimeout(() => setActive(false), 320);
+    return () => clearTimeout(t);
+  }, [pathname]);
+  return <CurrencyLoader active={active} />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <WaitlistProvider>
         <ConciergeProvider>
           <Smooth />
+          <RoutePreloader />
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-deep" data-testid="skip-link">Skip to content</a>
           <Header />
-          <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+          <Suspense fallback={<CurrencyLoader active />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/directory" element={<Directory />} />

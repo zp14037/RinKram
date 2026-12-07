@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Btn, Disclaimer, Modal, Page } from "@/components/ui/kit";
+import { NerdMatchBanner } from "@/components/ui/NerdSuggestWidget";
 import { EXPERT_CATEGORIES, EXPERTS, INITIAL_FILE_SLOTS } from "@/data/experts";
 import { cn } from "@/lib/fmt";
 
@@ -121,10 +122,10 @@ export function ExpertsMarketplace() {
       {/* Marketplace Hero */}
       <section className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1D4ED8] pt-36 pb-14 text-white lg:pt-40">
         <div className="container-x">
-          <div className="inline-flex items-center gap-2 rounded bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
-            <Users size={13} /> Pure Marketplace · Zero Direct Loan Processing
+          <div className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1 text-xs font-semibold text-[#93C5FD]">
+            <Users size={13} /> Pure marketplace · Zero direct loan processing
           </div>
-          <h1 className="mt-4 max-w-4xl font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
+          <h1 className="mt-4 max-w-4xl font-display text-3xl font-semibold leading-tight text-white sm:text-5xl">
             Hire Verified CAs, CPAs, Personal Accountants &amp; DSAs.
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/85">
@@ -136,9 +137,9 @@ export function ExpertsMarketplace() {
             </Btn>
             <a
               href="#time-locked-queue"
-              className="inline-flex h-[44px] items-center gap-2 rounded-[6px] border border-white/30 bg-white/10 px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-white/20"
+              className="inline-flex h-[44px] items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
             >
-              <Clock size={14} /> View Time-Locked File Queue
+              <Clock size={14} /> View time-locked file queue
             </a>
           </div>
         </div>
@@ -147,10 +148,12 @@ export function ExpertsMarketplace() {
       {/* Filter & Search Bar */}
       <section className="container-x py-10">
         <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 shadow-sm">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-            <div className="relative flex-1 max-w-md">
+          <div className="flex flex-col gap-4">
+            <div className="relative w-full max-w-xl">
               <Search size={16} className="absolute left-3.5 top-3.5 text-[#2563EB]" />
               <input
+                id="experts-search"
+                name="experts-search"
                 type="search"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
@@ -181,7 +184,7 @@ export function ExpertsMarketplace() {
           {filtered.map((e) => (
             <article
               key={e.id}
-              className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-lux transition-all hover:border-[#2563EB]/45"
+              className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-lux transition-[border-color,box-shadow] hover:border-[#2563EB]/45"
               data-testid={`expert-card-${e.id}`}
             >
               <div>
@@ -251,6 +254,12 @@ export function ExpertsMarketplace() {
             </article>
           ))}
         </div>
+
+        <NerdMatchBanner
+          title="Need help picking the right CA, CPA, or verified DSA?"
+          description="Tell us whether you need ITR/GST advisory, FEMA/ECB structuring, or time-locked loan file routing and we will suggest the best-fit specialists."
+          defaultGoal="experts"
+        />
       </section>
 
       {/* Upwork-Style Time-Locked File Access & Rotation System */}

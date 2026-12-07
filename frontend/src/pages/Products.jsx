@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, ShieldCheck, Star } from "lucide-react";
 import { Accordion, Btn, Disclaimer, Page } from "@/components/ui/kit";
+import { NerdMatchBanner } from "@/components/ui/NerdSuggestWidget";
 import { RoundupCard, Tile } from "@/components/directory/cards";
 import { getLender, getProduct, getProducts, TYPE_LABEL, lenders } from "@/services";
 import { cn } from "@/lib/fmt";
@@ -31,7 +32,7 @@ const EXTRA_LOAN_CATS = [
 function SubNav({ activeType }) {
   return (
     <div className="border-b border-[#E2E8F0] bg-white pt-20">
-      <div className="container-x flex flex-nowrap items-center gap-5 overflow-x-auto whitespace-nowrap py-2.5 text-xs font-bold">
+      <div className="container-x no-scrollbar flex flex-nowrap items-center gap-5 overflow-x-auto whitespace-nowrap py-2.5 text-xs font-bold">
         <span className="inline-flex shrink-0 items-center border-b-2 border-transparent py-1 text-[#0F172A]">
           Best Loans:
         </span>
@@ -74,46 +75,64 @@ function SubNav({ activeType }) {
   );
 }
 
-function RoundupHero({ breadcrumb, title, summary }) {
+function RoundupHero({ breadcrumb, title, summary, type = "personal" }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
     <section className="bg-gradient-to-r from-[#0F172A] to-[#1D4ED8] py-12 text-white">
       <div className="container-x">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-white/75">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-white/75">
           <span>{breadcrumb}</span>
           <Link to="/trust" className="underline underline-offset-4 hover:text-white">
             Editorial integrity &amp; methodology
           </Link>
         </div>
 
-        <h1 className="mt-4 max-w-4xl font-display text-3xl font-bold leading-tight text-white sm:text-[44px]">
-          {title}
-        </h1>
+        <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <h1 className="font-display text-3xl font-bold leading-tight text-white sm:text-[42px]">
+              {title}
+            </h1>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-white/85">
-          <span>Reviewed by RinKram Credit Research Desk</span>
-          <span className="text-white/40">·</span>
-          <span>Last updated December 2026</span>
-          <span className="inline-flex items-center gap-1 rounded bg-white/15 px-2.5 py-0.5 font-bold text-white">
-            <CheckCircle2 size={12} /> Fact Checked
-          </span>
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-white/85">
+              <span>Written by RinKram Research Desk</span>
+              <span className="text-white/40">|</span>
+              <span>Reviewed by Credit &amp; FEMA Panel</span>
+              <span className="text-white/40">|</span>
+              <span>Last updated December 2026</span>
+              <span className="inline-flex items-center gap-1 rounded bg-white/15 px-2.5 py-0.5 font-semibold text-white">
+                <CheckCircle2 size={12} /> Fact checked
+              </span>
+            </div>
+
+            <p className="mt-4 text-base leading-relaxed text-white/85">
+              {summary}
+              {expanded &&
+                " Every institution is scored strictly on Key Fact Statement (KFS) disclosures, all-in APR bands, processing fees, and borrower privacy — never sponsored placement."}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setExpanded(!expanded)}
+              className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:underline"
+            >
+              {expanded ? "Read less" : "Read more"}{" "}
+              <ChevronDown size={13} className={cn("transition-transform", expanded && "rotate-180")} />
+            </button>
+          </div>
+
+          <div className="shrink-0">
+            <Link
+              to={`/demo/personalised-rank?type=${type}`}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-sm font-bold text-[#1D4ED8] transition-colors hover:bg-[#EFF6FF]"
+            >
+              Get my rate <ArrowRight size={15} />
+            </Link>
+            <p className="mt-1.5 text-[11px] text-white/75">
+              Free soft check · No credit score impact
+            </p>
+          </div>
         </div>
-
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/85">
-          {summary}
-          {expanded &&
-            " Every institution is scored strictly on Key Fact Statement (KFS) disclosures, all-in APR bands, processing fees, and borrower privacy — never sponsored placement."}
-        </p>
-
-        <button
-          type="button"
-          onClick={() => setExpanded(!expanded)}
-          className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#93C5FD] hover:underline"
-        >
-          {expanded ? "Read Less" : "Read More"}{" "}
-          <ChevronDown size={13} className={cn("transition-transform", expanded && "rotate-180")} />
-        </button>
       </div>
     </section>
   );
@@ -122,20 +141,20 @@ function RoundupHero({ breadcrumb, title, summary }) {
 function SummaryComparisonTable({ list, title }) {
   return (
     <section className="mt-14" id="summary-table">
-      <h2 className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">{title}</h2>
-      <div className="mt-5 overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-sm">
+      <h2 className="font-serif text-3xl font-bold leading-tight text-[#0F172A]">{title}</h2>
+      <div className="mt-5 overflow-x-auto rounded-lg border border-[#D8D9DA] bg-white">
         <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-bold uppercase tracking-wider text-[#64748B]">
-              <th className="p-4">Product &amp; Institution</th>
+            <tr className="border-b border-[#0F172A] bg-[#F8FAFC] text-xs font-bold text-[#0F172A]">
+              <th className="p-4">Product &amp; institution</th>
               <th className="p-4">Rating</th>
               <th className="p-4">Est. APR</th>
-              <th className="p-4">Processing Fee</th>
-              <th className="p-4">Tenure</th>
-              <th className="p-4 text-right">Learn More</th>
+              <th className="p-4">Processing fee</th>
+              <th className="p-4">Loan term</th>
+              <th className="p-4 text-right">Learn more</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2E8F0]">
+          <tbody className="divide-y divide-[#E5E7EB]">
             {list.map((p, idx) => {
               const l = getLender(p.lenderId);
               const rating = (4.9 - Math.min(idx * 0.1, 0.5)).toFixed(1);
@@ -149,7 +168,8 @@ function SummaryComparisonTable({ list, title }) {
                   </td>
                   <td className="p-4 font-bold text-[#0F172A]">
                     <span className="inline-flex items-center gap-1">
-                      <Star size={13} className="fill-[#2563EB] text-[#2563EB]" /> {rating}/5
+                      <Star size={13} className="fill-[#2563EB] text-[#2563EB]" />
+                      <span className="tabular">{rating} / 5</span>
                     </span>
                   </td>
                   <td className="mono p-4 font-bold text-[#0F172A]">
@@ -157,12 +177,15 @@ function SummaryComparisonTable({ list, title }) {
                   </td>
                   <td className="p-4 text-xs text-[#334155]">{p.processingFeeNote}</td>
                   <td className="mono p-4 text-xs text-[#334155]">
-                    {p.tenureMonths[0]}–{p.tenureMonths[1]}m
+                    {p.tenureMonths[0]}–{p.tenureMonths[1]} mos
                   </td>
                   <td className="p-4 text-right">
-                    <Btn to={`/products/${p.slug}`} size="sm">
-                      LEARN MORE <ArrowUpRight size={13} />
-                    </Btn>
+                    <Link
+                      to={`/products/${p.slug}`}
+                      className="inline-flex h-9 items-center gap-1 rounded-[4px] bg-[#2563EB] px-4 text-xs font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+                    >
+                      Learn more <ArrowUpRight size={13} />
+                    </Link>
                   </td>
                 </tr>
               );
@@ -351,6 +374,12 @@ export function Products() {
           ))}
         </div>
 
+        <NerdMatchBanner
+          title="Find the right loan or financing option for you"
+          description="Whether you want a lower APR, zero foreclosure charges, or cross-border credit, answer three quick questions to narrow your best institutional matches."
+          defaultGoal={type === "all" ? "personal" : type}
+        />
+
         <SummaryComparisonTable list={list} title="Compare the Best Offers of December 2026" />
         <EditorialDeepDive list={list} categoryName="Financial Products" />
 
@@ -466,29 +495,30 @@ export function LoansType() {
     >
       <SubNav activeType={type} />
       <RoundupHero
-        breadcrumb={`LOANS > BEST ${TYPE_LABEL[type].toUpperCase()} LOANS OF DECEMBER 2026`}
+        breadcrumb={`Loans > Best ${TYPE_LABEL[type]} Loans of December 2026`}
         title={`Best ${TYPE_LABEL[type]} Loans of December 2026`}
         summary={`${DESC[type]} RinKram's research desk has reviewed ${list.length} verified institutional products so you can compare genuine APRs, processing fees, and terms without credit score impact.`}
+        type={type}
       />
 
-      <section className="container-x py-10">
+      <section className="container-x bg-white py-10">
         {type === "vehicle" && (
-          <div className="mb-8 rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#1D4ED8] p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div className="mb-8 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] p-6 text-[#0F172A] flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/25 border border-blue-400/30 text-blue-100 mb-2">
+              <span className="inline-block text-xs font-semibold text-[#1D4ED8] mb-1">
                 2–5 Year Lease &amp; OEM Subscriptions
               </span>
               <h2 className="text-xl font-bold">
                 Looking for Car &amp; Bike Leasing, Subscriptions, or Local Bajaj/Bank Finance?
               </h2>
-              <p className="text-sm text-slate-200 mt-1 max-w-2xl">
+              <p className="text-sm text-[#334155] mt-1 max-w-2xl">
                 Compare 2–5 year depreciation-based leases, OEM programs (Maruti Subscribe, Quiklyz,
                 Kia, Toyota KINTO, BMW, Mercedes, Harley-Davidson), ORIX/Ayvens, and global banks.
               </p>
             </div>
             <Link
               to="/vehicle-leasing"
-              className="btn-primary shrink-0 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-[4px] bg-[#2563EB] px-5 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8]"
             >
               Explore Vehicle Leasing &amp; Bikes <ArrowRight size={15} />
             </Link>
@@ -508,6 +538,12 @@ export function LoansType() {
             />
           ))}
         </div>
+
+        <NerdMatchBanner
+          title={`Find the right ${TYPE_LABEL[type].toLowerCase()} loan for you`}
+          description="Answer three quick questions about your profile and priority — we will match you to verified bank and NBFC offers with zero credit score impact."
+          defaultGoal={type}
+        />
 
         <SummaryComparisonTable
           list={list}

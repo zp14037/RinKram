@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { CountryCodeBadge } from "@/components/ui/CountryCode";
+import { NerdMatchBanner } from "@/components/ui/NerdSuggestWidget";
 import {
   LEASING_BANKS,
   LEASING_HOW_IT_WORKS,
@@ -94,14 +95,14 @@ export function VehicleLeasing() {
     <div className="bg-[#F8FAFC] min-h-screen pb-16">
       {/* HERO */}
       <section
-        className="text-white py-14 border-b border-slate-800"
+        className="text-white pt-28 pb-14 border-b border-slate-800"
         style={{
           background:
             "linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #1D4ED8 100%)",
         }}
       >
         <div className="container-x">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-200 mb-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-200 mb-3">
             <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">
               Cars &amp; Two-Wheelers
             </span>
@@ -168,7 +169,7 @@ export function VehicleLeasing() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveMode(item.id)}
-                  className={`text-left rounded-xl p-5 border transition-all flex flex-col justify-between ${
+                  className={`text-left rounded-xl p-5 border transition-[background-color,border-color,box-shadow] flex flex-col justify-between ${
                     isSelected
                       ? "border-blue-600 bg-blue-50/40 ring-2 ring-blue-600/15"
                       : "border-slate-200 bg-white hover:border-slate-300"
@@ -485,6 +486,15 @@ export function VehicleLeasing() {
           </div>
         </section>
       )}
+
+      {/* GUIDED MATCHER */}
+      <section className="container-x mt-8">
+        <NerdMatchBanner
+          title="Find the right car or bike lease vs. bank loan for you"
+          description="Compare 2–5 year depreciation leases, zero-down-payment OEM subscriptions, and local bank/Bajaj finance tailored to your budget."
+          defaultGoal="vehicle"
+        />
+      </section>
 
       {/* MARKETPLACE CTA: CA/CPA & DEAL ROOM CHAT */}
       <section className="container-x mt-12">

@@ -7,61 +7,45 @@ export function CurrencyLoader({ active = false, compact = false }) {
   const rm = useReducedMotion();
   if (!active) return null;
 
-  const outer = CURRENCY_SYMBOLS.slice(0, 12);
-  const inner = CURRENCY_SYMBOLS.slice(0, 8);
+  const ringSymbols = CURRENCY_SYMBOLS.slice(0, 8);
 
   return (
     <div
       role="status"
-      aria-label="Processing"
+      aria-label="RinKram"
       data-testid="currency-ring-loader"
       className={
         compact
-          ? "relative flex h-56 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#0F172A] shadow-xl"
-          : "fixed inset-0 z-[100] flex items-center justify-center bg-[#0F172A]/95 backdrop-blur-md"
+          ? "relative flex h-40 w-full items-center justify-center overflow-hidden rounded-xl bg-[#0F172A]"
+          : "fixed inset-0 z-[100] flex items-center justify-center bg-[#0F172A]/95 backdrop-blur-sm"
       }
     >
-      <div className="relative h-44 w-44 sm:h-52 sm:w-52">
-        {/* 3D Ring-Ball Sphere Core */}
-        <div className="absolute inset-8 rounded-full bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0F172A] shadow-[0_0_50px_rgba(37,99,235,0.45)] border border-white/20" />
-
-        {/* Outer rotating currency ring */}
-        <motion.div
-          animate={rm ? undefined : { rotate: 360 }}
-          transition={rm ? undefined : { duration: 4.5, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-0 rounded-full border border-white/25"
-        >
-          {outer.map((sym, i) => {
-            const angle = (i / outer.length) * Math.PI * 2;
-            const x = 50 + 48 * Math.cos(angle);
-            const y = 50 + 48 * Math.sin(angle);
-            return (
-              <span
-                key={`o-${sym}-${i}`}
-                style={{ left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)" }}
-                className="mono absolute flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-[#0F172A] shadow"
-              >
-                {sym}
-              </span>
-            );
-          })}
-        </motion.div>
-
-        {/* Inner counter-rotating currency ring */}
+      <div className="relative flex h-32 w-32 items-center justify-center">
+        {/* Counter-rotating inner gyro ball-ring */}
         <motion.div
           animate={rm ? undefined : { rotate: -360 }}
-          transition={rm ? undefined : { duration: 3.2, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-6 rounded-full border border-[#60A5FA]/50"
+          transition={rm ? undefined : { duration: 3.6, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-3 rounded-full border border-[#60A5FA]/35"
         >
-          {inner.map((sym, i) => {
-            const angle = (i / inner.length) * Math.PI * 2;
-            const x = 50 + 48 * Math.cos(angle);
-            const y = 50 + 48 * Math.sin(angle);
+          <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#2563EB]" />
+          <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#93C5FD]" />
+        </motion.div>
+
+        {/* Smaller outer rotating currency ball-ring */}
+        <motion.div
+          animate={rm ? undefined : { rotate: 360 }}
+          transition={rm ? undefined : { duration: 5.5, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-0 rounded-full border border-white/20"
+        >
+          {ringSymbols.map((sym, i) => {
+            const angle = (i / ringSymbols.length) * Math.PI * 2;
+            const x = 50 + 49 * Math.cos(angle);
+            const y = 50 + 49 * Math.sin(angle);
             return (
               <span
-                key={`i-${sym}-${i}`}
+                key={`c-${sym}-${i}`}
                 style={{ left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)" }}
-                className="mono absolute flex h-6 w-6 items-center justify-center rounded-full bg-[#2563EB] text-[11px] font-bold text-white shadow"
+                className="mono absolute flex h-5 w-5 items-center justify-center rounded-full border border-[#BFDBFE]/40 bg-[#1E293B] text-[10px] font-bold text-[#93C5FD]"
               >
                 {sym}
               </span>
@@ -69,11 +53,11 @@ export function CurrencyLoader({ active = false, compact = false }) {
           })}
         </motion.div>
 
-        {/* Center crisp emblem — no "Loading" text */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg">
-            <span className="font-display text-lg font-bold text-[#0F172A]">RK</span>
-          </div>
+        {/* Center RinKram medallion */}
+        <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border border-[#BFDBFE] bg-white shadow-sm">
+          <span className="font-serif text-[13px] font-bold tracking-tight text-[#0F172A]">
+            Rin<span className="text-[#2563EB]">Kram</span>
+          </span>
         </div>
       </div>
     </div>
