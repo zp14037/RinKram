@@ -4,6 +4,7 @@ import { ArrowLeftRight, Banknote, Globe, PiggyBank, TrendingUp } from "lucide-r
 import { Badge, Btn, Disclaimer, Eyebrow, Page, SectionHead } from "@/components/ui/kit";
 import { BackBar } from "@/components/ui/BackBar";
 import { cn } from "@/lib/fmt";
+import { NiceSelect } from "@/components/ui/nice-select";
 
 const TABS = [
   { id: "emi", label: "Loan EMI", icon: Banknote },
@@ -246,15 +247,15 @@ export function Calculators() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="label">From</label>
-                  <select value={fxFrom} onChange={(e) => setFxFrom(e.target.value)} className="input">
+                  <NiceSelect value={fxFrom} onChange={(e) => setFxFrom(e.target.value)} className="input">
                     {Object.keys(FX_RATES_TO_INR).map((c) => <option key={c} value={c}>{c}</option>)}
-                  </select>
+                  </NiceSelect>
                 </div>
                 <div>
                   <label className="label">To</label>
-                  <select value={fxTo} onChange={(e) => setFxTo(e.target.value)} className="input">
+                  <NiceSelect value={fxTo} onChange={(e) => setFxTo(e.target.value)} className="input">
                     {Object.keys(FX_RATES_TO_INR).map((c) => <option key={c} value={c}>{c}</option>)}
-                  </select>
+                  </NiceSelect>
                 </div>
               </div>
             </div>

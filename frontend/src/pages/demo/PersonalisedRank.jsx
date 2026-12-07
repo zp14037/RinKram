@@ -7,6 +7,7 @@ import { DemoShell, Panel, RailGate } from "@/components/demos/shared";
 import { Tile } from "@/components/directory/cards";
 import { getLenders } from "@/services";
 import { emi, inr, cn } from "@/lib/fmt";
+import { NiceSelect } from "@/components/ui/nice-select";
 
 const EMP = { salaried: ["Salaried", 0], self: ["Self-employed", 0.9], freelance: ["Freelance / gig", 1.6] };
 export function PersonalisedRank() {
@@ -37,8 +38,8 @@ export function PersonalisedRank() {
             <div className="mt-4 space-y-5">
               <div><label className="label" htmlFor="amt">Amount: <span className="mono text-v500" data-testid="amt-val">{inr(amt)}</span></label><input id="amt" type="range" min={50000} max={2500000} step={50000} value={amt} onChange={(e) => setAmt(+e.target.value)} className={sl} data-testid="amt-range" /></div>
               <div><label className="label" htmlFor="ten">Tenure: <span className="mono text-v500">{ten} months</span></label><input id="ten" type="range" min={12} max={84} step={6} value={ten} onChange={(e) => setTen(+e.target.value)} className={sl} data-testid="ten-range" /></div>
-              <div><label className="label" htmlFor="emp">Employment</label><select id="emp" className="input" value={emp} onChange={(e) => setEmp(e.target.value)} data-testid="emp-select">{Object.entries(EMP).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}</select></div>
-              <div><label className="label" htmlFor="city">City</label><select id="city" className="input" value={city} onChange={(e) => setCity(e.target.value)}>{["Mumbai", "Delhi", "Bengaluru", "Pune", "Chennai"].map((c) => <option key={c}>{c}</option>)}</select></div>
+              <div><label className="label" htmlFor="emp">Employment</label><NiceSelect id="emp" className="input" value={emp} onChange={(e) => setEmp(e.target.value)} data-testid="emp-select">{Object.entries(EMP).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}</NiceSelect></div>
+              <div><label className="label" htmlFor="city">City</label><NiceSelect id="city" className="input" value={city} onChange={(e) => setCity(e.target.value)}>{["Mumbai", "Delhi", "Bengaluru", "Pune", "Chennai"].map((c) => <option key={c}>{c}</option>)}</NiceSelect></div>
             </div></Panel>
           <Panel title="CIBIL-impact preview" testid="cibil-preview"><div className="mt-3 flex items-start gap-3"><ShieldCheck className="shrink-0 text-ok" /><p className="text-sm text-ink2">This list uses a consumer or <strong>soft pull</strong>: <span className="text-ok">no score impact</span>. A hard enquiry happens only after you choose to apply, one per lender.</p></div>
             <p className="mono mt-4 text-sm text-ink3">Bureau Score Band: <span className="text-v600">750–799</span> <Badge tone="ok">Prime</Badge></p></Panel>

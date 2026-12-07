@@ -26,6 +26,7 @@ import { BLOG_POSTS } from "@/data/blog";
 import { getLenders, KIND_LABEL } from "@/services";
 import { useCountry, useScope } from "@/store";
 import { cn } from "@/lib/fmt";
+import { NiceSelect } from "@/components/ui/nice-select";
 
 const SHELF_CARDS = [
   { label: "Personal Loans", desc: "Compare transparent APRs across banks & NBFCs", icon: "Wallet", to: "/loans/personal" },
@@ -290,7 +291,7 @@ function SearchAndPersonalizeSection({ externalQuery, setExternalQuery }) {
               <label className="label" htmlFor="refine-profile">
                 Borrower / Entity Profile
               </label>
-              <select
+              <NiceSelect
                 id="refine-profile"
                 value={profile}
                 onChange={(e) => triggerFilter(() => setProfile(e.target.value))}
@@ -300,14 +301,14 @@ function SearchAndPersonalizeSection({ externalQuery, setExternalQuery }) {
                 <option value="self_employed">Self-Employed / Professional</option>
                 <option value="freelancer">Freelancer / Consultant</option>
                 <option value="corporate">Corporate (ECB / FDI / MSME)</option>
-              </select>
+              </NiceSelect>
             </div>
 
             <div>
               <label className="label" htmlFor="refine-category">
                 Product Category
               </label>
-              <select
+              <NiceSelect
                 id="refine-category"
                 value={category}
                 onChange={(e) => triggerFilter(() => setCategory(e.target.value))}
@@ -319,7 +320,7 @@ function SearchAndPersonalizeSection({ externalQuery, setExternalQuery }) {
                 <option value="lap">Loan Against Property</option>
                 <option value="business">MSME / Business Loan</option>
                 <option value="education">Education Loan</option>
-              </select>
+              </NiceSelect>
             </div>
           </div>
 

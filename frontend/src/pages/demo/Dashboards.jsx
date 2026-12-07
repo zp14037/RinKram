@@ -8,6 +8,7 @@ import { useWaitlist } from "@/components/ui/Waitlist";
 import { getLender } from "@/services";
 import { useLocal } from "@/store";
 import { inr, fmtDate, cn } from "@/lib/fmt";
+import { NiceSelect } from "@/components/ui/nice-select";
 
 const statusTone = { "In review": "violet", "Docs needed": "warn", Offer: "ok", Submitted: "mute" };
 
@@ -133,9 +134,9 @@ export function DashDsa() {
         <h2 className="h1">Pipeline</h2>
         <form onSubmit={addCase} className="flex flex-wrap items-center gap-2">
           <input value={newTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="New lead (e.g. MSME · ₹18L)" className="input !min-h-[42px] !w-56" />
-          <select value={newLender} onChange={(e) => setNewLender(e.target.value)} className="input !min-h-[42px] !w-auto">
+          <NiceSelect value={newLender} onChange={(e) => setNewLender(e.target.value)} className="input !min-h-[42px] !w-auto">
             {["HDFC Bank", "ICICI Bank", "SBI", "Bajaj Finance", "ECB Offshore"].map((l) => <option key={l}>{l}</option>)}
-          </select>
+          </NiceSelect>
           <button type="submit" className="btn btn-primary btn-sm"><Plus size={14} /> Add Lead</button>
         </form>
       </div>
@@ -219,8 +220,8 @@ export function LenderPortal() {
         <Panel title="Publish dated policy (local only)">
           <form onSubmit={publish} className="mt-4 space-y-4" data-testid="policy-form">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div><label className="label" htmlFor="p-prod">Product</label><select id="p-prod" className="input" value={f.product} onChange={(e) => setF({ ...f, product: e.target.value })}>{["personal", "home", "lap", "business", "vehicle", "gold", "ecb"].map((x) => <option key={x}>{x}</option>)}</select></div>
-              <div><label className="label" htmlFor="p-bench">Benchmark</label><select id="p-bench" className="input" value={f.benchmark} onChange={(e) => setF({ ...f, benchmark: e.target.value })}>{["RBI Repo / EBLR", "MCLR", "SOFR (USD ECB)", "SORA (SGD)"].map((x) => <option key={x}>{x}</option>)}</select></div>
+              <div><label className="label" htmlFor="p-prod">Product</label><NiceSelect id="p-prod" className="input" value={f.product} onChange={(e) => setF({ ...f, product: e.target.value })}>{["personal", "home", "lap", "business", "vehicle", "gold", "ecb"].map((x) => <option key={x}>{x}</option>)}</NiceSelect></div>
+              <div><label className="label" htmlFor="p-bench">Benchmark</label><NiceSelect id="p-bench" className="input" value={f.benchmark} onChange={(e) => setF({ ...f, benchmark: e.target.value })}>{["RBI Repo / EBLR", "MCLR", "SOFR (USD ECB)", "SORA (SGD)"].map((x) => <option key={x}>{x}</option>)}</NiceSelect></div>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div><label className="label" htmlFor="p-apr">APR band (%)</label><input id="p-apr" className="input" value={f.apr} onChange={(e) => setF({ ...f, apr: e.target.value })} /></div>
@@ -244,9 +245,9 @@ export function LenderPortal() {
                     <span>CIBIL {p.cibil}</span> · <span>FOIR {p.foir}</span> · <span className="inline-flex items-center gap-1 text-[#0E471E]"><CheckCircle2 size={12} /> Vault {p.vault}</span> · <span>No bureau CIR</span>
                   </p>
                 </div>
-                <select aria-label={`Status for ${p.id}`} className="input !w-auto !min-h-[44px]" value={st[i]} onChange={(e) => setSt({ ...st, [i]: e.target.value })} data-testid={`status-${i}`}>
+                <NiceSelect aria-label={`Status for ${p.id}`} className="input !w-auto !min-h-[44px]" value={st[i]} onChange={(e) => setSt({ ...st, [i]: e.target.value })} data-testid={`status-${i}`}>
                   {["New", "In review", "More docs", "Offer made", "Declined"].map((x) => <option key={x}>{x}</option>)}
-                </select>
+                </NiceSelect>
               </li>
             ))}
           </ul>

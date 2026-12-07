@@ -5,6 +5,7 @@ import { Badge, Btn } from "@/components/ui/kit";
 import { DemoShell, Panel, RailGate, Switch } from "@/components/demos/shared";
 import { useLocal } from "@/store";
 import { cn } from "@/lib/fmt";
+import { NiceSelect } from "@/components/ui/nice-select";
 
 const CITIES = ["Mumbai", "Delhi", "Bengaluru", "Pune", "Chennai", "Jaipur", "Hyderabad", "Kolkata"];
 const CARDS = Array.from({ length: 14 }, (_, i) => ({
@@ -42,8 +43,8 @@ export function RinDexDemo() {
       ) : (
         <>
           <div className="mb-6 grid gap-4 sm:grid-cols-3" data-testid="rindex-filters">
-            <div><label className="label" htmlFor="f-city">City</label><select id="f-city" className="input" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} data-testid="rf-city"><option value="">Any</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</select></div>
-            <div><label className="label" htmlFor="f-score">Bureau Score Band</label><select id="f-score" className="input" value={f.score} onChange={(e) => setF({ ...f, score: e.target.value })}><option value="">Any</option>{["650–699", "700–749", "750–799", "800–849"].map((c) => <option key={c}>{c}</option>)}</select></div>
+            <div><label className="label" htmlFor="f-city">City</label><NiceSelect id="f-city" className="input" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} data-testid="rf-city"><option value="">Any</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</NiceSelect></div>
+            <div><label className="label" htmlFor="f-score">Bureau Score Band</label><NiceSelect id="f-score" className="input" value={f.score} onChange={(e) => setF({ ...f, score: e.target.value })}><option value="">Any</option>{["650–699", "700–749", "750–799", "800–849"].map((c) => <option key={c}>{c}</option>)}</NiceSelect></div>
             <div><label className="label" htmlFor="f-docs">Doc readiness at least {f.docs}%</label><input id="f-docs" type="range" min={0} max={90} step={10} value={f.docs} onChange={(e) => setF({ ...f, docs: +e.target.value })} className="h-11 w-full accent-[#2563EB]" /></div>
           </div>
           <p className="mb-3 text-ink2" aria-live="polite">{list.length} anonymised cards</p>

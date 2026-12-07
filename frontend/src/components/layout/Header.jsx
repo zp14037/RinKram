@@ -9,6 +9,7 @@ import { NAV } from "@/data/nav";
 import { COUNTRIES, detectCountryCode } from "@/data/countries";
 import { LogoMark } from "@/components/directory/cards";
 import { useCountry, useReducedMotion, useScope } from "@/store";
+import { NiceSelect } from "@/components/ui/nice-select";
 import { cn } from "@/lib/fmt";
 
 function Featured({ f, onNav }) {
@@ -322,20 +323,21 @@ export function Header() {
               Select Country
             </label>
             <div className="relative min-[2200px]:ml-2">
-              <select
+              <NiceSelect
+                bare
                 id="country-select"
                 data-testid="country-selector"
+                aria-label="Select Country"
                 value={country.code}
                 onChange={(e) => setCountry(e.target.value)}
-                className="h-10 cursor-pointer appearance-none bg-transparent pr-5 text-[13px] font-semibold text-[#0F172A] focus:outline-none"
+                className="h-10 text-[13px] font-semibold text-[#0F172A]"
               >
                 {COUNTRIES.map((c) => (
                   <option key={c.code} value={c.code}>
                     {toIso3(c.code)} {c.currency}
                   </option>
                 ))}
-              </select>
-              <ChevronDown size={14} className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[#64748B]" aria-hidden />
+              </NiceSelect>
             </div>
             <span className="mx-1 h-5 w-px bg-[#E2E8F0]" aria-hidden />
             <button

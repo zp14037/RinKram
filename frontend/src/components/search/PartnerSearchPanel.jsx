@@ -6,6 +6,7 @@ import { GateFooter, UpgradeModal, useGate } from "@/components/search/gate";
 import { DEFAULT_COMPANY, companies, rankForPartner } from "@/lib/mockSearch";
 import { TYPE_LABEL } from "@/data/lenders";
 import { useLocal, useReducedMotion } from "@/store";
+import { NiceSelect } from "@/components/ui/nice-select";
 
 const CHIPS = ["Salaried in Pune, ₹8–15 lakh personal loan, CIBIL 750+", "MSME working capital, GST registered, Jaipur", "Home loan, first home, Delhi, CIBIL 700+"];
 
@@ -29,10 +30,10 @@ export function PartnerSearchPanel({ presetType, presetLender, className = "" })
       <p className="eyebrow">For DSAs, brokers and lenders</p>
       <h2 className="mt-2 text-xl font-semibold">Describe the borrowers you want.</h2>
       <label className="label mt-4" htmlFor="pp-company">Your company</label>
-      <select id="pp-company" className="input" value={cid} onChange={(e) => { setCid(e.target.value); setRows(null); }} data-testid="partner-company">
+      <NiceSelect id="pp-company" className="input" value={cid} onChange={(e) => { setCid(e.target.value); setRows(null); }} data-testid="partner-company">
         <optgroup label="Sample DSA firms">{list.filter((c) => c.id.startsWith("b")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</optgroup>
         <optgroup label="Lenders in the directory">{list.filter((c) => !c.id.startsWith("b")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</optgroup>
-      </select>
+      </NiceSelect>
       <p className="mt-1 text-sm text-ink3">Ranked against a sample policy for {company.name}. Not a live policy engine.</p>
       <form onSubmit={(e) => { e.preventDefault(); submit(); }} className="relative mt-4">
         <label htmlFor="pp-q" className="sr-only">Describe the borrowers you want</label>
