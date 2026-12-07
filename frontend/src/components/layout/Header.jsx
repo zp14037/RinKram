@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, ChevronRight, Menu, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, LocateFixed, Menu, MessageSquare, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import { Btn, EASE, Modal, Wordmark } from "@/components/ui/kit";
 import { CountryCodeBadge, toIso3 } from "@/components/ui/CountryCode";
@@ -300,56 +300,68 @@ export function Header() {
           </nav>
         </div>
 
-        {/* Right Utility: Chat, Country Selector, Quiet Primary CTA */}
+        {/* Right Utility: Chat, Country pill, primary CTA */}
         <div className="flex shrink-0 items-center gap-2">
           <Link
             to="/messages"
             aria-label="Deal Room Messages"
-            className="hidden h-9 items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] md:inline-flex"
+            title="Deal Room"
+            className="group relative hidden h-10 w-10 items-center justify-center gap-2 rounded-full border border-[#E2E8F0] bg-white text-[13px] min-[2200px]:w-auto min-[2200px]:px-3.5 font-semibold text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-px hover:border-[#2563EB]/50 hover:shadow-[0_6px_16px_rgba(37,99,235,0.12)] md:inline-flex"
             data-testid="header-messages"
           >
-            Chat
+            <span className="relative grid place-items-center">
+              <MessageSquare size={16} className="text-[#2563EB]" strokeWidth={2.2} />
+              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden />
+            </span>
+            <span className="hidden min-[2200px]:inline">Chat</span>
           </Link>
 
-          <div className="hidden items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-1 xl:flex">
-            <CountryCodeBadge code={country.code} />
+          <div className="hidden h-10 items-center rounded-full border border-[#E2E8F0] bg-white pl-3.5 pr-1 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors min-[2200px]:pl-2.5 focus-within:border-[#2563EB] hover:border-[#2563EB]/50 xl:flex">
+            <span className="hidden min-[2200px]:block"><CountryCodeBadge code={country.code} /></span>
             <label htmlFor="country-select" className="sr-only">
               Select Country
             </label>
-            <select
-              id="country-select"
-              data-testid="country-selector"
-              value={country.code}
-              onChange={(e) => setCountry(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-[#0F172A] focus:outline-none"
-            >
-              {COUNTRIES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {toIso3(c.code)} {c.currency}
-                </option>
-              ))}
-            </select>
+            <div className="relative min-[2200px]:ml-2">
+              <select
+                id="country-select"
+                data-testid="country-selector"
+                value={country.code}
+                onChange={(e) => setCountry(e.target.value)}
+                className="h-10 cursor-pointer appearance-none bg-transparent pr-5 text-[13px] font-semibold text-[#0F172A] focus:outline-none"
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {toIso3(c.code)} {c.currency}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={14} className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[#64748B]" aria-hidden />
+            </div>
+            <span className="mx-1 h-5 w-px bg-[#E2E8F0]" aria-hidden />
             <button
               type="button"
               onClick={detectLocation}
-              className="text-[11px] font-semibold text-[#2563EB] hover:underline"
+              className="grid h-8 w-8 place-items-center rounded-full text-[#2563EB] transition-colors hover:bg-[#EFF6FF]"
               title="Auto-detect country"
+              aria-label="Auto-detect country"
+              data-testid="detect-country"
             >
-              Detect
+              <LocateFixed size={15} />
             </button>
           </div>
 
           <Link
             to="/directory"
             data-testid="header-explore"
-            className="hidden h-9 items-center rounded-lg bg-[#2563EB] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8] sm:inline-flex"
+            className="group hidden h-10 items-center gap-1.5 rounded-full bg-[#2563EB] pl-5 pr-4 text-[13px] font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.30)] transition-all hover:-translate-y-px hover:bg-[#1D4ED8] hover:shadow-[0_10px_24px_rgba(37,99,235,0.38)] sm:inline-flex"
           >
             Explore
+            <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
 
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded border border-[#E2E8F0] lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#E2E8F0] bg-white lg:hidden"
             aria-label="Open menu"
             aria-expanded={drawer}
             data-testid="hamburger"
